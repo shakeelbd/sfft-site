@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Fixed Fare Taxi">
+  <rect width="64" height="64" rx="13" fill="#0E1116"/>
+  <text x="32" y="41" text-anchor="middle" fill="#FAF7F2"
+        font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="32">FF</text>
+  <rect x="19" y="46.5" width="26" height="3.6" rx="1.8" fill="#C7A15B"/>
+</svg>

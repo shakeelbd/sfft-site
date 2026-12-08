@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PTK5H82C');</script>
+<!-- End Google Tag Manager -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Places autocomplete test — SFFT</title>
+<style>
+  body{font:16px/1.5 system-ui,-apple-system,sans-serif;margin:0;padding:16px;background:#faf7f2;color:#0e1116}
+  h1{font-size:18px;margin:0 0 12px}
+  #log{white-space:pre-wrap;background:#fff;border:1px solid #ddd;border-radius:10px;padding:12px;font-family:ui-monospace,monospace;font-size:13px}
+  .ok{color:#137a33;font-weight:600}.err{color:#c0392b;font-weight:600}
+  input{width:100%;box-sizing:border-box;padding:13px;font-size:16px;border:1px solid #bbb;border-radius:10px;margin:14px 0}
+  #out .item{background:#fff;border:1px solid #ddd;border-radius:10px;padding:11px;margin:7px 0}
+  p.note{font-size:13px;color:#666}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PTK5H82C"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<h1>SFFT — Google address autocomplete test</h1>
+<p class="note">This page checks each step on <em>your</em> device. Watch the log, then type a Sydney street address.</p>
+<div id="log">starting…
+</div>
+<input id="addr" placeholder="Type a Sydney street address…" autocomplete="off" autocapitalize="words" spellcheck="false">
+<div id="out"></div>
+<script>
+const logEl = document.getElementById('log');
+const log = (m, c) => { logEl.innerHTML += (c ? `<span class="${c}">${m}</span>` : m) + "\n"; };
+let placesLib = null, token = null;
+(async () => {
+  try {
+    const loc = await fetch('/api/locations.json', { cache: 'no-cache' }).then(r => r.json());
+    const key = loc.maps_api_key || '';
+    log('1) key from locations.json: ' + (key ? 'present …' + key.slice(-6) : 'MISSING'), key ? 'ok' : 'err');
+    if (!key) return;
+    await new Promise((res, rej) => {
+      if (window.google && google.maps && google.maps.importLibrary) return res();
+      const cb = '__cb' + Date.now(); window[cb] = () => res();
+      const s = document.createElement('script'); s.async = true;
+      s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(key)}&v=weekly&libraries=places&loading=async&callback=${cb}`;
+      s.onerror = () => rej(new Error('Maps script failed to load (network, key, or referrer block)'));
+      document.head.appendChild(s);
+    });
+    log('2) Maps JS loaded: yes', 'ok');
+    log('   importLibrary present: ' + (google.maps.importLibrary ? 'yes' : 'NO'), google.maps.importLibrary ? 'ok' : 'err');
+    placesLib = await google.maps.importLibrary('places');
+    log('3) Places library imported: yes', 'ok');
+    log('   AutocompleteSuggestion: ' + (placesLib.AutocompleteSuggestion ? 'available ✓' : 'MISSING ✗'), placesLib.AutocompleteSuggestion ? 'ok' : 'err');
+    if (placesLib.AutocompleteSuggestion) log('READY — type an address above. Suggestions should appear.', 'ok');
+  } catch (e) {
+    log('FAILED: ' + (e && e.message || e), 'err');
+    log('(If this is a referrer error, the key needs sydneyfixedfaretaxi.com/* allowed. If "ApiNotActivated", enable Maps JavaScript API.)');
+  }
+})();
+let t = null;
+document.getElementById('addr').addEventListener('input', e => {
+  clearTimeout(t);
+  const q = e.target.value;
+  t = setTimeout(async () => {
+    const out = document.getElementById('out'); out.innerHTML = '';
+    if (!placesLib || !placesLib.AutocompleteSuggestion || q.trim().length < 3) return;
+    try {
+      if (!token && placesLib.AutocompleteSessionToken) token = new placesLib.AutocompleteSessionToken();
+      const { suggestions } = await placesLib.AutocompleteSuggestion.fetchAutocompleteSuggestions({
+        input: q, sessionToken: token, includedRegionCodes: ['au'],
+        locationBias: { center: { lat: -33.8688, lng: 151.2093 }, radius: 50000 },
+        language: 'en-AU', region: 'au'
+      });
+      const ps = (suggestions || []).filter(s => s.placePrediction);
+      log('query "' + q + '" → ' + ps.length + ' suggestions', 'ok');
+      out.innerHTML = ps.map(s => `<div class="item">${(s.placePrediction.text && s.placePrediction.text.text || '').replace(/</g, '&lt;')}</div>`).join('');
+    } catch (err) {
+      log('suggestion error: ' + (err && err.message || err), 'err');
+    }
+  }, 250);
+});
+</script>
+</body>
+</html>

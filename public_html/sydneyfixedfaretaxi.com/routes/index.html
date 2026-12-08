@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Sydney Fixed-Fare Taxi Routes — 204 Routes | Sydney Fixed Fare Taxi</title>
+<meta name="description" content="Every Sydney fixed-fare taxi route — 51 suburbs × 4 destinations. Airport, cruise terminal &amp; suburban runs from A$30. Quoted upfront, no meter, no surge.">
+<link rel="canonical" href="https://sydneyfixedfaretaxi.com/routes/">
+<meta property="og:site_name" content="Sydney Fixed Fare Taxi">
+<meta property="og:title" content="All Routes — Sydney Fixed Fare Taxi">
+<meta property="og:description" content="Every fixed-fare taxi route across Sydney. 51 pickup suburbs × 4 destinations. Quoted upfront, no meter, no surge.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sydneyfixedfaretaxi.com/routes/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/logo-header.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#ffffff; --bg-soft:#f8f8f6; --ink:#0d1521; --ink-2:#38404e; --ink-3:#6f7888;
+    --gold:#b8893d; --gold-2:#a07a32; --line:#d6d3cc; --line-dark:#b8b3a8;
+    --font:'Hanken Grotesk',-apple-system,BlinkMacSystemFont,sans-serif;
+  }
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:var(--font);background:var(--bg);color:var(--ink-2);line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+  header.site{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;backdrop-filter:saturate(160%) blur(8px);}
+  header.site .bar{display:flex;align-items:center;justify-content:space-between;padding:14px 0;}
+  header.site .wordmark{display:inline-flex;align-items:center;text-decoration:none;flex-shrink:0;}
+  header.site .wordmark .brand-svg{height:42px;width:auto;display:block;}
+  @media (max-width:560px){header.site .wordmark .brand-svg{height:34px;}}
+  header.site .phone{background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;}
+  header.site .phone:hover{background:var(--gold);}
+
+  .hero{padding:48px 0 28px;border-bottom:1px solid var(--line);}
+  .hero .eyebrow{color:var(--gold);font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:12px;margin-bottom:10px;}
+  .hero h1{font-size:clamp(30px,4vw,46px);color:var(--ink);font-weight:700;letter-spacing:-.022em;line-height:1.1;}
+  .hero p.lede{font-size:17px;color:var(--ink-3);max-width:680px;margin-top:14px;line-height:1.55;}
+
+  main{padding:36px 0 60px;}
+  .filter{margin-bottom:24px;}
+  .filter input{
+    width:100%;padding:14px 18px;border:1px solid var(--line-dark);border-radius:10px;
+    font-family:inherit;font-size:15px;background:var(--bg-soft);color:var(--ink);
+  }
+  .filter input:focus{outline:0;border-color:var(--ink);background:#fff;}
+
+  table.routes{
+    width:100%;border-collapse:collapse;background:#fff;
+    border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  }
+  table.routes th,table.routes td{
+    padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);
+    font-size:14px;vertical-align:middle;
+  }
+  table.routes thead th{
+    background:var(--bg-soft);font-size:11px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--ink-3);font-weight:700;
+  }
+  table.routes tr:last-child td{border-bottom:0;}
+  table.routes tr:hover{background:#fbf9f3;}
+  td.suburb-cell{font-weight:700;color:var(--ink);}
+  td.empty{color:var(--line-dark);text-align:center;}
+  .fcell{
+    display:flex;flex-direction:column;text-decoration:none;color:var(--ink-2);
+    padding:4px 0;line-height:1.2;
+  }
+  .fcell .d{font-size:11px;color:var(--ink-3);letter-spacing:.08em;}
+  .fcell .p{font-size:16px;color:var(--ink);font-weight:700;margin-top:2px;}
+  .fcell:hover .p{color:var(--gold);}
+
+  .nope{display:none;padding:30px;text-align:center;color:var(--ink-3);background:var(--bg-soft);border:1px dashed var(--line-dark);border-radius:10px;margin-top:18px;}
+  .nope.show{display:block;}
+
+  footer.site{background:var(--ink);color:rgba(255,255,255,.7);padding:34px 0;margin-top:60px;}
+  footer.site .row{display:flex;justify-content:space-between;align-items:center;gap:18px;font-size:13px;}
+  footer.site a{color:#fff;text-decoration:none;font-weight:600;}
+
+  @media (max-width:760px){
+    table.routes{display:block;overflow-x:auto;}
+    .hero h1{font-size:28px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap bar">
+    <a href="/" class="wordmark" aria-label="Sydney Fixed Fare Taxi — home">
+      <svg class="brand-svg" viewBox="0 0 280 44" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fixed Fare Taxi · Sydney">
+        <g transform="translate(2, 4)" aria-hidden="true">
+          <rect x="3" y="2" width="20" height="6" rx="1.5" fill="#c19850"/>
+          <rect x="0" y="9" width="26" height="22" rx="3" fill="#0d1521" stroke="#c19850" stroke-width="1"/>
+          <text x="13" y="25" text-anchor="middle" font-family="'Hanken Grotesk',system-ui,sans-serif" font-weight="800" font-size="11" fill="#f7f5ef" letter-spacing="0.5">FF</text>
+        </g>
+        <text x="40" y="22" font-family="'Hanken Grotesk',system-ui,sans-serif" font-weight="700" font-size="19" fill="#0d1521" letter-spacing="-0.35">Fixed Fare Taxi</text>
+        <line x1="40" y1="32" x2="56" y2="32" stroke="#c19850" stroke-width="1.4"/>
+        <text x="60" y="35" font-family="'Hanken Grotesk',system-ui,sans-serif" font-weight="700" font-size="9" fill="#c19850" letter-spacing="3">SYDNEY</text>
+        <line x1="111" y1="32" x2="127" y2="32" stroke="#c19850" stroke-width="1.4"/>
+        <circle cx="133" cy="32" r="1.6" fill="#c19850"/>
+      </svg>
+    </a>
+    <a href="tel:+61480782608" class="phone">Call 0480 782 608</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">204 routes · 51 suburbs · 4 destinations</div>
+    <h1>Every fixed-fare route in Sydney</h1>
+    <p class="lede">Pick your pickup suburb. We show the fixed fare to each of the four most-booked destinations: Sydney Airport T1 (International), T2/T3 (Domestic), White Bay Cruise Terminal, and OPT Circular Quay. Click any fare for full route details, fare breakdown, and the booking link.</p>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+    <div class="filter">
+      <input id="filter" type="search" placeholder="Type a suburb name to filter — e.g. Parramatta, Bondi, Liverpool…" autocomplete="off">
+    </div>
+    <table class="routes" id="routes-table">
+      <thead>
+        <tr>
+          <th>Suburb</th>
+          <th>Sydney airport t1 <small style='display:block;font-size:10px;color:var(--ink-3);font-weight:500;text-transform:none;letter-spacing:0;margin-top:2px;'>Airport (Int&#x27;l)</small></th><th>Sydney airport t2 <small style='display:block;font-size:10px;color:var(--ink-3);font-weight:500;text-transform:none;letter-spacing:0;margin-top:2px;'>Airport (Dom.)</small></th><th>White bay cruise terminal <small style='display:block;font-size:10px;color:var(--ink-3);font-weight:500;text-transform:none;letter-spacing:0;margin-top:2px;'>Cruise — White Bay</small></th><th>Overseas passenger terminal <small style='display:block;font-size:10px;color:var(--ink-3);font-weight:500;text-transform:none;letter-spacing:0;margin-top:2px;'>Cruise — OPT</small></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="suburb-cell">Alexandria</td><td><a class="fcell" href="/routes/alexandria-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$60</span></a></td><td><a class="fcell" href="/routes/alexandria-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$50</span></a></td><td><a class="fcell" href="/routes/alexandria-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$60</span></a></td><td><a class="fcell" href="/routes/alexandria-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$75</span></a></td></tr>
+<tr><td class="suburb-cell">Ashfield</td><td><a class="fcell" href="/routes/ashfield-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$90</span></a></td><td><a class="fcell" href="/routes/ashfield-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$90</span></a></td><td><a class="fcell" href="/routes/ashfield-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$60</span></a></td><td><a class="fcell" href="/routes/ashfield-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$80</span></a></td></tr>
+<tr><td class="suburb-cell">Auburn</td><td><a class="fcell" href="/routes/auburn-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$150</span></a></td><td><a class="fcell" href="/routes/auburn-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$150</span></a></td><td><a class="fcell" href="/routes/auburn-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$120</span></a></td><td><a class="fcell" href="/routes/auburn-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$140</span></a></td></tr>
+<tr><td class="suburb-cell">Bankstown</td><td><a class="fcell" href="/routes/bankstown-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$105</span></a></td><td><a class="fcell" href="/routes/bankstown-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$120</span></a></td><td><a class="fcell" href="/routes/bankstown-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$135</span></a></td><td><a class="fcell" href="/routes/bankstown-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$155</span></a></td></tr>
+<tr><td class="suburb-cell">Baulkham Hills</td><td><a class="fcell" href="/routes/baulkham-hills-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$195</span></a></td><td><a class="fcell" href="/routes/baulkham-hills-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$195</span></a></td><td><a class="fcell" href="/routes/baulkham-hills-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$180</span></a></td><td><a class="fcell" href="/routes/baulkham-hills-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$160</span></a></td></tr>
+<tr><td class="suburb-cell">Blacktown</td><td><a class="fcell" href="/routes/blacktown-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$205</span></a></td><td><a class="fcell" href="/routes/blacktown-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$205</span></a></td><td><a class="fcell" href="/routes/blacktown-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$175</span></a></td><td><a class="fcell" href="/routes/blacktown-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$205</span></a></td></tr>
+<tr><td class="suburb-cell">Bondi</td><td><a class="fcell" href="/routes/bondi-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$110</span></a></td><td><a class="fcell" href="/routes/bondi-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$90</span></a></td><td><a class="fcell" href="/routes/bondi-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$80</span></a></td><td><a class="fcell" href="/routes/bondi-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$60</span></a></td></tr>
+<tr><td class="suburb-cell">Bondi Junction</td><td><a class="fcell" href="/routes/bondi-junction-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$105</span></a></td><td><a class="fcell" href="/routes/bondi-junction-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$85</span></a></td><td><a class="fcell" href="/routes/bondi-junction-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$75</span></a></td><td><a class="fcell" href="/routes/bondi-junction-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$55</span></a></td></tr>
+<tr><td class="suburb-cell">Burwood</td><td><a class="fcell" href="/routes/burwood-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$95</span></a></td><td><a class="fcell" href="/routes/burwood-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$100</span></a></td><td><a class="fcell" href="/routes/burwood-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$70</span></a></td><td><a class="fcell" href="/routes/burwood-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$90</span></a></td></tr>
+<tr><td class="suburb-cell">Cabramatta</td><td><a class="fcell" href="/routes/cabramatta-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$165</span></a></td><td><a class="fcell" href="/routes/cabramatta-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$180</span></a></td><td><a class="fcell" href="/routes/cabramatta-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$195</span></a></td><td><a class="fcell" href="/routes/cabramatta-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$210</span></a></td></tr>
+<tr><td class="suburb-cell">Campbelltown</td><td><a class="fcell" href="/routes/campbelltown-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$210</span></a></td><td><a class="fcell" href="/routes/campbelltown-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$225</span></a></td><td><a class="fcell" href="/routes/campbelltown-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$240</span></a></td><td><a class="fcell" href="/routes/campbelltown-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$255</span></a></td></tr>
+<tr><td class="suburb-cell">Castle Hill</td><td><a class="fcell" href="/routes/castle-hill-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$215</span></a></td><td><a class="fcell" href="/routes/castle-hill-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$220</span></a></td><td><a class="fcell" href="/routes/castle-hill-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$195</span></a></td><td><a class="fcell" href="/routes/castle-hill-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$175</span></a></td></tr>
+<tr><td class="suburb-cell">Chatswood</td><td><a class="fcell" href="/routes/chatswood-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$140</span></a></td><td><a class="fcell" href="/routes/chatswood-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$145</span></a></td><td><a class="fcell" href="/routes/chatswood-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$100</span></a></td><td><a class="fcell" href="/routes/chatswood-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$80</span></a></td></tr>
+<tr><td class="suburb-cell">Coogee</td><td><a class="fcell" href="/routes/coogee-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$85</span></a></td><td><a class="fcell" href="/routes/coogee-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$70</span></a></td><td><a class="fcell" href="/routes/coogee-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$100</span></a></td><td><a class="fcell" href="/routes/coogee-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$70</span></a></td></tr>
+<tr><td class="suburb-cell">Cronulla</td><td><a class="fcell" href="/routes/cronulla-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$115</span></a></td><td><a class="fcell" href="/routes/cronulla-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$125</span></a></td><td><a class="fcell" href="/routes/cronulla-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$160</span></a></td><td><a class="fcell" href="/routes/cronulla-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$165</span></a></td></tr>
+<tr><td class="suburb-cell">Darlinghurst</td><td><a class="fcell" href="/routes/darlinghurst-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$95</span></a></td><td><a class="fcell" href="/routes/darlinghurst-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$80</span></a></td><td><a class="fcell" href="/routes/darlinghurst-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$55</span></a></td><td><a class="fcell" href="/routes/darlinghurst-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$40</span></a></td></tr>
+<tr><td class="suburb-cell">Dee Why</td><td><a class="fcell" href="/routes/dee-why-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$195</span></a></td><td><a class="fcell" href="/routes/dee-why-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$200</span></a></td><td><a class="fcell" href="/routes/dee-why-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$140</span></a></td><td><a class="fcell" href="/routes/dee-why-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$120</span></a></td></tr>
+<tr><td class="suburb-cell">Double Bay</td><td><a class="fcell" href="/routes/double-bay-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$100</span></a></td><td><a class="fcell" href="/routes/double-bay-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$85</span></a></td><td><a class="fcell" href="/routes/double-bay-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$65</span></a></td><td><a class="fcell" href="/routes/double-bay-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$50</span></a></td></tr>
+<tr><td class="suburb-cell">Epping</td><td><a class="fcell" href="/routes/epping-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$180</span></a></td><td><a class="fcell" href="/routes/epping-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$190</span></a></td><td><a class="fcell" href="/routes/epping-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$140</span></a></td><td><a class="fcell" href="/routes/epping-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$120</span></a></td></tr>
+<tr><td class="suburb-cell">Fairfield</td><td><a class="fcell" href="/routes/fairfield-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$165</span></a></td><td><a class="fcell" href="/routes/fairfield-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$180</span></a></td><td><a class="fcell" href="/routes/fairfield-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$160</span></a></td><td><a class="fcell" href="/routes/fairfield-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$175</span></a></td></tr>
+<tr><td class="suburb-cell">Glebe</td><td><a class="fcell" href="/routes/glebe-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$75</span></a></td><td><a class="fcell" href="/routes/glebe-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$80</span></a></td><td><a class="fcell" href="/routes/glebe-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$40</span></a></td><td><a class="fcell" href="/routes/glebe-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$40</span></a></td></tr>
+<tr><td class="suburb-cell">Granville</td><td><a class="fcell" href="/routes/granville-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$150</span></a></td><td><a class="fcell" href="/routes/granville-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$155</span></a></td><td><a class="fcell" href="/routes/granville-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$125</span></a></td><td><a class="fcell" href="/routes/granville-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$140</span></a></td></tr>
+<tr><td class="suburb-cell">Hornsby</td><td><a class="fcell" href="/routes/hornsby-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$230</span></a></td><td><a class="fcell" href="/routes/hornsby-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$245</span></a></td><td><a class="fcell" href="/routes/hornsby-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$200</span></a></td><td><a class="fcell" href="/routes/hornsby-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$175</span></a></td></tr>
+<tr><td class="suburb-cell">Hurstville</td><td><a class="fcell" href="/routes/hurstville-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$75</span></a></td><td><a class="fcell" href="/routes/hurstville-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$90</span></a></td><td><a class="fcell" href="/routes/hurstville-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$125</span></a></td><td><a class="fcell" href="/routes/hurstville-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$140</span></a></td></tr>
+<tr><td class="suburb-cell">Kellyville</td><td><a class="fcell" href="/routes/kellyville-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$240</span></a></td><td><a class="fcell" href="/routes/kellyville-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$245</span></a></td><td><a class="fcell" href="/routes/kellyville-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$230</span></a></td><td><a class="fcell" href="/routes/kellyville-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$205</span></a></td></tr>
+<tr><td class="suburb-cell">Kogarah</td><td><a class="fcell" href="/routes/kogarah-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$60</span></a></td><td><a class="fcell" href="/routes/kogarah-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$75</span></a></td><td><a class="fcell" href="/routes/kogarah-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$110</span></a></td><td><a class="fcell" href="/routes/kogarah-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$115</span></a></td></tr>
+<tr><td class="suburb-cell">Leichhardt</td><td><a class="fcell" href="/routes/leichhardt-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$80</span></a></td><td><a class="fcell" href="/routes/leichhardt-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$80</span></a></td><td><a class="fcell" href="/routes/leichhardt-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$40</span></a></td><td><a class="fcell" href="/routes/leichhardt-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$65</span></a></td></tr>
+<tr><td class="suburb-cell">Liverpool</td><td><a class="fcell" href="/routes/liverpool-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$140</span></a></td><td><a class="fcell" href="/routes/liverpool-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$155</span></a></td><td><a class="fcell" href="/routes/liverpool-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$170</span></a></td><td><a class="fcell" href="/routes/liverpool-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$190</span></a></td></tr>
+<tr><td class="suburb-cell">Manly</td><td><a class="fcell" href="/routes/manly-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$185</span></a></td><td><a class="fcell" href="/routes/manly-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$180</span></a></td><td><a class="fcell" href="/routes/manly-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$130</span></a></td><td><a class="fcell" href="/routes/manly-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$110</span></a></td></tr>
+<tr><td class="suburb-cell">Maroubra</td><td><a class="fcell" href="/routes/maroubra-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$70</span></a></td><td><a class="fcell" href="/routes/maroubra-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$60</span></a></td><td><a class="fcell" href="/routes/maroubra-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$100</span></a></td><td><a class="fcell" href="/routes/maroubra-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$80</span></a></td></tr>
+<tr><td class="suburb-cell">Marrickville</td><td><a class="fcell" href="/routes/marrickville-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$60</span></a></td><td><a class="fcell" href="/routes/marrickville-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$75</span></a></td><td><a class="fcell" href="/routes/marrickville-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$55</span></a></td><td><a class="fcell" href="/routes/marrickville-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$80</span></a></td></tr>
+<tr><td class="suburb-cell">Merrylands</td><td><a class="fcell" href="/routes/merrylands-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$165</span></a></td><td><a class="fcell" href="/routes/merrylands-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$165</span></a></td><td><a class="fcell" href="/routes/merrylands-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$135</span></a></td><td><a class="fcell" href="/routes/merrylands-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$155</span></a></td></tr>
+<tr><td class="suburb-cell">Mosman</td><td><a class="fcell" href="/routes/mosman-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$140</span></a></td><td><a class="fcell" href="/routes/mosman-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$135</span></a></td><td><a class="fcell" href="/routes/mosman-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$85</span></a></td><td><a class="fcell" href="/routes/mosman-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$65</span></a></td></tr>
+<tr><td class="suburb-cell">Mt Druitt</td><td><a class="fcell" href="/routes/mt-druitt-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$235</span></a></td><td><a class="fcell" href="/routes/mt-druitt-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$240</span></a></td><td><a class="fcell" href="/routes/mt-druitt-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$210</span></a></td><td><a class="fcell" href="/routes/mt-druitt-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$225</span></a></td></tr>
+<tr><td class="suburb-cell">Newtown</td><td><a class="fcell" href="/routes/newtown-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$50</span></a></td><td><a class="fcell" href="/routes/newtown-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$55</span></a></td><td><a class="fcell" href="/routes/newtown-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$65</span></a></td><td><a class="fcell" href="/routes/newtown-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$65</span></a></td></tr>
+<tr><td class="suburb-cell">North Sydney</td><td><a class="fcell" href="/routes/north-sydney-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$125</span></a></td><td><a class="fcell" href="/routes/north-sydney-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$120</span></a></td><td><a class="fcell" href="/routes/north-sydney-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$70</span></a></td><td><a class="fcell" href="/routes/north-sydney-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$50</span></a></td></tr>
+<tr><td class="suburb-cell">Paddington</td><td><a class="fcell" href="/routes/paddington-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$90</span></a></td><td><a class="fcell" href="/routes/paddington-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$75</span></a></td><td><a class="fcell" href="/routes/paddington-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$65</span></a></td><td><a class="fcell" href="/routes/paddington-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$45</span></a></td></tr>
+<tr><td class="suburb-cell">Parramatta</td><td><a class="fcell" href="/routes/parramatta-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$155</span></a></td><td><a class="fcell" href="/routes/parramatta-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$160</span></a></td><td><a class="fcell" href="/routes/parramatta-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$130</span></a></td><td><a class="fcell" href="/routes/parramatta-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$145</span></a></td></tr>
+<tr><td class="suburb-cell">Penrith</td><td><a class="fcell" href="/routes/penrith-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$280</span></a></td><td><a class="fcell" href="/routes/penrith-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$285</span></a></td><td><a class="fcell" href="/routes/penrith-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$255</span></a></td><td><a class="fcell" href="/routes/penrith-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$270</span></a></td></tr>
+<tr><td class="suburb-cell">Pyrmont</td><td><a class="fcell" href="/routes/pyrmont-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$75</span></a></td><td><a class="fcell" href="/routes/pyrmont-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$80</span></a></td><td><a class="fcell" href="/routes/pyrmont-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$35</span></a></td><td><a class="fcell" href="/routes/pyrmont-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$35</span></a></td></tr>
+<tr><td class="suburb-cell">Randwick</td><td><a class="fcell" href="/routes/randwick-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$80</span></a></td><td><a class="fcell" href="/routes/randwick-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$75</span></a></td><td><a class="fcell" href="/routes/randwick-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$80</span></a></td><td><a class="fcell" href="/routes/randwick-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$60</span></a></td></tr>
+<tr><td class="suburb-cell">Redfern</td><td><a class="fcell" href="/routes/redfern-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$75</span></a></td><td><a class="fcell" href="/routes/redfern-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$65</span></a></td><td><a class="fcell" href="/routes/redfern-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$50</span></a></td><td><a class="fcell" href="/routes/redfern-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$50</span></a></td></tr>
+<tr><td class="suburb-cell">Rouse Hill</td><td><a class="fcell" href="/routes/rouse-hill-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$250</span></a></td><td><a class="fcell" href="/routes/rouse-hill-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$250</span></a></td><td><a class="fcell" href="/routes/rouse-hill-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$245</span></a></td><td><a class="fcell" href="/routes/rouse-hill-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$225</span></a></td></tr>
+<tr><td class="suburb-cell">Ryde</td><td><a class="fcell" href="/routes/ryde-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$145</span></a></td><td><a class="fcell" href="/routes/ryde-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$150</span></a></td><td><a class="fcell" href="/routes/ryde-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$85</span></a></td><td><a class="fcell" href="/routes/ryde-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$110</span></a></td></tr>
+<tr><td class="suburb-cell">St Leonards</td><td><a class="fcell" href="/routes/st-leonards-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$135</span></a></td><td><a class="fcell" href="/routes/st-leonards-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$135</span></a></td><td><a class="fcell" href="/routes/st-leonards-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$80</span></a></td><td><a class="fcell" href="/routes/st-leonards-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$60</span></a></td></tr>
+<tr><td class="suburb-cell">Strathfield</td><td><a class="fcell" href="/routes/strathfield-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$105</span></a></td><td><a class="fcell" href="/routes/strathfield-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$110</span></a></td><td><a class="fcell" href="/routes/strathfield-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$80</span></a></td><td><a class="fcell" href="/routes/strathfield-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$100</span></a></td></tr>
+<tr><td class="suburb-cell">Surry Hills</td><td><a class="fcell" href="/routes/surry-hills-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$80</span></a></td><td><a class="fcell" href="/routes/surry-hills-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$75</span></a></td><td><a class="fcell" href="/routes/surry-hills-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$55</span></a></td><td><a class="fcell" href="/routes/surry-hills-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$40</span></a></td></tr>
+<tr><td class="suburb-cell">Sydney Cbd</td><td><a class="fcell" href="/routes/sydney-cbd-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$85</span></a></td><td><a class="fcell" href="/routes/sydney-cbd-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$85</span></a></td><td><a class="fcell" href="/routes/sydney-cbd-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$40</span></a></td><td><a class="fcell" href="/routes/sydney-cbd-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$30</span></a></td></tr>
+<tr><td class="suburb-cell">Ultimo</td><td><a class="fcell" href="/routes/ultimo-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$85</span></a></td><td><a class="fcell" href="/routes/ultimo-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$85</span></a></td><td><a class="fcell" href="/routes/ultimo-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$40</span></a></td><td><a class="fcell" href="/routes/ultimo-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$40</span></a></td></tr>
+<tr><td class="suburb-cell">Vaucluse</td><td><a class="fcell" href="/routes/vaucluse-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$120</span></a></td><td><a class="fcell" href="/routes/vaucluse-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$110</span></a></td><td><a class="fcell" href="/routes/vaucluse-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$90</span></a></td><td><a class="fcell" href="/routes/vaucluse-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$75</span></a></td></tr>
+<tr><td class="suburb-cell">Westmead</td><td><a class="fcell" href="/routes/westmead-to-sydney-airport-t1/"><span class="d">SYD T1</span><span class="p">A$165</span></a></td><td><a class="fcell" href="/routes/westmead-to-sydney-airport-t2/"><span class="d">SYD T2/T3</span><span class="p">A$165</span></a></td><td><a class="fcell" href="/routes/westmead-to-white-bay-cruise-terminal/"><span class="d">White Bay</span><span class="p">A$135</span></a></td><td><a class="fcell" href="/routes/westmead-to-overseas-passenger-terminal/"><span class="d">OPT Quay</span><span class="p">A$155</span></a></td></tr>
+      </tbody>
+    </table>
+    <div class="nope" id="nope">No suburbs match that filter.</div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap row">
+    <div>© 2026 Sydney Fixed Fare Taxi · BSP licensed · Sydney, NSW</div>
+    <div><a href="/">Home</a> · <a href="tel:+61480782608">0480 782 608</a></div>
+  </div>
+</footer>
+
+<script>
+  // Simple client-side suburb filter — no framework
+  (function () {
+    var input = document.getElementById('filter');
+    var rows  = Array.prototype.slice.call(document.querySelectorAll('#routes-table tbody tr'));
+    var nope  = document.getElementById('nope');
+    input.addEventListener('input', function () {
+      var q = input.value.trim().toLowerCase();
+      var shown = 0;
+      rows.forEach(function (r) {
+        var name = r.querySelector('.suburb-cell').textContent.toLowerCase();
+        var match = !q || name.indexOf(q) !== -1;
+        r.style.display = match ? '' : 'none';
+        if (match) shown++;
+      });
+      nope.classList.toggle('show', shown === 0);
+    });
+  })();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "All Sydney Fixed-Fare Taxi Routes",
+  "url": "https://sydneyfixedfaretaxi.com/routes/",
+  "description": "204 fixed-fare taxi routes across Sydney, grouped by pickup suburb and destination.",
+  "isPartOf": {"@type":"WebSite","@id":"https://sydneyfixedfaretaxi.com/#website"}
+}
+</script>
+
+</body>
+</html>

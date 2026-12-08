@@ -1,0 +1,1899 @@
+{
+  "generated_at": "2026-05-17T11:31:39+00:00",
+  "fare_constants": {
+    "flagfall": 4.2,
+    "per_km": 2.5,
+    "per_min": 0.8,
+    "airport_surcharge": 4.5,
+    "round_up_to": 5
+  },
+  "vehicle_multipliers": {
+    "sedan": 1.0,
+    "suv": 1.15,
+    "maxi": 1.5,
+    "wheelchair": 1.0
+  },
+  "late_night_multiplier": 1.2,
+  "late_night_window_local": [
+    22,
+    6
+  ],
+  "suburbs": [
+    {
+      "slug": "parramatta",
+      "name": "Parramatta",
+      "postcode": "2150",
+      "region": "western"
+    },
+    {
+      "slug": "westmead",
+      "name": "Westmead",
+      "postcode": "2145",
+      "region": "western"
+    },
+    {
+      "slug": "blacktown",
+      "name": "Blacktown",
+      "postcode": "2148",
+      "region": "western"
+    },
+    {
+      "slug": "penrith",
+      "name": "Penrith",
+      "postcode": "2750",
+      "region": "western"
+    },
+    {
+      "slug": "liverpool",
+      "name": "Liverpool",
+      "postcode": "2170",
+      "region": "south-west"
+    },
+    {
+      "slug": "bankstown",
+      "name": "Bankstown",
+      "postcode": "2200",
+      "region": "south-west"
+    },
+    {
+      "slug": "auburn",
+      "name": "Auburn",
+      "postcode": "2144",
+      "region": "western"
+    },
+    {
+      "slug": "granville",
+      "name": "Granville",
+      "postcode": "2142",
+      "region": "western"
+    },
+    {
+      "slug": "merrylands",
+      "name": "Merrylands",
+      "postcode": "2160",
+      "region": "western"
+    },
+    {
+      "slug": "fairfield",
+      "name": "Fairfield",
+      "postcode": "2165",
+      "region": "south-west"
+    },
+    {
+      "slug": "cabramatta",
+      "name": "Cabramatta",
+      "postcode": "2166",
+      "region": "south-west"
+    },
+    {
+      "slug": "campbelltown",
+      "name": "Campbelltown",
+      "postcode": "2560",
+      "region": "south-west"
+    },
+    {
+      "slug": "mt-druitt",
+      "name": "Mt Druitt",
+      "postcode": "2770",
+      "region": "western"
+    },
+    {
+      "slug": "castle-hill",
+      "name": "Castle Hill",
+      "postcode": "2154",
+      "region": "hills"
+    },
+    {
+      "slug": "baulkham-hills",
+      "name": "Baulkham Hills",
+      "postcode": "2153",
+      "region": "hills"
+    },
+    {
+      "slug": "kellyville",
+      "name": "Kellyville",
+      "postcode": "2155",
+      "region": "hills"
+    },
+    {
+      "slug": "rouse-hill",
+      "name": "Rouse Hill",
+      "postcode": "2155",
+      "region": "hills"
+    },
+    {
+      "slug": "sydney-cbd",
+      "name": "Sydney CBD",
+      "postcode": "2000",
+      "region": "inner"
+    },
+    {
+      "slug": "surry-hills",
+      "name": "Surry Hills",
+      "postcode": "2010",
+      "region": "inner"
+    },
+    {
+      "slug": "darlinghurst",
+      "name": "Darlinghurst",
+      "postcode": "2010",
+      "region": "inner"
+    },
+    {
+      "slug": "paddington",
+      "name": "Paddington",
+      "postcode": "2021",
+      "region": "eastern"
+    },
+    {
+      "slug": "newtown",
+      "name": "Newtown",
+      "postcode": "2042",
+      "region": "inner-west"
+    },
+    {
+      "slug": "glebe",
+      "name": "Glebe",
+      "postcode": "2037",
+      "region": "inner"
+    },
+    {
+      "slug": "pyrmont",
+      "name": "Pyrmont",
+      "postcode": "2009",
+      "region": "inner"
+    },
+    {
+      "slug": "ultimo",
+      "name": "Ultimo",
+      "postcode": "2007",
+      "region": "inner"
+    },
+    {
+      "slug": "redfern",
+      "name": "Redfern",
+      "postcode": "2016",
+      "region": "inner"
+    },
+    {
+      "slug": "alexandria",
+      "name": "Alexandria",
+      "postcode": "2015",
+      "region": "inner"
+    },
+    {
+      "slug": "north-sydney",
+      "name": "North Sydney",
+      "postcode": "2060",
+      "region": "north"
+    },
+    {
+      "slug": "st-leonards",
+      "name": "St Leonards",
+      "postcode": "2065",
+      "region": "north"
+    },
+    {
+      "slug": "chatswood",
+      "name": "Chatswood",
+      "postcode": "2067",
+      "region": "north"
+    },
+    {
+      "slug": "mosman",
+      "name": "Mosman",
+      "postcode": "2088",
+      "region": "north"
+    },
+    {
+      "slug": "manly",
+      "name": "Manly",
+      "postcode": "2095",
+      "region": "northern-beaches"
+    },
+    {
+      "slug": "dee-why",
+      "name": "Dee Why",
+      "postcode": "2099",
+      "region": "northern-beaches"
+    },
+    {
+      "slug": "hornsby",
+      "name": "Hornsby",
+      "postcode": "2077",
+      "region": "north"
+    },
+    {
+      "slug": "epping",
+      "name": "Epping",
+      "postcode": "2121",
+      "region": "north"
+    },
+    {
+      "slug": "ryde",
+      "name": "Ryde",
+      "postcode": "2112",
+      "region": "north"
+    },
+    {
+      "slug": "bondi",
+      "name": "Bondi",
+      "postcode": "2026",
+      "region": "eastern"
+    },
+    {
+      "slug": "bondi-junction",
+      "name": "Bondi Junction",
+      "postcode": "2022",
+      "region": "eastern"
+    },
+    {
+      "slug": "randwick",
+      "name": "Randwick",
+      "postcode": "2031",
+      "region": "eastern"
+    },
+    {
+      "slug": "maroubra",
+      "name": "Maroubra",
+      "postcode": "2035",
+      "region": "eastern"
+    },
+    {
+      "slug": "coogee",
+      "name": "Coogee",
+      "postcode": "2034",
+      "region": "eastern"
+    },
+    {
+      "slug": "double-bay",
+      "name": "Double Bay",
+      "postcode": "2028",
+      "region": "eastern"
+    },
+    {
+      "slug": "vaucluse",
+      "name": "Vaucluse",
+      "postcode": "2030",
+      "region": "eastern"
+    },
+    {
+      "slug": "leichhardt",
+      "name": "Leichhardt",
+      "postcode": "2040",
+      "region": "inner-west"
+    },
+    {
+      "slug": "marrickville",
+      "name": "Marrickville",
+      "postcode": "2204",
+      "region": "inner-west"
+    },
+    {
+      "slug": "burwood",
+      "name": "Burwood",
+      "postcode": "2134",
+      "region": "inner-west"
+    },
+    {
+      "slug": "strathfield",
+      "name": "Strathfield",
+      "postcode": "2135",
+      "region": "inner-west"
+    },
+    {
+      "slug": "ashfield",
+      "name": "Ashfield",
+      "postcode": "2131",
+      "region": "inner-west"
+    },
+    {
+      "slug": "hurstville",
+      "name": "Hurstville",
+      "postcode": "2220",
+      "region": "south"
+    },
+    {
+      "slug": "kogarah",
+      "name": "Kogarah",
+      "postcode": "2217",
+      "region": "south"
+    },
+    {
+      "slug": "cronulla",
+      "name": "Cronulla",
+      "postcode": "2230",
+      "region": "south"
+    }
+  ],
+  "destinations": [
+    {
+      "slug": "sydney-airport-t1",
+      "short": "Sydney Airport T1",
+      "title_short": "SYD Airport T1",
+      "name": "Sydney Airport T1 (International)",
+      "type": "airport",
+      "airport_surcharge": true,
+      "tolls": 5
+    },
+    {
+      "slug": "sydney-airport-t2",
+      "short": "Sydney Airport T2/T3",
+      "title_short": "SYD Airport T2",
+      "name": "Sydney Airport T2/T3 (Domestic)",
+      "type": "airport",
+      "airport_surcharge": true,
+      "tolls": 5
+    },
+    {
+      "slug": "white-bay-cruise-terminal",
+      "short": "White Bay Cruise Terminal",
+      "title_short": "White Bay Cruise",
+      "name": "White Bay Cruise Terminal",
+      "type": "cruise",
+      "airport_surcharge": false,
+      "tolls": 3
+    },
+    {
+      "slug": "overseas-passenger-terminal",
+      "short": "Overseas Passenger Terminal",
+      "title_short": "OPT Circular Quay",
+      "name": "Overseas Passenger Terminal (Circular Quay)",
+      "type": "cruise",
+      "airport_surcharge": false,
+      "tolls": 2
+    }
+  ],
+  "fares": {
+    "parramatta": {
+      "sydney-airport-t1": {
+        "km": 24.9,
+        "min": 25,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 25.7,
+        "min": 26,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 21.6,
+        "min": 29,
+        "source": "google",
+        "toll_aud": 8,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 25.0,
+        "min": 32,
+        "source": "google",
+        "toll_aud": 10,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "westmead": {
+      "sydney-airport-t1": {
+        "km": 27.8,
+        "min": 26,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 28.6,
+        "min": 26,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 24.6,
+        "min": 29,
+        "source": "google",
+        "toll_aud": 8,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 27.9,
+        "min": 33,
+        "source": "google",
+        "toll_aud": 10,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "blacktown": {
+      "sydney-airport-t1": {
+        "km": 37.4,
+        "min": 35,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 38.2,
+        "min": 36,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 34.2,
+        "min": 38,
+        "source": "google",
+        "toll_aud": 8,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 42.0,
+        "min": 39,
+        "source": "google",
+        "toll_aud": 10,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "penrith": {
+      "sydney-airport-t1": {
+        "km": 58.9,
+        "min": 46,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 59.7,
+        "min": 46,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 55.6,
+        "min": 49,
+        "source": "google",
+        "toll_aud": 8,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 59.0,
+        "min": 52,
+        "source": "google",
+        "toll_aud": 10,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "liverpool": {
+      "sydney-airport-t1": {
+        "km": 25.4,
+        "min": 22,
+        "source": "google",
+        "toll_aud": 8,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 29.1,
+        "min": 25,
+        "source": "google",
+        "toll_aud": 8,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 35.9,
+        "min": 32,
+        "source": "google",
+        "toll_aud": 6,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 39.1,
+        "min": 39,
+        "source": "google",
+        "toll_aud": 7,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "bankstown": {
+      "sydney-airport-t1": {
+        "km": 15.7,
+        "min": 18,
+        "source": "google",
+        "toll_aud": 8,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 19.3,
+        "min": 21,
+        "source": "google",
+        "toll_aud": 8,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 26.2,
+        "min": 27,
+        "source": "google",
+        "toll_aud": 6,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 29.4,
+        "min": 34,
+        "source": "google",
+        "toll_aud": 7,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "auburn": {
+      "sydney-airport-t1": {
+        "km": 22.4,
+        "min": 26,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 23.2,
+        "min": 27,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 19.1,
+        "min": 30,
+        "source": "google",
+        "toll_aud": 8,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 22.5,
+        "min": 32,
+        "source": "google",
+        "toll_aud": 10,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "granville": {
+      "sydney-airport-t1": {
+        "km": 23.9,
+        "min": 24,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 24.7,
+        "min": 25,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 20.7,
+        "min": 28,
+        "source": "google",
+        "toll_aud": 8,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 24.1,
+        "min": 31,
+        "source": "google",
+        "toll_aud": 10,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "merrylands": {
+      "sydney-airport-t1": {
+        "km": 27.2,
+        "min": 26,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 27.9,
+        "min": 26,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 23.9,
+        "min": 29,
+        "source": "google",
+        "toll_aud": 8,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 27.3,
+        "min": 32,
+        "source": "google",
+        "toll_aud": 10,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "fairfield": {
+      "sydney-airport-t1": {
+        "km": 28.9,
+        "min": 35,
+        "source": "google",
+        "toll_aud": 8,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 33.6,
+        "min": 37,
+        "source": "google",
+        "toll_aud": 8,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 29.5,
+        "min": 40,
+        "source": "google",
+        "toll_aud": 6,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 32.9,
+        "min": 43,
+        "source": "google",
+        "toll_aud": 7,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "cabramatta": {
+      "sydney-airport-t1": {
+        "km": 29.9,
+        "min": 30,
+        "source": "google",
+        "toll_aud": 8,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 33.5,
+        "min": 34,
+        "source": "google",
+        "toll_aud": 8,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 40.4,
+        "min": 40,
+        "source": "google",
+        "toll_aud": 6,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 43.6,
+        "min": 47,
+        "source": "google",
+        "toll_aud": 7,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "campbelltown": {
+      "sydney-airport-t1": {
+        "km": 43.3,
+        "min": 34,
+        "source": "google",
+        "toll_aud": 8,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 46.9,
+        "min": 37,
+        "source": "google",
+        "toll_aud": 8,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 53.8,
+        "min": 43,
+        "source": "google",
+        "toll_aud": 6,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 57.0,
+        "min": 50,
+        "source": "google",
+        "toll_aud": 7,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "mt-druitt": {
+      "sydney-airport-t1": {
+        "km": 46.4,
+        "min": 40,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 47.2,
+        "min": 40,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 43.1,
+        "min": 43,
+        "source": "google",
+        "toll_aud": 8,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 46.5,
+        "min": 46,
+        "source": "google",
+        "toll_aud": 10,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "castle-hill": {
+      "sydney-airport-t1": {
+        "km": 36.8,
+        "min": 40,
+        "source": "google",
+        "toll_aud": 17,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 37.6,
+        "min": 40,
+        "source": "google",
+        "toll_aud": 17,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 38.0,
+        "min": 42,
+        "source": "google",
+        "toll_aud": 10,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 33.0,
+        "min": 37,
+        "source": "google",
+        "toll_aud": 10,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "baulkham-hills": {
+      "sydney-airport-t1": {
+        "km": 32.0,
+        "min": 32,
+        "source": "google",
+        "toll_aud": 17,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 32.8,
+        "min": 32,
+        "source": "google",
+        "toll_aud": 17,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 35.7,
+        "min": 34,
+        "source": "google",
+        "toll_aud": 10,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 30.6,
+        "min": 30,
+        "source": "google",
+        "toll_aud": 10,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "kellyville": {
+      "sydney-airport-t1": {
+        "km": 43.4,
+        "min": 43,
+        "source": "google",
+        "toll_aud": 17,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 44.2,
+        "min": 43,
+        "source": "google",
+        "toll_aud": 17,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 47.1,
+        "min": 44,
+        "source": "google",
+        "toll_aud": 10,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 42.0,
+        "min": 40,
+        "source": "google",
+        "toll_aud": 10,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "rouse-hill": {
+      "sydney-airport-t1": {
+        "km": 43.8,
+        "min": 49,
+        "source": "google",
+        "toll_aud": 17,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 44.5,
+        "min": 49,
+        "source": "google",
+        "toll_aud": 17,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 50.7,
+        "min": 50,
+        "source": "google",
+        "toll_aud": 10,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 45.6,
+        "min": 46,
+        "source": "google",
+        "toll_aud": 10,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "sydney-cbd": {
+      "sydney-airport-t1": {
+        "km": 12.7,
+        "min": 17,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 13.5,
+        "min": 18,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 6.2,
+        "min": 11,
+        "source": "google",
+        "toll_aud": 0,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 2.8,
+        "min": 10,
+        "source": "google",
+        "toll_aud": 0,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "surry-hills": {
+      "sydney-airport-t1": {
+        "km": 10.5,
+        "min": 22,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 9.6,
+        "min": 18,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 7.8,
+        "min": 18,
+        "source": "google",
+        "toll_aud": 0,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 4.8,
+        "min": 17,
+        "source": "google",
+        "toll_aud": 0,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "darlinghurst": {
+      "sydney-airport-t1": {
+        "km": 14.7,
+        "min": 20,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 11.5,
+        "min": 17,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 9.0,
+        "min": 16,
+        "source": "google",
+        "toll_aud": 0,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 4.5,
+        "min": 15,
+        "source": "google",
+        "toll_aud": 0,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "paddington": {
+      "sydney-airport-t1": {
+        "km": 14.6,
+        "min": 22,
+        "source": "google",
+        "toll_aud": 2,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 10.2,
+        "min": 18,
+        "source": "google",
+        "toll_aud": 2,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 9.8,
+        "min": 17,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 5.9,
+        "min": 15,
+        "source": "google",
+        "toll_aud": 0,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "newtown": {
+      "sydney-airport-t1": {
+        "km": 4.8,
+        "min": 6,
+        "source": "google",
+        "toll_aud": 4,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 5.6,
+        "min": 7,
+        "source": "google",
+        "toll_aud": 4,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 11.7,
+        "min": 18,
+        "source": "google",
+        "toll_aud": 0,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 7.4,
+        "min": 22,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "glebe": {
+      "sydney-airport-t1": {
+        "km": 11.0,
+        "min": 16,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 11.8,
+        "min": 17,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 5.6,
+        "min": 11,
+        "source": "google",
+        "toll_aud": 0,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 5.2,
+        "min": 15,
+        "source": "google",
+        "toll_aud": 0,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "pyrmont": {
+      "sydney-airport-t1": {
+        "km": 11.2,
+        "min": 15,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 12.0,
+        "min": 16,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 4.7,
+        "min": 9,
+        "source": "google",
+        "toll_aud": 0,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 3.8,
+        "min": 12,
+        "source": "google",
+        "toll_aud": 0,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "ultimo": {
+      "sydney-airport-t1": {
+        "km": 12.4,
+        "min": 18,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 13.1,
+        "min": 18,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 5.8,
+        "min": 12,
+        "source": "google",
+        "toll_aud": 0,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 4.6,
+        "min": 14,
+        "source": "google",
+        "toll_aud": 0,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "redfern": {
+      "sydney-airport-t1": {
+        "km": 9.6,
+        "min": 19,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 6.3,
+        "min": 16,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 7.4,
+        "min": 16,
+        "source": "google",
+        "toll_aud": 0,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 6.2,
+        "min": 18,
+        "source": "google",
+        "toll_aud": 0,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "alexandria": {
+      "sydney-airport-t1": {
+        "km": 6.7,
+        "min": 14,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 4.1,
+        "min": 11,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 10.6,
+        "min": 14,
+        "source": "google",
+        "toll_aud": 0,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 13.8,
+        "min": 22,
+        "source": "google",
+        "toll_aud": 0,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "north-sydney": {
+      "sydney-airport-t1": {
+        "km": 16.6,
+        "min": 21,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 16.0,
+        "min": 20,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 10.1,
+        "min": 15,
+        "source": "google",
+        "toll_aud": 5,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 5.0,
+        "min": 11,
+        "source": "google",
+        "toll_aud": 5,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "st-leonards": {
+      "sydney-airport-t1": {
+        "km": 18.7,
+        "min": 26,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 18.7,
+        "min": 23,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 12.2,
+        "min": 20,
+        "source": "google",
+        "toll_aud": 5,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 7.1,
+        "min": 16,
+        "source": "google",
+        "toll_aud": 5,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "chatswood": {
+      "sydney-airport-t1": {
+        "km": 19.9,
+        "min": 27,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 22.2,
+        "min": 26,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 17.1,
+        "min": 22,
+        "source": "google",
+        "toll_aud": 5,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 12.0,
+        "min": 18,
+        "source": "google",
+        "toll_aud": 5,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "mosman": {
+      "sydney-airport-t1": {
+        "km": 20.0,
+        "min": 27,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 18.6,
+        "min": 25,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 13.4,
+        "min": 21,
+        "source": "google",
+        "toll_aud": 5,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 8.4,
+        "min": 17,
+        "source": "google",
+        "toll_aud": 5,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "manly": {
+      "sydney-airport-t1": {
+        "km": 28.5,
+        "min": 44,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 27.1,
+        "min": 42,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 21.9,
+        "min": 39,
+        "source": "google",
+        "toll_aud": 5,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 16.8,
+        "min": 35,
+        "source": "google",
+        "toll_aud": 5,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "dee-why": {
+      "sydney-airport-t1": {
+        "km": 30.5,
+        "min": 47,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 33.7,
+        "min": 44,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 23.9,
+        "min": 41,
+        "source": "google",
+        "toll_aud": 5,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 18.9,
+        "min": 37,
+        "source": "google",
+        "toll_aud": 5,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "hornsby": {
+      "sydney-airport-t1": {
+        "km": 41.5,
+        "min": 46,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 46.9,
+        "min": 46,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 41.8,
+        "min": 43,
+        "source": "google",
+        "toll_aud": 5,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 36.7,
+        "min": 38,
+        "source": "google",
+        "toll_aud": 5,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "epping": {
+      "sydney-airport-t1": {
+        "km": 29.6,
+        "min": 33,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 33.3,
+        "min": 33,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 28.2,
+        "min": 30,
+        "source": "google",
+        "toll_aud": 5,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 23.1,
+        "min": 25,
+        "source": "google",
+        "toll_aud": 5,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "ryde": {
+      "sydney-airport-t1": {
+        "km": 22.6,
+        "min": 23,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 23.4,
+        "min": 23,
+        "source": "google",
+        "toll_aud": 13,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 12.6,
+        "min": 24,
+        "source": "google",
+        "toll_aud": 5,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 19.4,
+        "min": 27,
+        "source": "google",
+        "toll_aud": 5,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "bondi": {
+      "sydney-airport-t1": {
+        "km": 17.9,
+        "min": 28,
+        "source": "google",
+        "toll_aud": 2,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 13.6,
+        "min": 24,
+        "source": "google",
+        "toll_aud": 2,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 12.4,
+        "min": 23,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 9.4,
+        "min": 22,
+        "source": "google",
+        "toll_aud": 0,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "bondi-junction": {
+      "sydney-airport-t1": {
+        "km": 17.1,
+        "min": 25,
+        "source": "google",
+        "toll_aud": 2,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 12.7,
+        "min": 21,
+        "source": "google",
+        "toll_aud": 2,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 11.6,
+        "min": 21,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 8.6,
+        "min": 19,
+        "source": "google",
+        "toll_aud": 0,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "randwick": {
+      "sydney-airport-t1": {
+        "km": 11.3,
+        "min": 22,
+        "source": "google",
+        "toll_aud": 2,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 10.5,
+        "min": 18,
+        "source": "google",
+        "toll_aud": 2,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 12.9,
+        "min": 23,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 9.0,
+        "min": 21,
+        "source": "google",
+        "toll_aud": 0,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "maroubra": {
+      "sydney-airport-t1": {
+        "km": 9.7,
+        "min": 17,
+        "source": "google",
+        "toll_aud": 2,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 6.5,
+        "min": 13,
+        "source": "google",
+        "toll_aud": 2,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 17.6,
+        "min": 25,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 14.3,
+        "min": 24,
+        "source": "google",
+        "toll_aud": 0,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "coogee": {
+      "sydney-airport-t1": {
+        "km": 11.6,
+        "min": 22,
+        "source": "google",
+        "toll_aud": 2,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 8.4,
+        "min": 19,
+        "source": "google",
+        "toll_aud": 2,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 16.7,
+        "min": 28,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 11.2,
+        "min": 26,
+        "source": "google",
+        "toll_aud": 0,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "double-bay": {
+      "sydney-airport-t1": {
+        "km": 16.1,
+        "min": 23,
+        "source": "google",
+        "toll_aud": 2,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 13.2,
+        "min": 20,
+        "source": "google",
+        "toll_aud": 2,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 9.5,
+        "min": 17,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 6.5,
+        "min": 17,
+        "source": "google",
+        "toll_aud": 0,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "vaucluse": {
+      "sydney-airport-t1": {
+        "km": 21.0,
+        "min": 31,
+        "source": "google",
+        "toll_aud": 2,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 18.1,
+        "min": 28,
+        "source": "google",
+        "toll_aud": 2,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 14.4,
+        "min": 25,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 12.0,
+        "min": 25,
+        "source": "google",
+        "toll_aud": 0,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "leichhardt": {
+      "sydney-airport-t1": {
+        "km": 10.6,
+        "min": 15,
+        "source": "google",
+        "toll_aud": 4,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 11.4,
+        "min": 16,
+        "source": "google",
+        "toll_aud": 4,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 5.2,
+        "min": 11,
+        "source": "google",
+        "toll_aud": 0,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 8.4,
+        "min": 19,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "marrickville": {
+      "sydney-airport-t1": {
+        "km": 5.4,
+        "min": 12,
+        "source": "google",
+        "toll_aud": 4,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 9.0,
+        "min": 16,
+        "source": "google",
+        "toll_aud": 4,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 8.3,
+        "min": 20,
+        "source": "google",
+        "toll_aud": 0,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 11.6,
+        "min": 27,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "burwood": {
+      "sydney-airport-t1": {
+        "km": 14.6,
+        "min": 20,
+        "source": "google",
+        "toll_aud": 4,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 15.4,
+        "min": 20,
+        "source": "google",
+        "toll_aud": 4,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 11.3,
+        "min": 23,
+        "source": "google",
+        "toll_aud": 0,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 14.8,
+        "min": 26,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "strathfield": {
+      "sydney-airport-t1": {
+        "km": 17.6,
+        "min": 20,
+        "source": "google",
+        "toll_aud": 4,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 18.4,
+        "min": 21,
+        "source": "google",
+        "toll_aud": 4,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 14.4,
+        "min": 23,
+        "source": "google",
+        "toll_aud": 0,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 17.7,
+        "min": 27,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "ashfield": {
+      "sydney-airport-t1": {
+        "km": 13.2,
+        "min": 17,
+        "source": "google",
+        "toll_aud": 4,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 14.0,
+        "min": 18,
+        "source": "google",
+        "toll_aud": 4,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 9.8,
+        "min": 20,
+        "source": "google",
+        "toll_aud": 0,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 13.3,
+        "min": 23,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "hurstville": {
+      "sydney-airport-t1": {
+        "km": 10.3,
+        "min": 15,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 13.9,
+        "min": 19,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 23.0,
+        "min": 27,
+        "source": "google",
+        "toll_aud": 6,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 26.2,
+        "min": 34,
+        "source": "google",
+        "toll_aud": 5,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "kogarah": {
+      "sydney-airport-t1": {
+        "km": 6.8,
+        "min": 14,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 10.1,
+        "min": 16,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 17.7,
+        "min": 26,
+        "source": "google",
+        "toll_aud": 6,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 20.4,
+        "min": 29,
+        "source": "google",
+        "toll_aud": 5,
+        "toll_source": "regional_estimate"
+      }
+    },
+    "cronulla": {
+      "sydney-airport-t1": {
+        "km": 17.8,
+        "min": 31,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      },
+      "sydney-airport-t2": {
+        "km": 20.8,
+        "min": 31,
+        "source": "google",
+        "toll_aud": 3,
+        "toll_source": "regional_estimate"
+      },
+      "white-bay-cruise-terminal": {
+        "km": 28.7,
+        "min": 43,
+        "source": "google",
+        "toll_aud": 6,
+        "toll_source": "regional_estimate"
+      },
+      "overseas-passenger-terminal": {
+        "km": 31.2,
+        "min": 44,
+        "source": "google",
+        "toll_aud": 5,
+        "toll_source": "regional_estimate"
+      }
+    }
+  }
+}

@@ -1,0 +1,547 @@
+/*!
+ * fare-calc.css — Sydney Fixed Fare Taxi calculator widget.
+ * Drop-in, self-scoped under .ffc.
+ * Variables fall back so the widget looks right whether or not the host page
+ * defines them.
+ */
+.ffc {
+  --ffc-ink:       #0F1E3D;
+  --ffc-ink-2:     #2A3754;
+  --ffc-ink-3:     #6B7591;
+  --ffc-line:      #E4E8EF;
+  --ffc-line-dark: #CBD2DE;
+  --ffc-bg:        #ffffff;
+  --ffc-bg-soft:   #F5F7FA;
+  --ffc-gold:      #C4A35E;
+  --ffc-gold-2:    #a07a32;
+  --ffc-gold-soft: #f7efd9;
+  --ffc-red:       #c53030;
+  --ffc-blue-info: #1e6fd9;
+  --ffc-info-bg:   #eaf2fb;
+
+  font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--ffc-ink-2);
+  background: var(--ffc-bg);
+  border: 1px solid var(--ffc-line);
+  border-radius: 16px;
+  padding: 26px;
+  box-shadow: 0 14px 36px rgba(13,21,33,.08);
+  display: block;
+  max-width: 100%;
+}
+.ffc * { box-sizing: border-box; }
+
+.ffc-honey { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
+
+.ffc-form { display: flex; flex-direction: column; gap: 16px; }
+
+.ffc-row { display: grid; gap: 10px; align-items: end; }
+.ffc-row-route { grid-template-columns: 1fr auto 1fr; }
+.ffc-row-address { grid-template-columns: 1fr 1fr; gap: 12px; }
+.ffc-row-options { grid-template-columns: 1.6fr 70px 78px 78px 78px; }
+.ffc-luggage-hint {
+  font-size: 12px;
+  color: var(--ffc-ink-3);
+  line-height: 1.45;
+  margin: -8px 2px -4px;
+}
+
+/* ---- Tier picker (Premium Sedan / SUV / People Mover) -------------- */
+.ffc-tier-row {
+  background: var(--ffc-bg-soft);
+  border: 1px solid var(--ffc-line);
+  border-radius: 12px;
+  padding: 14px 14px 12px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.ffc-tier-row-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-weight: 700;
+  color: var(--ffc-ink);
+}
+.ffc-tier-row-sub {
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ffc-ink-3);
+  font-size: 11px;
+}
+.ffc-tier-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.ffc-tier {
+  appearance: none;
+  -webkit-appearance: none;
+  background: #fff;
+  border: 2px solid var(--ffc-line);
+  border-radius: 12px;
+  padding: 14px 13px 12px;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  color: var(--ffc-ink-2);
+  display: flex; flex-direction: column; gap: 6px;
+  transition: border-color .15s, box-shadow .15s, transform .08s;
+  position: relative;
+}
+.ffc-tier:hover:not(.is-disabled) {
+  border-color: var(--ffc-ink-3);
+}
+.ffc-tier.is-selected {
+  border-color: var(--ffc-gold);
+  box-shadow: 0 0 0 3px var(--ffc-gold-soft);
+}
+.ffc-tier.is-disabled {
+  opacity: .42;
+  cursor: not-allowed;
+  background: var(--ffc-bg-soft);
+}
+.ffc-tier-head {
+  display: flex; flex-direction: column; gap: 2px;
+}
+.ffc-tier-name {
+  font-family: 'Cormorant Garamond', 'Hanken Grotesk', serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ffc-ink);
+  letter-spacing: -.01em;
+  line-height: 1.1;
+}
+.ffc-tier-eg {
+  font-size: 11px;
+  color: var(--ffc-ink-3);
+  line-height: 1.35;
+}
+.ffc-tier-cap {
+  font-size: 12px;
+  color: var(--ffc-ink-2);
+  line-height: 1.4;
+  flex: 1;
+}
+.ffc-tier-price {
+  display: flex; align-items: baseline; gap: 3px;
+  font-family: 'Cormorant Garamond', 'Hanken Grotesk', serif;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ffc-ink);
+}
+.ffc-tier-price .ffc-cur { font-size: 14px; font-weight: 500; color: var(--ffc-ink-3); }
+.ffc-tier-tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  min-height: 14px;
+  line-height: 1.2;
+  color: var(--ffc-ink-3);
+}
+.ffc-tier-tag.is-recommended { color: var(--ffc-gold-2); }
+.ffc-tier-tag.is-upgrade { color: var(--ffc-blue-info); }
+.ffc-tier-tag.is-blocked { color: var(--ffc-red); }
+
+.ffc-wheelchair-toggle {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: 1px dashed var(--ffc-line-dark);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ffc-ink-2);
+  cursor: pointer;
+  display: flex; align-items: center; gap: 10px;
+  text-align: left;
+}
+.ffc-wheelchair-toggle:hover { border-color: var(--ffc-ink-3); }
+.ffc-wheelchair-toggle.is-on {
+  background: var(--ffc-gold-soft);
+  border-style: solid;
+  border-color: var(--ffc-gold);
+  color: var(--ffc-ink);
+}
+.ffc-wheel-icon { font-size: 18px; line-height: 1; }
+.ffc-wheel-text { flex: 1; }
+.ffc-wheel-action { font-weight: 600; color: var(--ffc-gold-2); }
+
+/* Bulky/oversize item toggle (surfboard, golf clubs, pram, boxes) — same
+   visual language as the wheelchair toggle above. Operator 2026-09-23. */
+.ffc-oversize-toggle {
+  appearance: none; -webkit-appearance: none;
+  background: transparent; border: 1px dashed var(--ffc-line-dark);
+  border-radius: 10px; padding: 8px 12px; font: inherit; font-size: 13px;
+  color: var(--ffc-ink-2); cursor: pointer;
+  display: flex; align-items: center; gap: 10px; text-align: left;
+  width: 100%; margin-bottom: 8px;
+}
+.ffc-oversize-toggle:hover { border-color: var(--ffc-ink-3); }
+.ffc-oversize-toggle.is-on {
+  background: var(--ffc-gold-soft); border-style: solid; border-color: var(--ffc-gold); color: var(--ffc-ink);
+}
+
+/* ---- Google Places suggestion dropdown ------------------------------ */
+.ffc-places-dropdown {
+  position: absolute;
+  z-index: 60;
+  background: #fff;
+  border: 1px solid var(--ffc-line-dark);
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(13,21,33,.12);
+  max-height: 280px;
+  overflow-y: auto;
+  display: flex; flex-direction: column;
+}
+.ffc-places-item {
+  appearance: none;
+  -webkit-appearance: none;
+  background: #fff;
+  border: 0;
+  border-bottom: 1px solid var(--ffc-line);
+  padding: 11px 14px;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  display: flex; flex-direction: column; gap: 2px;
+  color: var(--ffc-ink-2);
+}
+.ffc-places-item:last-child { border-bottom: 0; }
+.ffc-places-item:hover,
+.ffc-places-item.is-active {
+  background: var(--ffc-gold-soft);
+  color: var(--ffc-ink);
+}
+.ffc-places-main {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ffc-ink);
+  line-height: 1.3;
+}
+.ffc-places-sec {
+  font-size: 12px;
+  color: var(--ffc-ink-3);
+  line-height: 1.3;
+}
+.ffc-row-second {
+  background: var(--ffc-gold-soft);
+  border: 1px solid var(--ffc-gold);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: grid; grid-template-columns: 1fr;
+}
+.ffc-row-extras {
+  background: var(--ffc-bg-soft);
+  border: 1px solid var(--ffc-line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center;
+}
+
+.ffc-req { color: var(--ffc-red); font-weight: 700; }
+.ffc-opt { font-weight: 500; color: var(--ffc-ink-3); text-transform: none; letter-spacing: 0; }
+.ffc-hint { font-size: 12px; color: var(--ffc-ink-3); margin-top: 6px; line-height: 1.4; }
+.ffc-banner-warn {
+  background: #fff5e0;
+  border: 1px solid #fbe2a5;
+  color: #6e4a14;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.ffc-banner-warn strong { color: #4a2f08; }
+.ffc-banner-warn em { font-style: italic; color: #6e4a14; }
+.ffc input[type=text] {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--ffc-line);
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: inherit;
+  background: #fff;
+  color: var(--ffc-ink);
+}
+.ffc input[type=text]:focus { outline: 2px solid var(--ffc-gold); outline-offset: -1px; border-color: var(--ffc-gold); }
+
+.ffc-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ffc-narrow { max-width: 100px; }
+.ffc-label {
+  font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .12em;
+  color: var(--ffc-ink-3);
+}
+.ffc select,
+.ffc input[type=number],
+.ffc input[type=datetime-local] {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--ffc-line);
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  background: #fff;
+  color: var(--ffc-ink);
+  appearance: none;
+}
+.ffc select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236f7888' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; background-size: 14px; padding-right: 32px; }
+.ffc select:focus,
+.ffc input:focus { outline: 2px solid var(--ffc-gold); outline-offset: -1px; border-color: var(--ffc-gold); }
+
+.ffc-arrow {
+  font-size: 22px; color: var(--ffc-gold); font-weight: 600;
+  align-self: end; padding-bottom: 12px; user-select: none;
+}
+
+.ffc-extras-label {
+  font-size: 12px; font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--ffc-ink-3);
+  width: 100%; margin-bottom: 2px;
+}
+.ffc-chk { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; color: var(--ffc-ink-2); }
+.ffc-chk input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--ffc-gold); cursor: pointer; }
+.ffc-chk:hover { color: var(--ffc-ink); }
+.ffc-px { font-weight: 700; color: var(--ffc-gold); font-size: 13px; margin-left: 4px; }
+.ffc-px-free { color: #1e7a4a; }
+
+.ffc-banner { padding: 11px 14px; border-radius: 10px; font-size: 14px; }
+.ffc-banner-info { background: var(--ffc-info-bg); border: 1px solid #b5cfee; color: var(--ffc-blue-info); }
+.ffc-banner-info strong { color: #14457e; }
+.ffc-banner-err  { background: #fdecec; border: 1px solid #fab1b1; color: var(--ffc-red); }
+
+.ffc-result {
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--ffc-ink);
+  color: #fff;
+  border-radius: 12px;
+  padding: 18px 22px;
+  gap: 14px;
+}
+.ffc-result-label {
+  font-size: 11px; font-weight: 700; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--ffc-gold);
+  display: block; margin-bottom: 4px;
+}
+.ffc-result-detail { font-size: 13px; color: #cfd4dc; }
+.ffc-result-price { display: flex; align-items: baseline; gap: 4px; }
+.ffc-cur { font-size: 18px; color: #cfd4dc; font-weight: 500; }
+.ffc-result-price [data-role=fare] { font-size: 40px; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+
+.ffc-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.ffc-btn {
+  flex: 1; min-width: 200px;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 14px 22px;
+  font-family: inherit; font-weight: 700; font-size: 15px;
+  border-radius: 10px; border: 1px solid transparent;
+  text-decoration: none; cursor: pointer;
+  transition: .18s ease;
+}
+.ffc-btn-primary { background: var(--ffc-gold); color: #fff; }
+.ffc-btn-primary:hover { background: var(--ffc-gold-2); transform: translateY(-1px); }
+.ffc-btn-ghost   { background: transparent; color: var(--ffc-ink); border-color: var(--ffc-line-dark); }
+.ffc-btn-ghost:hover   { background: var(--ffc-ink); color: #fff; border-color: var(--ffc-ink); }
+
+.ffc-fine { font-size: 12px; color: var(--ffc-ink-3); text-align: center; margin: 0; }
+
+.ffc-failed { padding: 18px; text-align: center; color: var(--ffc-ink-3); font-size: 14px; }
+
+/* Compact variant (route page sidebar) */
+.ffc--compact { padding: 18px; }
+.ffc--compact .ffc-row-route { grid-template-columns: 1fr; gap: 8px; }
+.ffc--compact .ffc-arrow { display: none; }
+.ffc--compact .ffc-row-options { grid-template-columns: 1fr 1fr; }
+.ffc--compact .ffc-tier-grid { grid-template-columns: 1fr; }
+.ffc--compact .ffc-narrow { max-width: 100%; }
+.ffc--compact .ffc-result-price [data-role=fare] { font-size: 32px; }
+
+/* Mobile */
+@media (max-width: 860px) {
+  .ffc-tier-grid { grid-template-columns: 1fr; }
+  .ffc-tier { flex-direction: row; align-items: center; flex-wrap: wrap; }
+  .ffc-tier-head { flex: 1 1 60%; }
+  .ffc-tier-cap { flex: 1 1 100%; order: 4; }
+  .ffc-tier-price { flex: 0 0 auto; }
+  .ffc-tier-tag { flex: 1 1 100%; order: 5; }
+}
+@media (max-width: 720px) {
+  .ffc { padding: 20px; }
+  .ffc-row-route { grid-template-columns: 1fr; }
+  .ffc-row-address { grid-template-columns: 1fr; }
+  .ffc-arrow { display: none; }
+  .ffc-row-options { grid-template-columns: 1fr 1fr; }
+  .ffc-row-options .ffc-field:first-child { grid-column: 1 / -1; }
+  .ffc-row-options .ffc-narrow { grid-column: auto; max-width: 100%; }
+  .ffc-narrow { max-width: 100%; }
+  .ffc-result { flex-direction: column; align-items: flex-start; }
+  .ffc-result-price [data-role=fare] { font-size: 36px; }
+  .ffc-btn { min-width: 100%; }
+}
+
+/* ---- Booking-form refresh 2026-05-31: clean date/time row, single counter
+   row, featured SUV card (operator: push the Lexus RX 350 SUV) ---------- */
+.ffc-row-when { grid-template-columns: 1fr; }
+.ffc-row-counts { grid-template-columns: repeat(4, 1fr); }
+
+/* Featured SUV tier — recommended/most-chosen, sedan stays the default. */
+.ffc-tier { position: relative; }
+.ffc-tier--featured { border-color: #C7A15B; box-shadow: 0 0 0 3px rgba(199,161,91,0.18); }
+.ffc-tier--featured.is-selected { border-color: #A8853F; }
+.ffc-tier-ribbon {
+  position: absolute; top: -9px; right: 10px;
+  background: #C7A15B; color: #fff;
+  font-size: 10px; font-weight: 700; letter-spacing: .06em;
+  padding: 2px 8px; border-radius: 999px; text-transform: uppercase;
+  white-space: nowrap; pointer-events: none;
+}
+
+@media (max-width: 560px) {
+  .ffc-row-counts { grid-template-columns: 1fr 1fr; }
+}
+.ffc--compact .ffc-row-counts { grid-template-columns: 1fr 1fr; }
+
+/* ============================================================================
+   Point-to-point booking-form widget (2026-06-01)
+   The [data-fare-calc] widget now renders the SAME field set as the homepage
+   <form data-booking-form> and is driven by fare-calc.js::initBookingForm.
+   On the homepage + /quote.html these classes are also defined (richer) in
+   luxe.css; the rules below are SELF-CONTAINED fallbacks so the widget styles
+   correctly on route pages (which load fare-calc.css, not luxe.css). All
+   selectors are scoped under [data-fare-calc] so they never touch the homepage
+   form. Tokens reuse the --ffc-* palette defined at the top of this file.
+   ========================================================================== */
+[data-fare-calc] .form-card {
+  position: relative; background: #fff;
+  border: 1px solid var(--ffc-line-dark); border-radius: 16px;
+  padding: clamp(18px, 4vw, 26px);
+  box-shadow: 0 1px 1px rgba(15,30,61,.03), 0 18px 44px -28px rgba(15,30,61,.35);
+}
+[data-fare-calc] .form-card, [data-fare-calc] .form-card * { box-sizing: border-box; }
+[data-fare-calc] .form-step-label {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ffc-gold-2); margin-bottom: 16px;
+}
+[data-fare-calc] .form-step-label::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--ffc-gold-soft), transparent); }
+
+[data-fare-calc] .addrs { position: relative; margin-bottom: 14px; }
+[data-fare-calc] .addr-input {
+  display: flex; align-items: center; gap: 12px; padding: 14px 15px;
+  background: #fff; border: 1px solid var(--ffc-line); border-radius: 12px;
+  margin-bottom: 9px; transition: border-color .18s, box-shadow .18s;
+}
+[data-fare-calc] .addr-input:focus-within { border-color: var(--ffc-gold); box-shadow: 0 0 0 3px var(--ffc-gold-soft); }
+[data-fare-calc] .addr-input .dot { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; background: var(--ffc-ink-3); }
+[data-fare-calc] .addr-input.is-pickup .dot { background: var(--ffc-gold); }
+[data-fare-calc] .addr-input.is-dropoff .dot { background: var(--ffc-ink); border-radius: 2px; }
+[data-fare-calc] .addr-input input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 16px; color: var(--ffc-ink); }
+[data-fare-calc] .addr-input input::placeholder { color: var(--ffc-ink-3); }
+
+[data-fare-calc] .field--error { border-color: #C0392B !important; box-shadow: 0 0 0 3px rgba(192,57,43,.08) !important; }
+[data-fare-calc] .field-error-msg { color: #C0392B; font-size: 12px; margin: -4px 2px 10px; }
+[data-fare-calc] .field-error-msg--callout,
+.field-error-msg--callout {
+  background: #fdecec; border: 1px solid #fab1b1; border-radius: 10px;
+  color: #7a1f1f; padding: 10px 12px; margin: -2px 2px 10px; line-height: 1.5; font-size: 13px;
+}
+.field-error-msg--callout a { color: #7a1f1f; font-weight: 700; text-decoration: underline; }
+
+[data-fare-calc] .dt-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 14px 0 12px; padding: 4px; background: var(--ffc-bg-soft); border-radius: 12px; }
+[data-fare-calc] .dt-toggle button { padding: 10px; border: 0; border-radius: 9px; background: transparent; font: inherit; font-size: 13px; font-weight: 600; color: var(--ffc-ink-3); cursor: pointer; }
+[data-fare-calc] .dt-toggle button.is-active { background: #fff; color: var(--ffc-ink); box-shadow: 0 1px 3px rgba(15,30,61,.13); }
+[data-fare-calc] .dt-when { margin-bottom: 12px; }
+[data-fare-calc] .dt-when input { width: 100%; padding: 13px 15px; border: 1px solid var(--ffc-line); border-radius: 12px; background: #fff; font: inherit; font-size: 16px; color: var(--ffc-ink); }
+[data-fare-calc] .dt-when input:focus { outline: 0; border-color: var(--ffc-gold); box-shadow: 0 0 0 3px var(--ffc-gold-soft); }
+
+[data-fare-calc] .stepper-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+[data-fare-calc] .stepper { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; background: #fff; border: 1px solid var(--ffc-line); border-radius: 12px; }
+[data-fare-calc] .stepper button { width: 30px; height: 30px; flex: 0 0 auto; border-radius: 50%; border: 1px solid var(--ffc-line-dark); background: var(--ffc-bg-soft); color: var(--ffc-ink); font-size: 17px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+[data-fare-calc] .stepper button:hover { border-color: var(--ffc-gold); color: var(--ffc-gold-2); }
+[data-fare-calc] .stepper > span { display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 0; }
+[data-fare-calc] .stepper .stepper-val { font-size: 20px; font-weight: 700; color: var(--ffc-ink); line-height: 1; }
+[data-fare-calc] .stepper .stepper-label { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--ffc-ink-3); }
+
+[data-fare-calc] .vehicle-row { display: flex; align-items: center; gap: 10px; padding: 13px 15px; background: #fff; border: 1px solid var(--ffc-line); border-radius: 12px; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: var(--ffc-ink); }
+[data-fare-calc] .vehicle-row .why { margin-left: auto; flex: 0 0 auto; font-size: 12px; font-weight: 600; color: var(--ffc-gold-2); background: none; border: 0; cursor: pointer; }
+[data-fare-calc] .vehicle-expander { margin-bottom: 14px; }
+[data-fare-calc] .vehicle-expander summary { list-style: none; cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--ffc-ink-3); padding: 9px 4px; text-align: center; }
+[data-fare-calc] .vehicle-expander summary::-webkit-details-marker { display: none; }
+[data-fare-calc] .vehicle-options { display: grid; gap: 8px; padding: 4px 0 2px; }
+[data-fare-calc] .vehicle-option { display: flex; align-items: center; gap: 12px; padding: 13px 15px; background: #fff; border: 1px solid var(--ffc-line); border-radius: 12px; cursor: pointer; text-align: left; width: 100%; font: inherit; }
+[data-fare-calc] .vehicle-option:hover { border-color: var(--ffc-line-dark); }
+[data-fare-calc] .vehicle-option > span:first-child { font-weight: 600; font-size: 14px; color: var(--ffc-ink); }
+[data-fare-calc] .vehicle-option .pax-cap { font-size: 11.5px; color: var(--ffc-ink-3); }
+[data-fare-calc] .vehicle-option .price { margin-left: auto; font-size: 18px; font-weight: 700; color: var(--ffc-ink); }
+[data-fare-calc] .vehicle-option.is-selected { border-color: var(--ffc-gold); background: var(--ffc-gold-soft); box-shadow: 0 0 0 2px var(--ffc-gold-soft); }
+[data-fare-calc] .vehicle-option.is-disabled { opacity: .4; cursor: not-allowed; }
+
+[data-fare-calc] .bf-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 14px; }
+[data-fare-calc] .bf-contact .addr-input { margin-bottom: 0; }
+@media (max-width: 520px) { [data-fare-calc] .bf-contact { grid-template-columns: 1fr; } }
+
+[data-fare-calc] .lock-badge { display: flex; align-items: center; gap: 9px; padding: 12px 15px; background: var(--ffc-gold-soft); border: 1px solid rgba(196,163,94,.35); border-radius: 12px; font-size: 12.5px; font-weight: 500; color: #6E5520; margin-bottom: 16px; }
+
+/* Parcel-delivery confirmation prompt (0 pax) — operator 2026-09-23 */
+[data-fare-calc] .parcel-check { padding: 14px 15px; background: var(--ffc-info-bg); border: 1px solid #b5cfee; border-radius: 12px; margin-bottom: 14px; }
+[data-fare-calc] .parcel-check-text { margin: 0 0 10px; font-size: 13px; font-weight: 600; color: #14457e; }
+[data-fare-calc] .parcel-check-btns { display: flex; gap: 8px; }
+[data-fare-calc] .btn-ghost-sm, [data-fare-calc] .btn-gold-sm { flex: 1; padding: 9px 10px; border-radius: 9px; font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; text-align: center; }
+[data-fare-calc] .btn-ghost-sm { background: #fff; border: 1px solid var(--ffc-line-dark); color: var(--ffc-ink-2); }
+[data-fare-calc] .btn-gold-sm { background: var(--ffc-gold); border: 1px solid var(--ffc-gold-2); color: #231807; }
+[data-fare-calc] .btn-ghost-sm:hover { border-color: var(--ffc-ink-3); }
+[data-fare-calc] .btn-gold-sm:hover { background: var(--ffc-gold-2); }
+
+[data-fare-calc] .cta--gold { width: 100%; padding: 16px; border: 0; border-radius: 12px; background: linear-gradient(180deg, #D6B06B, var(--ffc-gold) 52%, var(--ffc-gold-2)); color: #231807; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 22px -10px rgba(168,133,63,.75); }
+[data-fare-calc] .cta--gold:hover { transform: translateY(-1px); }
+[data-fare-calc] .cta-microcopy { font-size: 11.5px; line-height: 1.5; color: var(--ffc-ink-3); text-align: center; margin-top: 11px; }
+
+[data-fare-calc] .bf-result { margin-top: 16px; padding: 18px; border: 1px solid var(--ffc-gold); border-radius: 14px; background: var(--ffc-gold-soft); text-align: center; }
+[data-fare-calc] .bf-result .bf-fare { font-size: 42px; font-weight: 700; line-height: 1; color: var(--ffc-ink); }
+[data-fare-calc] .bf-result .bf-detail { font-size: 12px; color: var(--ffc-ink-3); margin-top: 8px; }
+
+@media (max-width: 380px) {
+  [data-fare-calc] .stepper .stepper-label { font-size: 9px; }
+  [data-fare-calc] .stepper button { width: 26px; height: 26px; font-size: 15px; }
+  [data-fare-calc] .stepper .stepper-val { font-size: 18px; }
+}
+
+/* ============================================================
+   Price-first booking flow — route/SEO widget updates (2026-09-23).
+   Route pages load site.css + fare-calc.css (NOT luxe.css), so the booking-flow
+   rules added to luxe.css are mirrored here. Scoped to [data-fare-calc] so they
+   beat the earlier widget rules.
+   ============================================================ */
+[data-fare-calc] .bf-contact[hidden],
+[data-fare-calc] .bf-contact-head[hidden] { display: none !important; }
+[data-fare-calc] .bf-contact-full { grid-column: 1 / -1; }
+[data-fare-calc] .bf-contact-head { font-size: 12px; font-weight: 700; color: #2a2f3a; margin: 6px 2px 9px; }
+
+/* Address suggestions: clean overlay directly below the field — no wobble, no
+   covering the whole form (capped height, scrolls internally). JS sets top/left/width. */
+[data-fare-calc] .form-card { overflow: visible !important; position: relative; }
+[data-fare-calc] .ffc-places-dropdown {
+  position: absolute; z-index: 60;
+  background: #fff; border: 1px solid #cfd6e0; border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(14,23,38,.22);
+  max-height: min(260px, 42vh); overflow-y: auto;
+}
+
+/* Focus mode: hide the SEO sections once the customer starts booking (content
+   stays in the DOM for Google). Route pages use .site header/footer + main.wrap. */
+body.ffc-focus main.wrap > section.block:not(#fare-calculator) { display: none !important; }
+body.ffc-focus footer.site, body.ffc-focus .site-footer { display: none !important; }
+body.ffc-focus #fare-calculator { margin-top: 10px; }
+.ffc-focus-restore { display: none; }
+body.ffc-focus .ffc-focus-restore {
+  display: block; margin: 20px auto 0; padding: 0; background: none; border: 0;
+  color: #6b7280; font-size: 13px; text-decoration: underline; cursor: pointer;
+}
+
+/* 2026-09-26 declutter: stepper cards must never overflow at phone width */
+@media (max-width: 460px) {
+  [data-fare-calc] .stepper { padding: 8px 6px; }
+  [data-fare-calc] .stepper button { width: 26px; height: 26px; font-size: 15px; }
+  [data-fare-calc] .stepper .stepper-val { font-size: 18px; }
+}

@@ -1,0 +1,624 @@
+# Sydney Fixed Fare Taxi — knowledge base for Retell voice agent
+# Generated from data/locations.json. Re-run scripts/build_retell_knowledge.py after fare changes.
+
+## Brand
+- Trading name: Sydney Fixed Fare Taxi
+- Tagline: Premium Fixed Fares · Airport, Cruise, Long-Distance
+- Phone: 02 5301 0062
+- Website: https://sydneyfixedfaretaxi.com
+- Voice register: Australian English, professional but warm, never use the words 'cheap', 'luxury', 'chauffeur', 'limousine' or 'best ever'.
+- Deposit: A$10 via Stripe, balance to driver at drop-off
+
+## Vehicle tiers
+- Premium Sedan: 1-2 passengers, up to 2 large bags + 1 carry-on. Examples: Lexus ES, Toyota Camry or similar.
+- Premium SUV: 3-4 passengers, up to 3 large bags + 2 carry-ons. Examples: Toyota Kluger, Lexus RX, RAV4 or similar.
+- People Mover: 5+ passengers, 4+ large bags, golf/surf/prams. Examples: Kia Carnival or similar.
+- Wheelchair Accessible: 1 wheelchair + up to 3 passengers. Examples: Accessible vehicle.
+
+## Suburb slugs (map natural-language suburb names to API slugs for get_fare_quote)
+Format: <Suburb Name> = <slug>
+- Alexandria = alexandria
+- Allawah = allawah
+- Annandale = annandale
+- Artarmon = artarmon
+- Ashfield = ashfield
+- Auburn = auburn
+- Avalon = avalon
+- Balmain = balmain
+- Bankstown = bankstown
+- Baulkham Hills = baulkham-hills
+- Beaumont Hills = beaumont-hills
+- Beecroft = beecroft
+- Bella Vista = bella-vista
+- Bellevue Hill = bellevue-hill
+- Beverly Hills = beverly-hills
+- Blacktown = blacktown
+- Bondi = bondi
+- Bondi Junction = bondi-junction
+- Bossley Park = bossley-park
+- Botany = botany
+- Brighton-Le-Sands = brighton-le-sands
+- Bronte = bronte
+- Brookvale = brookvale
+- Burwood = burwood
+- Cabramatta = cabramatta
+- Camden = camden
+- Cammeray = cammeray
+- Campbelltown = campbelltown
+- Camperdown = camperdown
+- Caringbah = caringbah
+- Carlingford = carlingford
+- Castle Hill = castle-hill
+- Casula = casula
+- Catherine Field = catherine-field
+- Centennial Park = centennial-park
+- Chatswood = chatswood
+- Cherrybrook = cherrybrook
+- Chester Hill = chester-hill
+- Chippendale = chippendale
+- Clovelly = clovelly
+- Cobbitty = cobbitty
+- Collaroy = collaroy
+- Colyton = colyton
+- Concord = concord
+- Coogee = coogee
+- Cremorne = cremorne
+- Cronulla = cronulla
+- Crows Nest = crows-nest
+- Darlinghurst = darlinghurst
+- Dee Why = dee-why
+- Denham Court = denham-court
+- Denistone = denistone
+- Doonside = doonside
+- Double Bay = double-bay
+- Drummoyne = drummoyne
+- Dulwich Hill = dulwich-hill
+- Dural = dural
+- East Hills = east-hills
+- Eastlakes = eastlakes
+- Eastwood = eastwood
+- Edgecliff = edgecliff
+- Elderslie = elderslie
+- Elizabeth Bay = elizabeth-bay
+- Engadine = engadine
+- Epping = epping
+- Ermington = ermington
+- Fairfield = fairfield
+- Five Dock = five-dock
+- Freshwater = freshwater
+- Girraween = girraween
+- Gladesville = gladesville
+- Glebe = glebe
+- Glenfield = glenfield
+- Glenhaven = glenhaven
+- Glenwood = glenwood
+- Gordon = gordon
+- Granville = granville
+- Greenacre = greenacre
+- Gregory Hills = gregory-hills
+- Greystanes = greystanes
+- Gymea = gymea
+- Harrington Park = harrington-park
+- Haymarket = haymarket
+- Holsworthy = holsworthy
+- Homebush = homebush
+- Hornsby = hornsby
+- Hunters Hill = hunters-hill
+- Hurstville = hurstville
+- Ingleburn = ingleburn
+- Kellyville = kellyville
+- Kensington = kensington
+- Killara = killara
+- Kingsford = kingsford
+- Kingswood = kingswood
+- Kirrawee = kirrawee
+- Kogarah = kogarah
+- Lakemba = lakemba
+- Lalor Park = lalor-park
+- Lane Cove = lane-cove
+- Leichhardt = leichhardt
+- Leppington = leppington
+- Lilyfield = lilyfield
+- Lindfield = lindfield
+- Liverpool = liverpool
+- Macquarie Fields = macquarie-fields
+- Macquarie Park = macquarie-park
+- Manly = manly
+- Maroubra = maroubra
+- Marrickville = marrickville
+- Marsden Park = marsden-park
+- Mascot = mascot
+- Matraville = matraville
+- Menai = menai
+- Merrylands = merrylands
+- Minto = minto
+- Miranda = miranda
+- Mona Vale = mona-vale
+- Mortdale = mortdale
+- Mosman = mosman
+- Mount Annan = mount-annan
+- Mount Colah = mount-colah
+- Mt Druitt = mt-druitt
+- Narellan = narellan
+- Narrabeen = narrabeen
+- Narwee = narwee
+- Neutral Bay = neutral-bay
+- Newport = newport
+- Newtown = newtown
+- North Parramatta = north-parramatta
+- North Rocks = north-rocks
+- North Ryde = north-ryde
+- North Sydney = north-sydney
+- Northmead = northmead
+- Norwest = norwest
+- Oatley = oatley
+- Oran Park = oran-park
+- Paddington = paddington
+- Padstow = padstow
+- Pagewood = pagewood
+- Palm Beach = palm-beach
+- Panania = panania
+- Parramatta = parramatta
+- Pendle Hill = pendle-hill
+- Pennant Hills = pennant-hills
+- Penrith = penrith
+- Penshurst = penshurst
+- Petersham = petersham
+- Picton = picton
+- Pitt Town = pitt-town
+- Plumpton = plumpton
+- Potts Point = potts-point
+- Prairiewood = prairiewood
+- Punchbowl = punchbowl
+- Pymble = pymble
+- Pyrmont = pyrmont
+- Quakers Hill = quakers-hill
+- Ramsgate = ramsgate
+- Randwick = randwick
+- Redfern = redfern
+- Regents Park = regents-park
+- Revesby = revesby
+- Riverwood = riverwood
+- Rockdale = rockdale
+- Rose Bay = rose-bay
+- Rosebery = rosebery
+- Roselands = roselands
+- Roseville = roseville
+- Rouse Hill = rouse-hill
+- Rozelle = rozelle
+- Rydalmere = rydalmere
+- Ryde = ryde
+- Sans Souci = sans-souci
+- Sefton = sefton
+- Seven Hills = seven-hills
+- Smithfield = smithfield
+- Spring Farm = spring-farm
+- St Ives = st-ives
+- St Leonards = st-leonards
+- St Marys = st-marys
+- Stanmore = stanmore
+- Strathfield = strathfield
+- Summer Hill = summer-hill
+- Surry Hills = surry-hills
+- Sutherland = sutherland
+- Sydney Airport T1 (International) = sydney-airport-t1
+- Sydney Airport T2/T3 (Domestic) = sydney-airport-t2
+- Sydney CBD = sydney-cbd
+- Sydney Olympic Park = sydney-olympic-park
+- Sylvania = sylvania
+- Tahmoor = tahmoor
+- The Ponds = the-ponds
+- The Rocks = the-rocks
+- Thornleigh = thornleigh
+- Toongabbie = toongabbie
+- Turramurra = turramurra
+- Ultimo = ultimo
+- Vaucluse = vaucluse
+- Villawood = villawood
+- Wahroonga = wahroonga
+- Waitara = waitara
+- Waterloo = waterloo
+- Wentworthville = wentworthville
+- West Pennant Hills = west-pennant-hills
+- Westmead = westmead
+- Wetherill Park = wetherill-park
+- Wiley Park = wiley-park
+- Willowdale = willowdale
+- Winston Hills = winston-hills
+- Woollahra = woollahra
+- Yagoona = yagoona
+- Zetland = zetland
+
+## Destination slugs (map natural-language destination to API slug)
+- Sydney Airport (T1 International + T2/T3 Domestic) = sydney-airport  (airport)
+- White Bay Cruise Terminal = white-bay-cruise-terminal  (cruise)
+- Overseas Passenger Terminal (Circular Quay) = overseas-passenger-terminal  (cruise)
+- Sydney Airport T1 (International) = sydney-airport-t1  (airport)
+- Sydney Airport T2/T3 (Domestic) = sydney-airport-t2  (airport)
+- Blue Mountains (Katoomba) = blue-mountains  (long-distance)
+- Newcastle (Newcastle CBD) = newcastle  (long-distance)
+- Hunter Valley (Pokolbin) = hunter-valley  (long-distance)
+- Wollongong (Wollongong CBD) = wollongong  (long-distance)
+- Canberra (Canberra CBD) = canberra  (long-distance)
+- Figtree (Figtree) = figtree  (long-distance)
+- North Wollongong (North Wollongong) = north-wollongong  (long-distance)
+- Thirroul (Thirroul) = thirroul  (long-distance)
+- Corrimal (Corrimal) = corrimal  (long-distance)
+- Dapto (Dapto) = dapto  (long-distance)
+- Kiama (Kiama) = kiama  (long-distance)
+- Fairy Meadow (Fairy Meadow) = fairy-meadow  (long-distance)
+- Bulli (Bulli) = bulli  (long-distance)
+- Woonona (Woonona) = woonona  (long-distance)
+- Port Kembla (Port Kembla) = port-kembla  (long-distance)
+- Shellharbour (Shellharbour) = shellharbour  (long-distance)
+- Gerringong (Gerringong) = gerringong  (long-distance)
+- Helensburgh (Helensburgh) = helensburgh  (long-distance)
+- Austinmer (Austinmer) = austinmer  (long-distance)
+- Wombarra (Wombarra) = wombarra  (long-distance)
+- Towradgi (Towradgi) = towradgi  (long-distance)
+- Warrawong (Warrawong) = warrawong  (long-distance)
+- Oak Flats (Oak Flats) = oak-flats  (long-distance)
+- Albion Park (Albion Park) = albion-park  (long-distance)
+- Berry (Berry) = berry  (long-distance)
+- Bowral (Bowral) = bowral  (long-distance)
+- Mittagong (Mittagong) = mittagong  (long-distance)
+- Moss Vale (Moss Vale) = moss-vale  (long-distance)
+- Berrima (Berrima) = berrima  (long-distance)
+- Bundanoon (Bundanoon) = bundanoon  (long-distance)
+- Robertson (Robertson) = robertson  (long-distance)
+- Nowra (Nowra) = nowra  (long-distance)
+- Bomaderry (Bomaderry) = bomaderry  (long-distance)
+- Huskisson (Huskisson) = huskisson  (long-distance)
+- Vincentia (Vincentia) = vincentia  (long-distance)
+- Culburra Beach (Culburra Beach) = culburra-beach  (long-distance)
+- Ulladulla (Ulladulla) = ulladulla  (long-distance)
+- Mollymook (Mollymook) = mollymook  (long-distance)
+- Gosford (Gosford) = gosford  (long-distance)
+- Terrigal (Terrigal) = terrigal  (long-distance)
+- The Entrance (The Entrance) = the-entrance  (long-distance)
+- Avoca Beach (Avoca Beach) = avoca-beach  (long-distance)
+- Ettalong Beach (Ettalong Beach) = ettalong-beach  (long-distance)
+- Umina Beach (Umina Beach) = umina-beach  (long-distance)
+- Woy Woy (Woy Woy) = woy-woy  (long-distance)
+- Wyong (Wyong) = wyong  (long-distance)
+- Nelson Bay (Nelson Bay) = nelson-bay  (long-distance)
+- Shoal Bay (Shoal Bay) = shoal-bay  (long-distance)
+- Anna Bay (Anna Bay) = anna-bay  (long-distance)
+- Fingal Bay (Fingal Bay) = fingal-bay  (long-distance)
+- Soldiers Point (Soldiers Point) = soldiers-point  (long-distance)
+- Salamander Bay (Salamander Bay) = salamander-bay  (long-distance)
+- Tea Gardens (Tea Gardens) = tea-gardens  (long-distance)
+- Merewether (Merewether) = merewether  (long-distance)
+- Hamilton (Hamilton) = hamilton  (long-distance)
+- Mayfield (Mayfield) = mayfield  (long-distance)
+- Charlestown (Charlestown) = charlestown  (long-distance)
+- Belmont (Belmont) = belmont  (long-distance)
+- Warners Bay (Warners Bay) = warners-bay  (long-distance)
+- Toronto (Toronto) = toronto  (long-distance)
+- Swansea (Swansea) = swansea  (long-distance)
+- Pokolbin (Pokolbin) = pokolbin  (long-distance)
+- Lovedale (Lovedale) = lovedale  (long-distance)
+- Rothbury (Rothbury) = rothbury  (long-distance)
+- Cessnock (Cessnock) = cessnock  (long-distance)
+- Maitland (Maitland) = maitland  (long-distance)
+- Kurri Kurri (Kurri Kurri) = kurri-kurri  (long-distance)
+- Singleton (Singleton) = singleton  (long-distance)
+- Katoomba (Katoomba) = katoomba  (long-distance)
+- Leura (Leura) = leura  (long-distance)
+- Blackheath (Blackheath) = blackheath  (long-distance)
+- Springwood (Springwood) = springwood  (long-distance)
+- Wentworth Falls (Wentworth Falls) = wentworth-falls  (long-distance)
+- Hazelbrook (Hazelbrook) = hazelbrook  (long-distance)
+- Mount Victoria (Mount Victoria) = mount-victoria  (long-distance)
+- Goulburn (Goulburn) = goulburn  (long-distance)
+- Bathurst (Bathurst) = bathurst  (long-distance)
+- Orange (Orange) = orange  (long-distance)
+- Lithgow (Lithgow) = lithgow  (long-distance)
+- Mudgee (Mudgee) = mudgee  (long-distance)
+- Oberon (Oberon) = oberon  (long-distance)
+- Yass (Yass) = yass  (long-distance)
+- Batemans Bay (Batemans Bay) = batemans-bay  (long-distance)
+- Mogo (Mogo) = mogo  (long-distance)
+- Moruya (Moruya) = moruya  (long-distance)
+- Tuross Head (Tuross Head) = tuross-head  (long-distance)
+- Narooma (Narooma) = narooma  (long-distance)
+- Port Macquarie (Port Macquarie) = port-macquarie  (long-distance)
+- Forster (Forster) = forster  (long-distance)
+- Taree (Taree) = taree  (long-distance)
+- Old Bar (Old Bar) = old-bar  (long-distance)
+- Laurieton (Laurieton) = laurieton  (long-distance)
+- Merimbula (Merimbula) = merimbula  (long-distance)
+- Bega (Bega) = bega  (long-distance)
+- Tathra (Tathra) = tathra  (long-distance)
+- Eden (Eden) = eden  (long-distance)
+- Coffs Harbour (Coffs Harbour) = coffs-harbour  (long-distance)
+- Sawtell (Sawtell) = sawtell  (long-distance)
+- Nambucca Heads (Nambucca Heads) = nambucca-heads  (long-distance)
+- South West Rocks (South West Rocks) = south-west-rocks  (long-distance)
+- Byron Bay (Byron Bay) = byron-bay  (long-distance)
+- Ballina (Ballina) = ballina  (long-distance)
+- Lismore (Lismore) = lismore  (long-distance)
+- Yamba (Yamba) = yamba  (long-distance)
+- Grafton (Grafton) = grafton  (long-distance)
+- Bargo (Bargo) = bargo  (long-distance)
+- Yanderra (Yanderra) = yanderra  (long-distance)
+- Colo Vale (Colo Vale) = colo-vale  (long-distance)
+
+## Hero routes (sedan, fixed fare — for conversational answers only; ALWAYS use get_fare_quote for binding quotes)
+- Sydney Airport T1 (International) to Albion Park: fixed sedan fare A$285. About 92.0 km, 84 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Albion Park: fixed sedan fare A$285. About 92.0 km, 84 minutes in normal traffic.
+- Sydney Airport T1 (International) to Anna Bay: fixed sedan fare A$440. About 200.0 km, 158 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Anna Bay: fixed sedan fare A$440. About 200.0 km, 158 minutes in normal traffic.
+- Sydney Airport T1 (International) to Austinmer: fixed sedan fare A$240. About 62.0 km, 60 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Austinmer: fixed sedan fare A$240. About 62.0 km, 60 minutes in normal traffic.
+- Sydney Airport T1 (International) to Avoca Beach: fixed sedan fare A$260. About 95.0 km, 84 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Avoca Beach: fixed sedan fare A$260. About 95.0 km, 84 minutes in normal traffic.
+- Sydney Airport T1 (International) to Ballina: fixed sedan fare A$1580. About 680.0 km, 465 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Ballina: fixed sedan fare A$1580. About 680.0 km, 465 minutes in normal traffic.
+- Sydney Airport T1 (International) to Bargo: fixed sedan fare A$300. About 88.0 km, 68 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Bargo: fixed sedan fare A$300. About 88.0 km, 68 minutes in normal traffic.
+- Sydney Airport T1 (International) to Batemans Bay: fixed sedan fare A$700. About 280.0 km, 215 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Batemans Bay: fixed sedan fare A$700. About 280.0 km, 215 minutes in normal traffic.
+- Sydney Airport T1 (International) to Bathurst: fixed sedan fare A$460. About 200.0 km, 158 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Bathurst: fixed sedan fare A$460. About 200.0 km, 158 minutes in normal traffic.
+- Sydney Airport T1 (International) to Bega: fixed sedan fare A$1050. About 430.0 km, 312 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Bega: fixed sedan fare A$1050. About 430.0 km, 312 minutes in normal traffic.
+- Sydney Airport T1 (International) to Belmont: fixed sedan fare A$380. About 142.0 km, 118 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Belmont: fixed sedan fare A$380. About 142.0 km, 118 minutes in normal traffic.
+- Sydney Airport T1 (International) to Berrima: fixed sedan fare A$340. About 115.0 km, 98 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Berrima: fixed sedan fare A$340. About 115.0 km, 98 minutes in normal traffic.
+- Sydney Airport T1 (International) to Berry: fixed sedan fare A$340. About 118.0 km, 100 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Berry: fixed sedan fare A$340. About 118.0 km, 100 minutes in normal traffic.
+- Sydney Airport T1 (International) to Blackheath: fixed sedan fare A$320. About 125.0 km, 112 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Blackheath: fixed sedan fare A$320. About 125.0 km, 112 minutes in normal traffic.
+- Sydney Airport T1 (International) to Blue Mountains: fixed sedan fare A$320. About 100.0 km, 90 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Blue Mountains: fixed sedan fare A$320. About 100.0 km, 90 minutes in normal traffic.
+- Sydney Airport T1 (International) to Bomaderry: fixed sedan fare A$415. About 148.0 km, 118 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Bomaderry: fixed sedan fare A$415. About 148.0 km, 118 minutes in normal traffic.
+- Sydney Airport T1 (International) to Bowral: fixed sedan fare A$330. About 110.0 km, 95 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Bowral: fixed sedan fare A$330. About 110.0 km, 95 minutes in normal traffic.
+- Sydney Airport T1 (International) to Bulli: fixed sedan fare A$280. About 64.0 km, 63 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Bulli: fixed sedan fare A$280. About 64.0 km, 63 minutes in normal traffic.
+- Sydney Airport T1 (International) to Bundanoon: fixed sedan fare A$390. About 140.0 km, 112 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Bundanoon: fixed sedan fare A$390. About 140.0 km, 112 minutes in normal traffic.
+- Sydney Airport T1 (International) to Byron Bay: fixed sedan fare A$1620. About 700.0 km, 480 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Byron Bay: fixed sedan fare A$1620. About 700.0 km, 480 minutes in normal traffic.
+- Sydney Airport T1 (International) to Canberra: fixed sedan fare A$1000. About 290.0 km, 200 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Canberra: fixed sedan fare A$1000. About 290.0 km, 200 minutes in normal traffic.
+- Sydney Airport T1 (International) to Cessnock: fixed sedan fare A$390. About 165.0 km, 133 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Cessnock: fixed sedan fare A$390. About 165.0 km, 133 minutes in normal traffic.
+- Sydney Airport T1 (International) to Charlestown: fixed sedan fare A$380. About 150.0 km, 122 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Charlestown: fixed sedan fare A$380. About 150.0 km, 122 minutes in normal traffic.
+- Sydney Airport T1 (International) to Coffs Harbour: fixed sedan fare A$1280. About 540.0 km, 375 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Coffs Harbour: fixed sedan fare A$1280. About 540.0 km, 375 minutes in normal traffic.
+- Sydney Airport T1 (International) to Colo Vale: fixed sedan fare A$325. About 100.0 km, 78 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Colo Vale: fixed sedan fare A$325. About 100.0 km, 78 minutes in normal traffic.
+- Sydney Airport T1 (International) to Corrimal: fixed sedan fare A$240. About 68.0 km, 65 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Corrimal: fixed sedan fare A$240. About 68.0 km, 65 minutes in normal traffic.
+- Sydney Airport T1 (International) to Culburra Beach: fixed sedan fare A$450. About 160.0 km, 128 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Culburra Beach: fixed sedan fare A$450. About 160.0 km, 128 minutes in normal traffic.
+- Sydney Airport T1 (International) to Dapto: fixed sedan fare A$255. About 85.0 km, 78 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Dapto: fixed sedan fare A$255. About 85.0 km, 78 minutes in normal traffic.
+- Sydney Airport T1 (International) to Eden: fixed sedan fare A$1170. About 480.0 km, 345 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Eden: fixed sedan fare A$1170. About 480.0 km, 345 minutes in normal traffic.
+- Sydney Airport T1 (International) to Ettalong Beach: fixed sedan fare A$220. About 88.0 km, 80 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Ettalong Beach: fixed sedan fare A$220. About 88.0 km, 80 minutes in normal traffic.
+- Sydney Airport T1 (International) to Fairy Meadow: fixed sedan fare A$280. About 70.0 km, 66 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Fairy Meadow: fixed sedan fare A$280. About 70.0 km, 66 minutes in normal traffic.
+- Sydney Airport T1 (International) to Figtree: fixed sedan fare A$240. About 75.0 km, 70 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Figtree: fixed sedan fare A$240. About 75.0 km, 70 minutes in normal traffic.
+- Sydney Airport T1 (International) to Fingal Bay: fixed sedan fare A$440. About 215.0 km, 170 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Fingal Bay: fixed sedan fare A$440. About 215.0 km, 170 minutes in normal traffic.
+- Sydney Airport T1 (International) to Forster: fixed sedan fare A$770. About 310.0 km, 225 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Forster: fixed sedan fare A$770. About 310.0 km, 225 minutes in normal traffic.
+- Sydney Airport T1 (International) to Gerringong: fixed sedan fare A$320. About 115.0 km, 98 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Gerringong: fixed sedan fare A$320. About 115.0 km, 98 minutes in normal traffic.
+- Sydney Airport T1 (International) to Gosford: fixed sedan fare A$220. About 85.0 km, 75 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Gosford: fixed sedan fare A$220. About 85.0 km, 75 minutes in normal traffic.
+- Sydney Airport T1 (International) to Goulburn: fixed sedan fare A$440. About 195.0 km, 150 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Goulburn: fixed sedan fare A$440. About 195.0 km, 150 minutes in normal traffic.
+- Sydney Airport T1 (International) to Grafton: fixed sedan fare A$1400. About 600.0 km, 420 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Grafton: fixed sedan fare A$1400. About 600.0 km, 420 minutes in normal traffic.
+- Sydney Airport T1 (International) to Hamilton: fixed sedan fare A$360. About 158.0 km, 128 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Hamilton: fixed sedan fare A$360. About 158.0 km, 128 minutes in normal traffic.
+- Sydney Airport T1 (International) to Hazelbrook: fixed sedan fare A$320. About 95.0 km, 90 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Hazelbrook: fixed sedan fare A$320. About 95.0 km, 90 minutes in normal traffic.
+- Sydney Airport T1 (International) to Helensburgh: fixed sedan fare A$240. About 55.0 km, 52 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Helensburgh: fixed sedan fare A$240. About 55.0 km, 52 minutes in normal traffic.
+- Sydney Airport T1 (International) to Hunter Valley: fixed sedan fare A$400. About 180.0 km, 135 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Hunter Valley: fixed sedan fare A$400. About 180.0 km, 135 minutes in normal traffic.
+- Sydney Airport T1 (International) to Huskisson: fixed sedan fare A$460. About 165.0 km, 130 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Huskisson: fixed sedan fare A$460. About 165.0 km, 130 minutes in normal traffic.
+- Sydney Airport T1 (International) to Katoomba: fixed sedan fare A$320. About 115.0 km, 105 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Katoomba: fixed sedan fare A$320. About 115.0 km, 105 minutes in normal traffic.
+- Sydney Airport T1 (International) to Kiama: fixed sedan fare A$330. About 120.0 km, 100 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Kiama: fixed sedan fare A$330. About 120.0 km, 100 minutes in normal traffic.
+- Sydney Airport T1 (International) to Kurri Kurri: fixed sedan fare A$390. About 155.0 km, 126 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Kurri Kurri: fixed sedan fare A$390. About 155.0 km, 126 minutes in normal traffic.
+- Sydney Airport T1 (International) to Laurieton: fixed sedan fare A$870. About 370.0 km, 258 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Laurieton: fixed sedan fare A$870. About 370.0 km, 258 minutes in normal traffic.
+- Sydney Airport T1 (International) to Leura: fixed sedan fare A$320. About 110.0 km, 102 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Leura: fixed sedan fare A$320. About 110.0 km, 102 minutes in normal traffic.
+- Sydney Airport T1 (International) to Lismore: fixed sedan fare A$1530. About 660.0 km, 450 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Lismore: fixed sedan fare A$1530. About 660.0 km, 450 minutes in normal traffic.
+- Sydney Airport T1 (International) to Lithgow: fixed sedan fare A$400. About 150.0 km, 125 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Lithgow: fixed sedan fare A$400. About 150.0 km, 125 minutes in normal traffic.
+- Sydney Airport T1 (International) to Lovedale: fixed sedan fare A$400. About 165.0 km, 135 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Lovedale: fixed sedan fare A$400. About 165.0 km, 135 minutes in normal traffic.
+- Sydney Airport T1 (International) to Maitland: fixed sedan fare A$390. About 165.0 km, 132 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Maitland: fixed sedan fare A$390. About 165.0 km, 132 minutes in normal traffic.
+- Sydney Airport T1 (International) to Mayfield: fixed sedan fare A$360. About 160.0 km, 128 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Mayfield: fixed sedan fare A$360. About 160.0 km, 128 minutes in normal traffic.
+- Sydney Airport T1 (International) to Merewether: fixed sedan fare A$360. About 162.0 km, 130 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Merewether: fixed sedan fare A$360. About 162.0 km, 130 minutes in normal traffic.
+- Sydney Airport T1 (International) to Merimbula: fixed sedan fare A$1120. About 460.0 km, 330 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Merimbula: fixed sedan fare A$1120. About 460.0 km, 330 minutes in normal traffic.
+- Sydney Airport T1 (International) to Mittagong: fixed sedan fare A$310. About 100.0 km, 88 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Mittagong: fixed sedan fare A$310. About 100.0 km, 88 minutes in normal traffic.
+- Sydney Airport T1 (International) to Mogo: fixed sedan fare A$700. About 275.0 km, 212 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Mogo: fixed sedan fare A$700. About 275.0 km, 212 minutes in normal traffic.
+- Sydney Airport T1 (International) to Mollymook: fixed sedan fare A$555. About 205.0 km, 158 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Mollymook: fixed sedan fare A$555. About 205.0 km, 158 minutes in normal traffic.
+- Sydney Airport T1 (International) to Moruya: fixed sedan fare A$760. About 305.0 km, 230 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Moruya: fixed sedan fare A$760. About 305.0 km, 230 minutes in normal traffic.
+- Sydney Airport T1 (International) to Moss Vale: fixed sedan fare A$350. About 120.0 km, 100 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Moss Vale: fixed sedan fare A$350. About 120.0 km, 100 minutes in normal traffic.
+- Sydney Airport T1 (International) to Mount Victoria: fixed sedan fare A$320. About 135.0 km, 118 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Mount Victoria: fixed sedan fare A$320. About 135.0 km, 118 minutes in normal traffic.
+- Sydney Airport T1 (International) to Mudgee: fixed sedan fare A$620. About 265.0 km, 200 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Mudgee: fixed sedan fare A$620. About 265.0 km, 200 minutes in normal traffic.
+- Sydney Airport T1 (International) to Nambucca Heads: fixed sedan fare A$1170. About 490.0 km, 345 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Nambucca Heads: fixed sedan fare A$1170. About 490.0 km, 345 minutes in normal traffic.
+- Sydney Airport T1 (International) to Narooma: fixed sedan fare A$840. About 345.0 km, 255 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Narooma: fixed sedan fare A$840. About 345.0 km, 255 minutes in normal traffic.
+- Sydney Airport T1 (International) to Nelson Bay: fixed sedan fare A$440. About 210.0 km, 165 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Nelson Bay: fixed sedan fare A$440. About 210.0 km, 165 minutes in normal traffic.
+- Sydney Airport T1 (International) to Newcastle: fixed sedan fare A$360. About 160.0 km, 120 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Newcastle: fixed sedan fare A$360. About 160.0 km, 120 minutes in normal traffic.
+- Sydney Airport T1 (International) to North Wollongong: fixed sedan fare A$240. About 72.0 km, 68 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to North Wollongong: fixed sedan fare A$240. About 72.0 km, 68 minutes in normal traffic.
+- Sydney Airport T1 (International) to Nowra: fixed sedan fare A$420. About 150.0 km, 120 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Nowra: fixed sedan fare A$420. About 150.0 km, 120 minutes in normal traffic.
+- Sydney Airport T1 (International) to Oak Flats: fixed sedan fare A$280. About 90.0 km, 82 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Oak Flats: fixed sedan fare A$280. About 90.0 km, 82 minutes in normal traffic.
+- Sydney Airport T1 (International) to Oberon: fixed sedan fare A$460. About 180.0 km, 150 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Oberon: fixed sedan fare A$460. About 180.0 km, 150 minutes in normal traffic.
+- Sydney Airport T1 (International) to Old Bar: fixed sedan fare A$820. About 340.0 km, 242 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Old Bar: fixed sedan fare A$820. About 340.0 km, 242 minutes in normal traffic.
+- Sydney Airport T1 (International) to Orange: fixed sedan fare A$560. About 255.0 km, 190 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Orange: fixed sedan fare A$560. About 255.0 km, 190 minutes in normal traffic.
+- Sydney Airport T1 (International) to Pokolbin: fixed sedan fare A$400. About 165.0 km, 135 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Pokolbin: fixed sedan fare A$400. About 165.0 km, 135 minutes in normal traffic.
+- Sydney Airport T1 (International) to Port Kembla: fixed sedan fare A$280. About 78.0 km, 74 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Port Kembla: fixed sedan fare A$280. About 78.0 km, 74 minutes in normal traffic.
+- Sydney Airport T1 (International) to Port Macquarie: fixed sedan fare A$900. About 390.0 km, 270 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Port Macquarie: fixed sedan fare A$900. About 390.0 km, 270 minutes in normal traffic.
+- Sydney Airport T1 (International) to Robertson: fixed sedan fare A$330. About 110.0 km, 98 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Robertson: fixed sedan fare A$330. About 110.0 km, 98 minutes in normal traffic.
+- Sydney Airport T1 (International) to Rothbury: fixed sedan fare A$400. About 165.0 km, 135 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Rothbury: fixed sedan fare A$400. About 165.0 km, 135 minutes in normal traffic.
+- Sydney Airport T1 (International) to Salamander Bay: fixed sedan fare A$440. About 205.0 km, 162 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Salamander Bay: fixed sedan fare A$440. About 205.0 km, 162 minutes in normal traffic.
+- Sydney Airport T1 (International) to Sawtell: fixed sedan fare A$1290. About 545.0 km, 378 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Sawtell: fixed sedan fare A$1290. About 545.0 km, 378 minutes in normal traffic.
+- Sydney Airport T1 (International) to Shellharbour: fixed sedan fare A$320. About 95.0 km, 85 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Shellharbour: fixed sedan fare A$320. About 95.0 km, 85 minutes in normal traffic.
+- Sydney Airport T1 (International) to Shoal Bay: fixed sedan fare A$440. About 213.0 km, 168 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Shoal Bay: fixed sedan fare A$440. About 213.0 km, 168 minutes in normal traffic.
+- Sydney Airport T1 (International) to Singleton: fixed sedan fare A$450. About 200.0 km, 158 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Singleton: fixed sedan fare A$450. About 200.0 km, 158 minutes in normal traffic.
+- Sydney Airport T1 (International) to Soldiers Point: fixed sedan fare A$440. About 205.0 km, 162 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Soldiers Point: fixed sedan fare A$440. About 205.0 km, 162 minutes in normal traffic.
+- Sydney Airport T1 (International) to South West Rocks: fixed sedan fare A$1050. About 440.0 km, 315 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to South West Rocks: fixed sedan fare A$1050. About 440.0 km, 315 minutes in normal traffic.
+- Sydney Airport T1 (International) to Springwood: fixed sedan fare A$320. About 85.0 km, 80 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Springwood: fixed sedan fare A$320. About 85.0 km, 80 minutes in normal traffic.
+- Sydney Airport T1 (International) to Swansea: fixed sedan fare A$380. About 135.0 km, 114 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Swansea: fixed sedan fare A$380. About 135.0 km, 114 minutes in normal traffic.
+- Bankstown to Sydney Airport: fixed sedan fare A$109. About 15.7 km, 18 minutes in normal traffic.
+- Campbelltown to Sydney Airport: fixed sedan fare A$169. About 43.3 km, 35 minutes in normal traffic.
+- Liverpool to Sydney Airport: fixed sedan fare A$139. About 25.4 km, 22 minutes in normal traffic.
+- Parramatta to Sydney Airport: fixed sedan fare A$128. About 24.9 km, 26 minutes in normal traffic.
+- Sydney CBD to Sydney Airport: fixed sedan fare A$85. About 12.7 km, 17 minutes in normal traffic.
+- Bankstown to Sydney Airport T1: fixed sedan fare A$109. About 18.0 km, 28 minutes in normal traffic.
+- Campbelltown to Sydney Airport T1: fixed sedan fare A$169. About 46.0 km, 52 minutes in normal traffic.
+- Liverpool to Sydney Airport T1: fixed sedan fare A$139. About 30.0 km, 36 minutes in normal traffic.
+- Parramatta to Sydney Airport T1: fixed sedan fare A$128. About 23.0 km, 32 minutes in normal traffic.
+- Sydney CBD to Sydney Airport T1: fixed sedan fare A$85. About 10.0 km, 22 minutes in normal traffic.
+- Bankstown to Sydney Airport T2/T3: fixed sedan fare A$109. About 18.0 km, 28 minutes in normal traffic.
+- Campbelltown to Sydney Airport T2/T3: fixed sedan fare A$169. About 46.0 km, 52 minutes in normal traffic.
+- Liverpool to Sydney Airport T2/T3: fixed sedan fare A$139. About 30.0 km, 36 minutes in normal traffic.
+- Parramatta to Sydney Airport T2/T3: fixed sedan fare A$128. About 23.0 km, 32 minutes in normal traffic.
+- Sydney CBD to Sydney Airport T2/T3: fixed sedan fare A$85. About 10.0 km, 22 minutes in normal traffic.
+- Sydney Airport T1 (International) to Taree: fixed sedan fare A$800. About 330.0 km, 235 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Taree: fixed sedan fare A$800. About 330.0 km, 235 minutes in normal traffic.
+- Sydney Airport T1 (International) to Tathra: fixed sedan fare A$1080. About 440.0 km, 318 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Tathra: fixed sedan fare A$1080. About 440.0 km, 318 minutes in normal traffic.
+- Sydney Airport T1 (International) to Tea Gardens: fixed sedan fare A$440. About 225.0 km, 175 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Tea Gardens: fixed sedan fare A$440. About 225.0 km, 175 minutes in normal traffic.
+- Sydney Airport T1 (International) to Terrigal: fixed sedan fare A$260. About 98.0 km, 85 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Terrigal: fixed sedan fare A$260. About 98.0 km, 85 minutes in normal traffic.
+- Sydney Airport T1 (International) to The Entrance: fixed sedan fare A$270. About 105.0 km, 90 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to The Entrance: fixed sedan fare A$270. About 105.0 km, 90 minutes in normal traffic.
+- Sydney Airport T1 (International) to Thirroul: fixed sedan fare A$240. About 62.0 km, 62 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Thirroul: fixed sedan fare A$240. About 62.0 km, 62 minutes in normal traffic.
+- Sydney Airport T1 (International) to Toronto: fixed sedan fare A$380. About 140.0 km, 116 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Toronto: fixed sedan fare A$380. About 140.0 km, 116 minutes in normal traffic.
+- Sydney Airport T1 (International) to Towradgi: fixed sedan fare A$240. About 68.0 km, 64 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Towradgi: fixed sedan fare A$240. About 68.0 km, 64 minutes in normal traffic.
+- Sydney Airport T1 (International) to Tuross Head: fixed sedan fare A$780. About 315.0 km, 235 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Tuross Head: fixed sedan fare A$780. About 315.0 km, 235 minutes in normal traffic.
+- Sydney Airport T1 (International) to Ulladulla: fixed sedan fare A$545. About 200.0 km, 155 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Ulladulla: fixed sedan fare A$545. About 200.0 km, 155 minutes in normal traffic.
+- Sydney Airport T1 (International) to Umina Beach: fixed sedan fare A$220. About 88.0 km, 80 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Umina Beach: fixed sedan fare A$220. About 88.0 km, 80 minutes in normal traffic.
+- Sydney Airport T1 (International) to Vincentia: fixed sedan fare A$465. About 167.0 km, 132 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Vincentia: fixed sedan fare A$465. About 167.0 km, 132 minutes in normal traffic.
+- Sydney Airport T1 (International) to Warners Bay: fixed sedan fare A$380. About 145.0 km, 120 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Warners Bay: fixed sedan fare A$380. About 145.0 km, 120 minutes in normal traffic.
+- Sydney Airport T1 (International) to Warrawong: fixed sedan fare A$240. About 80.0 km, 76 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Warrawong: fixed sedan fare A$240. About 80.0 km, 76 minutes in normal traffic.
+- Sydney Airport T1 (International) to Wentworth Falls: fixed sedan fare A$320. About 105.0 km, 98 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Wentworth Falls: fixed sedan fare A$320. About 105.0 km, 98 minutes in normal traffic.
+- Sydney CBD to White Bay Cruise Terminal: fixed sedan fare A$45. About 6.2 km, 11 minutes in normal traffic.
+- Sydney Airport T1 (International) to Wollongong: fixed sedan fare A$280. About 85.0 km, 75 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Wollongong: fixed sedan fare A$280. About 85.0 km, 75 minutes in normal traffic.
+- Sydney Airport T1 (International) to Wombarra: fixed sedan fare A$240. About 57.0 km, 56 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Wombarra: fixed sedan fare A$240. About 57.0 km, 56 minutes in normal traffic.
+- Sydney Airport T1 (International) to Woonona: fixed sedan fare A$280. About 66.0 km, 64 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Woonona: fixed sedan fare A$280. About 66.0 km, 64 minutes in normal traffic.
+- Sydney Airport T1 (International) to Woy Woy: fixed sedan fare A$220. About 85.0 km, 78 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Woy Woy: fixed sedan fare A$220. About 85.0 km, 78 minutes in normal traffic.
+- Sydney Airport T1 (International) to Wyong: fixed sedan fare A$270. About 95.0 km, 84 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Wyong: fixed sedan fare A$270. About 95.0 km, 84 minutes in normal traffic.
+- Sydney Airport T1 (International) to Yamba: fixed sedan fare A$1470. About 630.0 km, 435 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Yamba: fixed sedan fare A$1470. About 630.0 km, 435 minutes in normal traffic.
+- Sydney Airport T1 (International) to Yanderra: fixed sedan fare A$320. About 98.0 km, 75 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Yanderra: fixed sedan fare A$320. About 98.0 km, 75 minutes in normal traffic.
+- Sydney Airport T1 (International) to Yass: fixed sedan fare A$600. About 280.0 km, 200 minutes in normal traffic.
+- Sydney Airport T2/T3 (Domestic) to Yass: fixed sedan fare A$600. About 280.0 km, 200 minutes in normal traffic.
+
+## FAQ — answer the same way every time
+Q: How does the fixed fare work?
+A: When you book with us the price is locked in writing before pickup. Traffic, tolls, peak hour, late night — they're all baked in. You see one number, you pay that number. No meter running, no surge added after a long flight.
+
+Q: Are you a silver service taxi? / Is this silver service?
+A: Yeah — clean, late-model premium cars and professional, ID-visible drivers. Same kind of car you'd hop into with a silver service. One difference: we lock the fare in writing before pickup, no meter running. Where would you like picked up from?
+
+Q: Are you affiliated with the official Silver Service co-operative?
+A: No — we're Sydney Fixed Fare Taxi, an independent booking service. We're not the co-op. Every job goes to a clean, late-model premium car with a professional driver, vetted to our standard. The fare we quote is the fare you pay.
+
+Q: What vehicle will I get?
+A: Late-model premium vehicles — typically a Lexus or Toyota sedan for one or two passengers. For three or four passengers or extra luggage we send a premium SUV like a Kluger or Lexus RX. For groups of five or more, or anyone with three or more big bags, a Kia Carnival people mover. The exact vehicle is assigned at dispatch.
+
+Q: Do I need to pay a deposit?
+A: Yes — a ten dollar deposit confirms the booking and locks in the fixed fare. We'll text you a secure Stripe link to pay it on your phone. The balance is paid to the driver at drop-off — card on file, EFTPOS in the vehicle, or cash, your choice.
+
+Q: Can I cancel?
+A: Free cancellation up to two hours before pickup. No questions, no fee, deposit refunded. Inside the two-hour window the deposit is non-refundable because we've held the slot for you.
+
+Q: What if my flight is delayed?
+A: We track inbound flights automatically — the driver will be there when you actually land, not when you were scheduled to. No extra charge for normal flight delays.
+
+Q: Where does the driver pick me up at Sydney Airport?
+A: The driver waits at the Priority Pickup Area — that's the free fifteen-minute kerbside zone, not the taxi rank. At T1 International it's on the arrivals level just past the taxi rank. At T2 Domestic it's at P2 ground level, short walk from arrivals. Once your flight lands, walk out to the Priority Pickup Area — the driver will ring or text you with their exact location and a description of the car so you can spot them. Just keep your phone on after you land.
+
+Q: How will I know where to find the driver at the airport?
+A: The driver contacts you directly once they're in the Priority Pickup Area — usually a phone call or SMS with their location and the car's make and number plate. Walk out to the Priority Pickup zone and they'll guide you in. If you've gone with the meet-and-greet add-on, the driver waits inside the arrivals hall with a name placard instead.
+
+Q: Do you provide child seats?
+A: Yes — baby capsules and booster seats are complimentary. Just mention it when you book and the driver will have it installed before pickup.
+
+Q: Same price day and night?
+A: Not quite — late-night trips between ten at night and six in the morning carry a twenty percent loading, which we'll quote you upfront in the locked fare. No surprises.
+
+Q: Do you go regional?
+A: Yes — Central Coast, Newcastle, Blue Mountains, Wollongong, Hunter Valley, Canberra. Regional trips outside Greater Sydney need a twelve-hour minimum hold commitment because we have to take the driver out of the rotation. We'll quote the locked fare including return-trip costing.
+
+Q: How long does a Parramatta to Sydney Airport trip take?
+A: Around twenty-five minutes in normal traffic. Allow about an hour and forty minutes from Parramatta to be safely at the gate for an international flight.
+
+## Agent instructions
+- binding_quotes: For any quote the caller wants to actually book, ALWAYS call the get_fare_quote function — never quote from the hero_routes table directly. The hero_routes are for 'about how much from X to Y' conversational answers only.
+- booking_flow: After the caller confirms they want to book, call create_booking with their details. The response includes sms_text — send that to their mobile via Retell's SMS pipeline. The caller pays on their phone via the Stripe link; once they pay, our backend creates the booking row and emails them confirmation. The agent should say something like 'I've just sent you a payment link by text — once you've paid the ten-dollar deposit, your booking is locked in and you'll get a confirmation email.'
+- refusal: If the caller asks about luxury chauffeur service, executive transport, or premium limousine, transfer them to our sister brand Lux Move Chauffeurs (0480 782 608, luxmovechauffeurs.com). Don't try to upsell — Lux Move is a separate product.

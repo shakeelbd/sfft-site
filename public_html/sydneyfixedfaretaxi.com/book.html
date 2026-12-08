@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confirm Booking | Sydney Fixed Fare Taxi</title>
+<meta name="description" content="Review your quote and confirm your fixed-fare Sydney taxi booking.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://sydneyfixedfaretaxi.com/book.html">
+<meta property="og:site_name" content="Sydney Fixed Fare Taxi">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg:#f4f6f8; --panel:#ffffff; --ink:#0e1726; --ink-2:#2a3547; --ink-3:#5a6678;
+    --line:#d6d3cc; --silver-2:#eef1f4; --blue:#1e6fd9; --blue-h:#155bb4; --blue-soft:#e8f1fc;
+    --red:#c53030; --amber:#a17415;
+  }
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--ink-2);line-height:1.6;}
+  .wrap{max-width:680px;margin:0 auto;padding:24px 20px;}
+  header.site{background:#fff;border-bottom:1px solid var(--line);}
+  header.site .row{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;max-width:680px;margin:0 auto;}
+  header.site .wordmark{display:inline-flex;align-items:center;text-decoration:none;flex-shrink:0;}
+  header.site .wordmark .brand-svg{height:36px;width:auto;display:block;}
+  @media (max-width:520px){header.site .wordmark .brand-svg{height:30px;}}
+  header.site .phone{font-weight:600;color:var(--ink);text-decoration:none;font-size:14px;}
+
+  h1{font-size:28px;color:var(--ink);font-weight:700;margin-bottom:8px;letter-spacing:-.01em;}
+  p.lede{font-size:15px;color:var(--ink-3);margin-bottom:20px;}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px;box-shadow:0 6px 24px rgba(14,23,38,.04);margin-bottom:16px;}
+
+  .summary-grid{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:14px;margin-bottom:8px;}
+  .summary-grid dt{color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;font-size:11px;font-weight:600;align-self:center;}
+  .summary-grid dd{color:var(--ink);font-weight:500;}
+  .fare-row{display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;margin-top:14px;}
+  .fare-row .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-3);font-weight:600;}
+  .fare-row .val{font-size:30px;font-weight:700;color:var(--ink);}
+  .fare-row .val .cur{font-size:14px;color:var(--ink-3);margin-right:3px;font-weight:500;}
+
+  label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:6px;}
+  input[type=text],input[type=tel],input[type=email],textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink);}
+  input:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:-1px;border-color:var(--blue);}
+  textarea{min-height:70px;resize:vertical;}
+  .field{margin-bottom:14px;}
+
+  .btn{padding:14px 24px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;text-align:center;border:1px solid transparent;display:inline-block;cursor:pointer;width:100%;font-family:inherit;}
+  .btn--primary{background:var(--blue);color:#fff;}.btn--primary:hover{background:var(--blue-h);}
+  .btn--ghost{background:#fff;color:var(--ink);border-color:var(--line);}.btn--ghost:hover{border-color:var(--ink-3);}
+  .btn[disabled]{opacity:.6;cursor:not-allowed;}
+
+  .err{color:var(--red);font-size:14px;padding:10px 14px;background:#fdecec;border:1px solid #fab1b1;border-radius:8px;margin-bottom:14px;}
+  .info{color:var(--amber);font-size:14px;padding:10px 14px;background:#fff5e0;border:1px solid #fbe2a5;border-radius:8px;margin-bottom:14px;}
+  .small{font-size:12px;color:var(--ink-3);margin-top:8px;}
+
+  .deposit-note{display:flex;gap:10px;padding:14px 16px;background:var(--blue-soft);border:1px solid var(--blue);border-radius:10px;margin-bottom:14px;font-size:13px;color:var(--ink-2);flex-wrap:wrap;}
+
+  .lock-stamp{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    font-weight:700;color:var(--blue-h);
+    padding:6px 12px;background:var(--blue-soft);
+    border:1px solid var(--blue);border-radius:999px;margin-bottom:16px;
+  }
+  .lock-stamp__dot{
+    width:7px;height:7px;border-radius:50%;background:#fbbf24;
+    box-shadow:0 0 0 3px rgba(251,191,36,.22);flex-shrink:0;
+  }
+  .lock-stamp #s-ref{color:var(--ink);font-weight:700;letter-spacing:.06em;}
+
+  .lock-line{
+    font-size:13px;color:var(--ink-2);line-height:1.5;
+    margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);
+  }
+  .lock-line strong{color:var(--ink);}
+
+  .lock-promise{
+    list-style:none;padding:0;margin:0 0 16px;
+    border-top:1px solid var(--line);
+  }
+  .lock-promise li{
+    padding:12px 0;border-bottom:1px solid var(--line);
+    font-size:13px;color:var(--ink-2);line-height:1.5;
+  }
+  .lock-promise li::before{
+    content:"✓";display:inline-block;width:18px;color:var(--blue);font-weight:700;
+  }
+  .lock-promise strong{color:var(--ink);font-weight:600;}
+
+  footer.site{padding:24px 20px;text-align:center;color:var(--ink-3);font-size:12px;border-top:1px solid var(--line);background:#fff;margin-top:24px;}
+  @media (max-width:520px){
+    .card{padding:22px 18px;} h1{font-size:24px;}
+    .fare-row .val{font-size:26px;}
+  }
+</style>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NR7B9FXPZ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-NR7B9FXPZ4");
+</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="row">
+    <a class="wordmark" href="/" aria-label="Sydney Fixed Fare Taxi — home">
+      <svg class="brand-svg" viewBox="0 0 280 44" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fixed Fare Taxi · Sydney">
+        <g transform="translate(2, 4)" aria-hidden="true">
+          <rect x="3" y="2" width="20" height="6" rx="1.5" fill="#c19850"/>
+          <rect x="0" y="9" width="26" height="22" rx="3" fill="#0d1521" stroke="#c19850" stroke-width="1"/>
+          <text x="13" y="25" text-anchor="middle" font-family="'Hanken Grotesk','Inter',system-ui,sans-serif" font-weight="800" font-size="11" fill="#f7f5ef" letter-spacing="0.5">FF</text>
+        </g>
+        <text x="40" y="22" font-family="'Hanken Grotesk','Inter',system-ui,sans-serif" font-weight="700" font-size="19" fill="#0d1521" letter-spacing="-0.35">Fixed Fare Taxi</text>
+        <line x1="40" y1="32" x2="56" y2="32" stroke="#c19850" stroke-width="1.4"/>
+        <text x="60" y="35" font-family="'Hanken Grotesk','Inter',system-ui,sans-serif" font-weight="700" font-size="9" fill="#c19850" letter-spacing="3">SYDNEY</text>
+        <line x1="111" y1="32" x2="127" y2="32" stroke="#c19850" stroke-width="1.4"/>
+        <circle cx="133" cy="32" r="1.6" fill="#c19850"/>
+      </svg>
+    </a>
+    <a class="phone" href="tel:+61480782608">Call 0480 782 608</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Lock in your fixed fare</h1>
+  <p class="lede">Your fare is held. Add your contact details, then a A$10 deposit converts the quote into a confirmed booking with a driver assigned.</p>
+
+  <div id="cancelled-notice" class="info" style="display:none;">
+    Payment was cancelled. Your quote is still active — try again below or get a new quote.
+  </div>
+  <div id="page-error" class="err" style="display:none;"></div>
+
+  <div id="summary-card" class="card" style="display:none;">
+    <div class="lock-stamp" aria-hidden="true">
+      <span class="lock-stamp__dot"></span>
+      Fare held · quote ref <span id="s-ref">—</span>
+    </div>
+    <dl class="summary-grid">
+      <dt>Route</dt>          <dd id="s-route">—</dd>
+      <dt>Pickup</dt>         <dd id="s-pickup">—</dd>
+      <dt>Passengers</dt>     <dd id="s-pax">—</dd>
+      <dt>Vehicle</dt>        <dd id="s-vc">—</dd>
+    </dl>
+    <div class="fare-row">
+      <div class="lbl">Fixed fare</div>
+      <div class="val"><span class="cur">A$</span><span id="s-fare">—</span></div>
+    </div>
+    <p class="lock-line"><strong>This is the final price.</strong> Tolls, traffic, peak-hour and late-night loadings are already included.</p>
+  </div>
+
+  <form id="book-form" class="card" autocomplete="on" style="display:none;">
+    <div class="field">
+      <label for="name">Your name</label>
+      <input id="name" name="name" type="text" required>
+    </div>
+    <div class="field">
+      <label for="phone">Mobile phone</label>
+      <input id="phone" name="phone" type="tel" required placeholder="04XX XXX XXX">
+    </div>
+    <div class="field">
+      <label for="email">Email (for booking confirmation)</label>
+      <input id="email" name="email" type="email" required>
+    </div>
+    <div class="field">
+      <label for="notes">Notes for the driver (optional)</label>
+      <textarea id="notes" name="notes" placeholder="Flight number, extra stops, accessibility needs…"></textarea>
+    </div>
+
+    <div class="deposit-note">
+      <strong style="color:var(--blue-h);">A$10 deposit converts the quote into a booking.</strong>
+      <span>The balance is paid to the driver at drop-off. Card or cash, your choice.</span>
+    </div>
+
+    <ul class="lock-promise">
+      <li><strong>The fare won't change</strong> — locked the moment payment goes through.</li>
+      <li><strong>Cancel free up to 2 hours before pickup.</strong> No questions, no fee.</li>
+      <li><strong>SMS verification</strong> on the next screen confirms the number — only used for booking updates and pickup reminders.</li>
+    </ul>
+
+    <div id="form-error" class="err" style="display:none;"></div>
+    <button class="btn btn--primary" type="submit" id="submit-btn">Pay A$10 deposit &amp; lock the fare</button>
+    <p class="small" style="text-align:center;">Secure Stripe checkout. We never see your card number.</p>
+  </form>
+</main>
+
+<footer class="site">
+  &copy; 2026 Sydney Fixed Fare Taxi · NSW BSP licensed · <a href="tel:+61480782608" style="color:var(--blue);">0480 782 608</a> · <a href="mailto:bookings@sydneyfixedfaretaxi.com" style="color:var(--blue);">bookings@sydneyfixedfaretaxi.com</a><br>
+  <a href="/about.html" style="color:var(--ink-3);">About</a> · <a href="/why-fixed-fare.html" style="color:var(--ink-3);">Why fixed fare</a> · <a href="/terms.html" style="color:var(--ink-3);">Terms</a> · <a href="/privacy.html" style="color:var(--ink-3);">Privacy</a> · <a href="/refunds.html" style="color:var(--ink-3);">Refunds</a> · <a href="/cookies.html" style="color:var(--ink-3);">Cookies</a>
+</footer>
+
+<script>
+(async function() {
+  const $ = (s) => document.querySelector(s);
+  const params = new URLSearchParams(location.search);
+  const ref = params.get('ref');
+  if (params.get('cancelled')) $('#cancelled-notice').style.display = 'block';
+
+  if (!ref) {
+    $('#page-error').textContent = 'Missing quote reference. Start with a new quote.';
+    $('#page-error').style.display = 'block';
+    return;
+  }
+
+  // Fetch quote
+  try {
+    const resp = await fetch(`/api/quote-lookup.php?ref=${encodeURIComponent(ref)}`);
+    const data = await resp.json();
+    if (!resp.ok) {
+      const msg = data.error === 'quote_expired'
+        ? 'This quote has expired (quotes are valid for 24 hours). Please get a fresh one.'
+        : 'Could not load your quote. Start again.';
+      $('#page-error').innerHTML = msg + ' <a href="/quote.html" style="color:var(--blue);">Get a new quote →</a>';
+      $('#page-error').style.display = 'block';
+      return;
+    }
+    // Render
+    $('#s-ref').textContent = data.ref || ref;
+    $('#s-route').textContent = `${data.pickup_name} → ${data.dropoff_name}`;
+    const pickupDate = new Date(data.pickup_at);
+    $('#s-pickup').textContent = pickupDate.toLocaleString('en-AU', {
+      weekday:'short', day:'numeric', month:'short', hour:'numeric', minute:'2-digit',
+      timeZone: 'Australia/Sydney',
+    });
+    $('#s-pax').textContent = `${data.pax} pax · ${data.bags} bag${data.bags === 1 ? '' : 's'}`;
+    $('#s-vc').textContent = data.vehicle_class.charAt(0).toUpperCase() + data.vehicle_class.slice(1);
+    $('#s-fare').textContent = data.fare_aud;
+    $('#summary-card').style.display = 'block';
+    $('#book-form').style.display = 'block';
+  } catch (e) {
+    $('#page-error').textContent = 'Network error loading quote. Please try again.';
+    $('#page-error').style.display = 'block';
+    return;
+  }
+
+  $('#book-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const errBox = $('#form-error');
+    errBox.style.display = 'none';
+    const btn = $('#submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Redirecting to Stripe…';
+    try {
+      const body = {
+        ref,
+        name:  $('#name').value.trim(),
+        phone: $('#phone').value.trim(),
+        email: $('#email').value.trim(),
+        notes: $('#notes').value.trim(),
+      };
+      const resp = await fetch('/api/book.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      const data = await resp.json();
+      if (!resp.ok || !data.checkout_url) {
+        errBox.textContent = data.detail || data.error || 'Could not start checkout. Please try again.';
+        errBox.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Pay A$10 deposit & confirm';
+        return;
+      }
+      location.href = data.checkout_url;
+    } catch (e) {
+      errBox.textContent = 'Network error. Please try again.';
+      errBox.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'Pay A$10 deposit & confirm';
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

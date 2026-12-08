@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /book.html
+Disallow: /booking-status.html
+Disallow: /confirm.html
+Disallow: /places-test.html
+Disallow: /quote.html
+
+Sitemap: https://sydneyfixedfaretaxi.com/sitemap.xml

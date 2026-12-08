@@ -1,0 +1,15 @@
+# Allow .json files in /api/ to be served.
+# GoDaddy / cPanel's default Apache config blocks .json by default
+# (treats it like a config file). This re-enables them as a public asset
+# served with the correct MIME type. Only affects /api/ — not the rest of the site.
+<FilesMatch "\.json$">
+    Require all granted
+</FilesMatch>
+
+AddType application/json .json
+
+# Belt-and-braces: explicit security headers for the API responses.
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set Access-Control-Allow-Origin "https://sydneyfixedfaretaxi.com"
+</IfModule>

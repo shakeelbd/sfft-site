@@ -1,0 +1,52 @@
+# Sydney Fixed Fare Taxi
+
+> Sydney's transparent fixed-fare taxi service. Know your price before you book — the fare is quoted upfront and locked in writing. No meter, no surge, no surprises. Airport, cruise and long-distance transfer specialists in clean, late-model premium vehicles (Lexus or Toyota or similar).
+
+Sydney Fixed Fare Taxi is an independent booking service offering fixed fares quoted in advance and confirmed before pickup. We are not affiliated with any silver service taxi co-operative. The only promise we make is the fixed fare: the number you see at booking is the number you pay, whatever the traffic or time of day. A small A$10 deposit secures a booking; the deposit goes towards the final fare.
+
+## Book
+
+- [Get a fixed-fare quote](https://sydneyfixedfaretaxi.com/quote.html): Enter pickup and drop-off for an exact fixed fare on any Sydney address.
+- [Booking status](https://sydneyfixedfaretaxi.com/booking-status.html): Look up an existing booking by reference and phone.
+
+## Popular fixed fares (from)
+
+- [Sydney CBD to Sydney Airport — A$79](https://sydneyfixedfaretaxi.com/routes/sydney-cbd-to-sydney-airport-t1/)
+- [Parramatta to Sydney Airport — A$128](https://sydneyfixedfaretaxi.com/routes/parramatta-to-sydney-airport-t1/)
+- [Bankstown to Sydney Airport — A$109](https://sydneyfixedfaretaxi.com/routes/bankstown-to-sydney-airport-t1/)
+- [Liverpool to Sydney Airport — A$139](https://sydneyfixedfaretaxi.com/routes/liverpool-to-sydney-airport-t1/)
+- [Campbelltown to Sydney Airport — A$169](https://sydneyfixedfaretaxi.com/routes/campbelltown-to-sydney-airport-t1/)
+- [Sydney CBD to White Bay Cruise Terminal — A$45](https://sydneyfixedfaretaxi.com/routes/sydney-cbd-to-white-bay-cruise-terminal/)
+- [All 204 fixed-fare routes](https://sydneyfixedfaretaxi.com/routes/): Suburb-to-airport and suburb-to-cruise fixed fares across Greater Sydney.
+
+## Airport transfers for international visitors
+
+Fixed fare quoted in Australian dollars before you fly, with a driver waiting at arrivals. Fares are symmetric, so the same fixed price applies in either direction.
+
+- [Sydney airport transfer from the USA](https://sydneyfixedfaretaxi.com/sydney-airport-transfer/from-usa/)
+- [Sydney airport transfer from the UK](https://sydneyfixedfaretaxi.com/sydney-airport-transfer/from-uk/)
+- [Sydney airport transfer from Europe](https://sydneyfixedfaretaxi.com/sydney-airport-transfer/from-europe/)
+- [Sydney airport transfer from Asia](https://sydneyfixedfaretaxi.com/sydney-airport-transfer/from-asia/)
+
+## Day trips (private driver for the day)
+
+A private driver and vehicle for the whole day at one fixed rate — your itinerary, your pace, the driver waits at every stop.
+
+- [Blue Mountains day trip — from A$420](https://sydneyfixedfaretaxi.com/day-trips/blue-mountains/)
+- [Hunter Valley day trip — from A$520](https://sydneyfixedfaretaxi.com/day-trips/hunter-valley/)
+- [Nelson Bay (Port Stephens) day trip — from A$580](https://sydneyfixedfaretaxi.com/day-trips/nelson-bay/)
+- [Jervis Bay day trip — from A$680](https://sydneyfixedfaretaxi.com/day-trips/jervis-bay/)
+
+## About & policies
+
+- [About Sydney Fixed Fare Taxi](https://sydneyfixedfaretaxi.com/about.html): Who we are and how the fixed fare works.
+- [Why fixed fare?](https://sydneyfixedfaretaxi.com/why-fixed-fare.html): Fixed fare vs metered taxi vs Uber vs chauffeur, compared honestly.
+- [Refunds & cancellations](https://sydneyfixedfaretaxi.com/refunds.html)
+- [Terms of service](https://sydneyfixedfaretaxi.com/terms.html)
+- [Privacy policy](https://sydneyfixedfaretaxi.com/privacy.html)
+
+## Contact
+
+- Phone: 02 5301 0062 (help-only — staff guide callers through the website; all bookings are confirmed online with a deposit)
+- Email: bookings@sydneyfixedfaretaxi.com
+- Service area: Greater Sydney, NSW, Australia

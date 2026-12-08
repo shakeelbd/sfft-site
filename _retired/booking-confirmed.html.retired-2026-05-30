@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking Confirmed | Sydney Fixed Fare Taxi</title>
+<meta name="description" content="Your Sydney Fixed Fare Taxi booking is confirmed. Fixed fare quoted upfront — no meter, no surge, no surprises.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://sydneyfixedfaretaxi.com/booking-confirmed.html">
+<meta property="og:site_name" content="Sydney Fixed Fare Taxi">
+<meta property="og:title" content="Booking Confirmed | Sydney Fixed Fare Taxi">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #f4f6f8;
+    --panel:     #ffffff;
+    --ink:       #0e1726;
+    --ink-2:     #2a3547;
+    --ink-3:     #5a6678;
+    --ink-4:     #8b96a6;
+    --line:      #e3e7ec;
+    --silver:    #c9d0d8;
+    --silver-2:  #eef1f4;
+    --blue:      #1e6fd9;
+    --blue-h:    #155bb4;
+    --blue-soft: #e8f1fc;
+    --green:     #1e9e60;
+    --amber:     #b27a00;
+  }
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;}
+  body {
+    background: var(--bg);
+    color: var(--ink-2);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex; align-items: flex-start; justify-content: center;
+    padding: 40px 18px 80px;
+  }
+  .card {
+    max-width: 680px; width: 100%;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 44px 44px 40px;
+    box-shadow: 0 10px 40px rgba(14,23,38,0.08);
+  }
+  .brand {
+    text-align: center;
+    margin-bottom: 28px;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--blue);
+  }
+  .brand small { display:block; color: var(--ink-4); font-weight:500; letter-spacing:0.12em; margin-top:4px; }
+  .check {
+    width: 64px; height: 64px; margin: 0 auto 22px;
+    border-radius: 50%; background: var(--blue);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; color: #ffffff; font-weight: 700;
+  }
+  h1 {
+    text-align: center;
+    font-size: 30px; font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+  .lede {
+    text-align: center;
+    color: var(--ink-3); font-size: 14px;
+    margin-bottom: 26px;
+  }
+  .ref {
+    text-align: center;
+    font-size: 12px; color: var(--ink-3);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 26px; padding-bottom: 22px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .ref strong {
+    color: var(--blue); font-weight: 700;
+    letter-spacing: 0.04em; font-size: 14px;
+  }
+  .rows .row {
+    display: flex; justify-content: space-between; gap: 16px;
+    padding: 12px 0; border-bottom: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .rows .row:last-child { border-bottom: none; }
+  .rows .k {
+    color: var(--ink-3); font-size: 11px; letter-spacing: 0.16em;
+    text-transform: uppercase; font-weight: 600;
+    flex-basis: 160px; flex-shrink: 0; padding-top: 2px;
+  }
+  .rows .v { color: var(--ink); flex: 1; text-align: right; font-weight: 500; }
+  .rows .v .sub { display:block; color: var(--ink-3); font-size: 12px; font-weight:400; margin-top: 2px; }
+
+  .total {
+    margin-top: 22px; padding: 18px 22px;
+    background: var(--blue-soft);
+    border: 1px solid var(--blue);
+    border-radius: 10px;
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .total .lbl {
+    font-size: 11px; color: var(--blue-h); letter-spacing: 0.2em;
+    text-transform: uppercase; font-weight: 700;
+  }
+  .total .val {
+    font-size: 28px; font-weight: 700; color: var(--ink);
+  }
+  .total .val .cur { font-size: 14px; color: var(--ink-3); font-weight: 500; margin-right: 4px; }
+
+  .hint {
+    margin-top: 26px; padding: 16px 18px;
+    background: var(--silver-2);
+    border-left: 3px solid var(--blue);
+    border-radius: 4px;
+    font-size: 13px; color: var(--ink-2); line-height: 1.65;
+  }
+  .hint strong { color: var(--ink); }
+
+  .cta-row {
+    margin-top: 26px; display: flex; gap: 10px; flex-wrap: wrap;
+  }
+  .btn {
+    flex: 1; min-width: 160px;
+    padding: 13px 20px;
+    font-size: 14px; font-weight: 600;
+    letter-spacing: 0.02em;
+    border-radius: 8px; text-align: center;
+    text-decoration: none; cursor: pointer;
+    border: 1px solid transparent;
+    transition: background-color .15s, color .15s, border-color .15s;
+    font-family: inherit;
+  }
+  .btn--primary { background: var(--blue); color: #fff; }
+  .btn--primary:hover { background: var(--blue-h); }
+  .btn--ghost { background: #fff; color: var(--ink); border-color: var(--line); }
+  .btn--ghost:hover { border-color: var(--ink-3); }
+
+  .promise {
+    margin-top: 22px; text-align: center;
+    font-size: 12px; color: var(--ink-3);
+  }
+  .promise span { display:inline-block; padding: 2px 8px; margin: 0 3px; background: var(--silver-2); border-radius: 999px; }
+
+  /* ---------- Upgrade modal ---------- */
+  .modal-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(14,23,38,0.55);
+    display: none;
+    align-items: center; justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+    animation: fadeIn .2s ease-out;
+  }
+  .modal-backdrop.is-open { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+  .modal {
+    max-width: 540px; width: 100%;
+    background: #fff; border-radius: 14px;
+    padding: 36px 32px 30px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+    position: relative;
+    animation: slideUp .25s ease-out;
+  }
+  .modal .gift {
+    width: 56px; height: 56px; margin: 0 auto 16px;
+    background: linear-gradient(135deg, #1e6fd9, #2d8ee8);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+  }
+  .modal h2 {
+    text-align: center;
+    font-size: 22px; font-weight: 700; color: var(--ink);
+    margin-bottom: 14px; line-height: 1.3;
+  }
+  .modal p { font-size: 14px; color: var(--ink-2); margin-bottom: 12px; }
+  .modal p.callout {
+    background: var(--blue-soft);
+    padding: 12px 14px; border-radius: 8px;
+    text-align: center; font-weight: 600; color: var(--ink);
+    margin: 14px 0 16px;
+  }
+  .modal .availability {
+    font-size: 12px; color: var(--ink-3);
+    font-style: italic; text-align: center;
+    margin-top: 14px; line-height: 1.55;
+  }
+  .modal .choices {
+    margin-top: 20px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .modal .choices .btn { flex: none; width: 100%; padding: 14px 16px; }
+  .modal-close {
+    position: absolute; top: 14px; right: 14px;
+    background: transparent; border: 0; cursor: pointer;
+    width: 32px; height: 32px; border-radius: 50%;
+    font-size: 18px; color: var(--ink-3);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .modal-close:hover { background: var(--silver-2); color: var(--ink); }
+  .modal[data-state="working"] .choices,
+  .modal[data-state="done"] .choices { display: none; }
+  .modal .state-msg { display: none; text-align: center; margin-top: 18px; font-size: 14px; color: var(--ink-2); }
+  .modal[data-state="working"] .state-msg.working,
+  .modal[data-state="done"]    .state-msg.done,
+  .modal[data-state="error"]   .state-msg.error { display: block; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 560px) {
+    .card { padding: 30px 22px; }
+    .rows .row { flex-direction: column; gap: 4px; padding: 10px 0; }
+    .rows .k { flex-basis: auto; }
+    .rows .v { text-align: left; }
+    h1 { font-size: 24px; }
+    .modal { padding: 28px 22px 24px; }
+    .modal h2 { font-size: 19px; }
+  }
+</style>
+
+<!-- Meta Pixel (loaded from shared driver-network assets, separate Pixel ID for SFF) -->
+<script src="/assets/js/sff-pixel.js?v=20260517a"></script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=PLACEHOLDER_SFF_PIXEL_ID&ev=PageView&noscript=1"/></noscript>
+</head>
+<body>
+
+<main class="card" role="main">
+  <div class="brand">
+    Sydney Fixed Fare Taxi
+    <small>Fixed fare · No meter · No surge</small>
+  </div>
+
+  <div class="check" aria-hidden="true">✓</div>
+  <h1>Your booking is confirmed</h1>
+  <p class="lede">Thanks — your fare is locked in. We'll be there.</p>
+
+  <div class="ref">Reference: <strong id="ref">Loading…</strong></div>
+
+  <div class="rows" id="bookingDetails">
+    <div class="row"><div class="k">Status</div><div class="v">Confirming your booking… <span aria-hidden="true">⏳</span></div></div>
+  </div>
+
+  <div class="hint">
+    <strong>What happens next:</strong>
+    You'll receive a confirmation email from Stripe with your receipt.
+    We'll contact you within 15 minutes on your mobile to confirm pickup details.
+    On the day, your driver will call 10 minutes before pickup.
+    <br><br>
+    For changes, call <strong>0480 782 608</strong> or message us on Facebook.
+  </div>
+
+  <div class="cta-row">
+    <a class="btn btn--primary" href="tel:+61480782608">Call 0480 782 608</a>
+    <a class="btn btn--ghost" href="/">Back to site</a>
+  </div>
+
+  <p class="promise">
+    <span>Fixed fare</span><span>No meter</span><span>No surge</span>
+  </p>
+</main>
+
+<!-- ============================================================
+     Complimentary hire-car upgrade modal
+     CLAUDE.md §15 — only place "luxury" appears on this site.
+     Threshold, copy, and "subject to availability" qualifier are
+     non-negotiable. Modal appears only after booking is confirmed
+     and fare_aud >= threshold (server check on /api/upgrade-handoff).
+     ============================================================ -->
+<div class="modal-backdrop" id="upgradeBackdrop" role="dialog" aria-modal="true" aria-labelledby="upgradeTitle" hidden>
+  <div class="modal" id="upgradeModal" data-state="idle">
+    <button type="button" class="modal-close" id="upgradeClose" aria-label="Close upgrade offer">×</button>
+    <div class="gift" aria-hidden="true">🎁</div>
+    <h2 id="upgradeTitle">You qualify for a complimentary upgrade</h2>
+
+    <p>Thanks for booking with Sydney Fixed Fare Taxi.</p>
+
+    <p>
+      Because your fare is <strong id="upgradeFareLabel">A$—</strong>, we can upgrade you —
+      at no extra cost — to a <strong>luxury hire car</strong>
+      (typical examples: Lexus RX SUV, Audi Q7 SUV, or similar luxury vehicle).
+    </p>
+
+    <p class="callout">Same price. Same pickup time. Same fixed-fare guarantee.</p>
+
+    <p>The exact vehicle is assigned at dispatch based on availability on your travel day.</p>
+
+    <div class="choices">
+      <button type="button" class="btn btn--primary" id="upgradeAccept">✓ Yes, upgrade me to a luxury hire car</button>
+      <button type="button" class="btn btn--ghost"   id="upgradeDecline">Keep my taxi booking</button>
+    </div>
+
+    <p class="state-msg working">Confirming your upgrade…</p>
+    <p class="state-msg done">All set — we'll be in touch shortly with the upgrade details.</p>
+    <p class="state-msg error">No luxury hire car available for your time slot — your fixed-fare taxi booking is unchanged. No action needed.</p>
+
+    <p class="availability">
+      Subject to luxury hire car availability at your pickup time.
+      If no luxury vehicle is available, your original fixed-fare taxi booking remains in place — no action needed from you.
+    </p>
+  </div>
+</div>
+
+<script>
+  // ============================================================
+  // Booking-confirmed page logic.
+  // Polls /api/booking-status.php (mirrored from Lux Move pattern).
+  // Once the booking row is found AND fare_aud >= threshold AND
+  // the route isn't excluded, opens the upgrade modal.
+  // ============================================================
+  (function () {
+    'use strict';
+
+    var UPGRADE_THRESHOLD = 80;            // mirrors config/upgrade.yml threshold_aud
+    var POLL_MAX_ATTEMPTS = 15;            // 15 × 2s = 30s
+    var POLL_INTERVAL_MS  = 2000;
+
+    var urlParams  = new URLSearchParams(window.location.search);
+    var sessionId  = urlParams.get('session_id') || '';
+    var refEl      = document.getElementById('ref');
+    var detailsEl  = document.getElementById('bookingDetails');
+
+    var modalBackdrop = document.getElementById('upgradeBackdrop');
+    var modalEl       = document.getElementById('upgradeModal');
+    var modalClose    = document.getElementById('upgradeClose');
+    var btnAccept     = document.getElementById('upgradeAccept');
+    var btnDecline    = document.getElementById('upgradeDecline');
+    var fareLabel     = document.getElementById('upgradeFareLabel');
+
+    var currentBooking = null;
+
+    if (!sessionId) {
+      refEl.textContent = '—';
+      detailsEl.innerHTML =
+        '<div class="row"><div class="k">Status</div>' +
+        '<div class="v">Missing session reference. If you just paid, please call ' +
+        '<strong>0480 782 608</strong> and we\'ll confirm your booking manually.</div></div>';
+      return;
+    }
+
+    refEl.textContent = sessionId.slice(-12).toUpperCase();
+    pollStatus(sessionId, 0);
+
+    function pollStatus(sid, attempts) {
+      if (attempts > POLL_MAX_ATTEMPTS) {
+        detailsEl.innerHTML =
+          '<div class="row"><div class="k">Status</div>' +
+          '<div class="v"><strong style="color:var(--blue);">Payment received.</strong>' +
+          '<span class="sub">Confirmation email on its way. If you don\'t receive one in 5 minutes, ' +
+          'call <b>0480 782 608</b> with your reference above.</span></div></div>';
+        return;
+      }
+      fetch('/api/booking-status.php?session_id=' + encodeURIComponent(sid), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (data && data.found && data.booking) {
+            renderBooking(data.booking);
+            maybeOfferUpgrade(data.booking);
+          } else {
+            setTimeout(function () { pollStatus(sid, attempts + 1); }, POLL_INTERVAL_MS);
+          }
+        })
+        .catch(function () {
+          setTimeout(function () { pollStatus(sid, attempts + 1); }, POLL_INTERVAL_MS);
+        });
+    }
+
+    function renderBooking(b) {
+      currentBooking = b;
+      refEl.textContent = b.ref || sessionId.slice(-12).toUpperCase();
+
+      var fare = parseFloat(b.fare_aud != null ? b.fare_aud : b.amount) || 0;
+
+      var rows = [
+        { k: 'Pickup',     v: b.pickup  || '—', sub: b.pickup_at ? prettyDateTime(b.pickup_at) : '' },
+        { k: 'Drop-off',   v: b.dropoff || '—' },
+        { k: 'Vehicle',    v: vehicleLabel(b.vehicle_class), sub: 'Clean late-model taxi (Toyota or Lexus)' },
+        { k: 'Passengers', v: (b.pax || '—') + (b.bags ? ' · ' + b.bags + ' bag' + (b.bags > 1 ? 's' : '') : '') },
+        { k: 'Contact',    v: b.name || '—', sub: (b.phone || '') + (b.email ? ' · ' + b.email : '') }
+      ].filter(function (r) { return r.v && r.v !== '—'; });
+
+      var html = rows.map(function (r) {
+        return '<div class="row"><div class="k">' + r.k + '</div>' +
+               '<div class="v">' + escapeHtml(r.v) +
+               (r.sub ? '<span class="sub">' + escapeHtml(r.sub) + '</span>' : '') +
+               '</div></div>';
+      }).join('');
+
+      html += '<div class="total">' +
+        '<div class="lbl">Fixed fare</div>' +
+        '<div class="val"><span class="cur">A$</span>' + fare.toFixed(0) + '</div>' +
+      '</div>';
+
+      detailsEl.innerHTML = html;
+
+      // Meta Pixel — Purchase. session_id is the dedup eventID for server-side CAPI.
+      if (window.sffPixel && !window.__sffPurchaseFired) {
+        try {
+          window.__sffPurchaseFired = true;
+          window.sffPixel.purchase(fare, 'AUD', sessionId);
+        } catch (_e) { /* never block render on pixel failure */ }
+      }
+    }
+
+    function vehicleLabel(vc) {
+      switch ((vc || '').toLowerCase()) {
+        case 'sedan':      return 'Standard taxi (4 seats)';
+        case 'suv':        return 'SUV taxi (5 seats)';
+        case 'maxi':       return 'Maxi taxi (7+ seats)';
+        case 'wheelchair': return 'Wheelchair accessible taxi';
+        default:           return 'Standard taxi';
+      }
+    }
+
+    // ----- Upgrade modal trigger -----
+    function maybeOfferUpgrade(b) {
+      if (!b) return;
+      // Server is the source of truth for enabled/threshold/excluded — this is
+      // just a client-side fast path so the modal renders without a round-trip.
+      // The /api/upgrade-handoff.php endpoint re-validates everything.
+      var fare = parseFloat(b.fare_aud != null ? b.fare_aud : b.amount) || 0;
+      if (fare < UPGRADE_THRESHOLD) return;
+      if (b.status === 'upgraded' || b.upgrade_choice) return;        // already handled
+      if (b.upgrade_enabled === false) return;                        // server kill-switch
+
+      fareLabel.textContent = 'A$' + fare.toFixed(0);
+      openModal();
+      fireEvent('upgrade_offer_shown', { fare: fare, ref: b.ref });
+    }
+
+    function openModal() {
+      modalBackdrop.hidden = false;
+      // next tick so the transition runs
+      requestAnimationFrame(function () { modalBackdrop.classList.add('is-open'); });
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      modalBackdrop.classList.remove('is-open');
+      document.body.style.overflow = '';
+      // leave hidden=false so screen readers can still inspect the final state msg;
+      // hide it fully after the fade so it doesn't intercept clicks.
+      setTimeout(function () { modalBackdrop.hidden = true; }, 200);
+    }
+
+    modalClose.addEventListener('click', function () {
+      // Closing without choosing = declined (CLAUDE.md §15 choice table).
+      handleDecline(true);
+    });
+
+    btnDecline.addEventListener('click', function () { handleDecline(false); });
+
+    btnAccept.addEventListener('click', function () {
+      if (!currentBooking) return;
+      modalEl.dataset.state = 'working';
+      fireEvent('upgrade_accepted', { ref: currentBooking.ref });
+
+      fetch('/api/upgrade-handoff.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          booking_ref: currentBooking.ref,
+          session_id: sessionId,
+          choice: 'accepted'
+        })
+      })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, body: j }; }); })
+        .then(function (res) {
+          if (res.ok && res.body && res.body.result === 'fulfilled') {
+            modalEl.dataset.state = 'done';
+            fireEvent('upgrade_fulfilled', { ref: currentBooking.ref, luxmove_ref: res.body.luxmove_handoff_ref });
+            setTimeout(closeModal, 2400);
+          } else {
+            // 503 / unfulfilled — keep taxi booking, never imply broken promise.
+            modalEl.dataset.state = 'error';
+            fireEvent('upgrade_unfulfilled', { ref: currentBooking.ref });
+            setTimeout(closeModal, 3600);
+          }
+        })
+        .catch(function () {
+          modalEl.dataset.state = 'error';
+          fireEvent('upgrade_unfulfilled', { ref: currentBooking ? currentBooking.ref : null });
+          setTimeout(closeModal, 3600);
+        });
+    });
+
+    function handleDecline(viaClose) {
+      if (!currentBooking) { closeModal(); return; }
+      fireEvent('upgrade_declined', { ref: currentBooking.ref, via_close: !!viaClose });
+      // Fire-and-forget — declining never blocks. Server records the choice so
+      // dispatch logs are accurate, but the customer's taxi booking is untouched.
+      fetch('/api/upgrade-handoff.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          booking_ref: currentBooking.ref,
+          session_id: sessionId,
+          choice: viaClose ? 'closed' : 'declined'
+        })
+      }).catch(function () { /* fail-quiet */ });
+      closeModal();
+    }
+
+    // ----- Analytics helper (Meta Pixel + GA4 via gtag if present) -----
+    function fireEvent(name, params) {
+      try {
+        if (window.sffPixel && typeof window.sffPixel.track === 'function') {
+          window.sffPixel.track(name, params || {});
+        }
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', name, params || {});
+        }
+      } catch (_e) { /* analytics never breaks the flow */ }
+    }
+
+    // ----- Utilities -----
+    function prettyDateTime(iso) {
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return iso;
+      return d.toLocaleDateString('en-AU', {
+        weekday: 'long', day: 'numeric', month: 'short', year: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      });
+    }
+    function escapeHtml(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+      });
+    }
+  })();
+</script>
+
+<!-- TaxiService schema — Organisation node, used on every page -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TaxiService",
+  "@id": "https://sydneyfixedfaretaxi.com/#org",
+  "name": "Sydney Fixed Fare Taxi",
+  "areaServed": "Sydney, NSW, Australia",
+  "url": "https://sydneyfixedfaretaxi.com/",
+  "telephone": "+61480782608"
+}
+</script>
+
+</body>
+</html>

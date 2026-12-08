@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fixed-Fare Taxi Sydney — Quoted Upfront | Sydney Fixed Fare</title>
+<meta name="description" content="Sydney&#x27;s transparent fixed-fare taxi. Airport and cruise transfers from A$40 — quoted upfront, no meter, no surge. Call 0480 782 608 to book.">
+<meta name="keywords" content="fixed fare taxi Sydney, airport taxi Sydney, cruise terminal taxi Sydney, premium taxi Sydney, Sydney taxi quoted upfront, no surge taxi Sydney">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://sydneyfixedfaretaxi.com/">
+
+<meta property="og:site_name" content="Sydney Fixed Fare Taxi">
+<meta property="og:title" content="Fixed-Fare Taxi Sydney — Quoted Upfront | Sydney Fixed Fare">
+<meta property="og:description" content="Sydney&#x27;s transparent fixed-fare taxi. Airport and cruise transfers from A$40 — quoted upfront, no meter, no surge. Call 0480 782 608 to book.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sydneyfixedfaretaxi.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fixed-Fare Taxi Sydney — Quoted Upfront | Sydney Fixed Fare">
+<meta name="twitter:description" content="Sydney&#x27;s transparent fixed-fare taxi. Airport and cruise transfers from A$40 — quoted upfront, no meter, no surge. Call 0480 782 608 to book.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/fare-calc.css">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NR7B9FXPZ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NR7B9FXPZ4');
+</script>
+
+<style>
+  :root {
+    --bg:        #ffffff;
+    --bg-soft:   #f8f8f6;
+    --surface:   #ffffff;
+    --ink:       #0d1521;
+    --ink-2:     #38404e;
+    --ink-3:     #6f7888;
+    --ink-soft:  #aab1bd;
+    --gold:      #b8893d;
+    --gold-2:    #a07a32;
+    --gold-soft: #f7efd9;
+    --line:      #d6d3cc;   /* visible default border — warm grey, premium feel */
+    --line-dark: #b8b3a8;   /* stronger variant for inputs & focused states */
+    --navy:      #0d1521;
+    --font: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--font);
+    background:var(--bg);color:var(--ink-2);
+    line-height:1.6;font-size:16px;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    font-feature-settings:"ss01","cv11";
+  }
+  ::selection{background:var(--ink);color:var(--bg);}
+
+  /* ----- typography helpers ----- */
+  .eyebrow{
+    display:inline-block;font-size:12px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--gold);font-weight:600;
+  }
+  .h1{
+    font-size:clamp(36px,5.4vw,60px);line-height:1.05;
+    color:var(--ink);font-weight:700;letter-spacing:-.025em;
+  }
+  .h2{
+    font-size:clamp(26px,3.4vw,38px);line-height:1.15;
+    color:var(--ink);font-weight:700;letter-spacing:-.022em;
+  }
+  .lede{font-size:18px;line-height:1.55;color:var(--ink-3);}
+
+  /* ----- layout ----- */
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+  /* ----- header ----- */
+  header.site{
+    background:rgba(255,255,255,.92);
+    backdrop-filter:saturate(160%) blur(8px);
+    border-bottom:1px solid var(--line);
+    position:sticky;top:0;z-index:30;
+  }
+  header.site .bar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 32px;max-width:1180px;margin:0 auto;gap:32px;
+  }
+  .wordmark{
+    display:flex;align-items:center;text-decoration:none;flex-shrink:0;
+  }
+  .wordmark .brand-svg{
+    height:34px;width:auto;display:block;
+  }
+  /* PNG logo — large, dominant, with a CSS contrast bump so the
+     low-saturation "TAXI · SYDNEY" wordmark inside the PNG renders
+     darker against the white header. Contrast 1.25 deepens the
+     light-grey text without crushing the silver Lexus highlights. */
+  .wordmark img.logo{
+    height:140px;width:auto;display:block;
+    max-width:none;
+    filter:contrast(1.22) saturate(1.05);
+  }
+  @media (max-width:760px){
+    .wordmark img.logo{height:115px;}
+  }
+  @media (max-width:480px){
+    .wordmark img.logo{height:100px;}
+  }
+  /* Header padding tightens so the big logo dominates the bar */
+  header.site .bar{padding-top:6px;padding-bottom:6px;}
+  /* On small screens, drop the header CTA buttons so the logo has room */
+  @media (max-width:480px){
+    header.site .bar{gap:8px;}
+    header.site .bar nav.primary,
+    header.site .bar .header-cta .phone{display:none;}
+  }
+  .foot-brand{
+    display:block;margin-bottom:8px;
+  }
+  .foot-brand .brand-svg{
+    height:40px;width:auto;display:block;
+  }
+
+  /* nav menu */
+  nav.primary{display:flex;align-items:center;gap:32px;flex:1;justify-content:center;}
+  nav.primary a{
+    font-size:14px;font-weight:500;color:var(--ink-2);
+    text-decoration:none;transition:.15s;position:relative;padding:6px 0;
+  }
+  nav.primary a::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
+    background:var(--gold);transform:scaleX(0);transform-origin:left;
+    transition:transform .2s ease;
+  }
+  nav.primary a:hover{color:var(--ink);}
+  nav.primary a:hover::after{transform:scaleX(1);}
+
+  .header-cta{display:flex;align-items:center;gap:12px;flex-shrink:0;}
+  header.site .phone{
+    display:inline-flex;align-items:center;gap:8px;
+    font-weight:600;color:var(--ink);text-decoration:none;font-size:14px;
+    padding:9px 16px;border:1px solid var(--line-dark);border-radius:8px;
+    transition:.18s ease;
+  }
+  header.site .phone:hover{border-color:var(--ink);background:var(--ink);color:var(--bg);}
+  header.site .phone svg{width:14px;height:14px;}
+  header.site .nav-cta{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--ink);color:var(--bg);text-decoration:none;
+    padding:9px 18px;border-radius:8px;font-size:14px;font-weight:600;
+    transition:.18s ease;
+  }
+  header.site .nav-cta:hover{background:var(--gold);}
+
+  /* mobile hamburger */
+  .hamburger{
+    display:none;background:none;border:0;padding:8px;cursor:pointer;
+    width:42px;height:42px;align-items:center;justify-content:center;
+    color:var(--ink);
+  }
+  .hamburger svg{width:22px;height:22px;}
+  #mobile-menu{
+    position:fixed;inset:0;background:rgba(13,21,33,.98);
+    color:var(--bg);z-index:100;
+    display:flex;flex-direction:column;justify-content:flex-start;
+    padding:24px;
+    opacity:0;pointer-events:none;transition:opacity .25s ease;
+  }
+  #mobile-menu.open{opacity:1;pointer-events:auto;}
+  #mobile-menu .mm-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:48px;}
+  #mobile-menu .mm-top a{color:var(--bg);text-decoration:none;font-weight:700;font-size:17px;}
+  #mobile-menu .mm-close{
+    background:none;border:0;color:var(--bg);cursor:pointer;
+    width:42px;height:42px;padding:8px;
+  }
+  #mobile-menu .mm-close svg{width:22px;height:22px;}
+  #mobile-menu nav{display:flex;flex-direction:column;gap:6px;}
+  #mobile-menu nav a{
+    color:var(--bg);text-decoration:none;font-size:24px;
+    font-weight:600;letter-spacing:-.015em;padding:14px 0;
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  #mobile-menu nav a.cta{
+    color:var(--gold);font-weight:700;
+  }
+  #mobile-menu .mm-foot{
+    margin-top:auto;padding-top:32px;font-size:14px;color:#9aa2af;
+  }
+  #mobile-menu .mm-foot a{color:var(--bg);font-weight:600;}
+
+  /* ----- buttons ----- */
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:15px 26px;border-radius:10px;
+    font-family:var(--font);font-weight:600;font-size:15px;
+    letter-spacing:-.005em;text-decoration:none;cursor:pointer;
+    border:1px solid transparent;transition:.2s ease;
+    background:var(--ink);color:var(--bg);
+  }
+  .btn:hover{background:#1a2436;transform:translateY(-1px);box-shadow:0 8px 20px rgba(13,21,33,.16);}
+  .btn .arr{transition:transform .2s;}
+  .btn:hover .arr{transform:translateX(3px);}
+  .btn--ghost{background:transparent;color:var(--ink);border-color:var(--line-dark);}
+  .btn--ghost:hover{background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:none;}
+
+  /* ----- hero ----- */
+  .hero{padding:64px 0 48px;position:relative;overflow:hidden;}
+  .hero::before{
+    content:"";position:absolute;top:-200px;left:50%;transform:translateX(-50%);
+    width:1100px;height:600px;
+    background:radial-gradient(ellipse at center,rgba(184,137,61,.16),transparent 65%);
+    pointer-events:none;z-index:0;filter:blur(20px);
+  }
+  .hero::after{
+    content:"";position:absolute;bottom:0;right:-220px;
+    width:600px;height:600px;border-radius:50%;
+    background:radial-gradient(circle,rgba(13,21,33,.06),transparent 60%);
+    pointer-events:none;z-index:0;
+  }
+  .hero .wrap{position:relative;z-index:1;}
+  .hero-grid{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:56px;
+    align-items:center;
+  }
+  .hero-text{}
+  .hero-text .eyebrow{display:inline-block;margin-bottom:22px;}
+  .hero-text h1{margin-bottom:24px;max-width:680px;}
+  .hero-text .lede{max-width:580px;margin-bottom:34px;}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+  .hero-actions .secondary-note{font-size:13px;color:var(--ink-3);margin-left:6px;}
+
+  /* hero logo art */
+  .hero-art{
+    position:relative;display:flex;align-items:center;justify-content:center;
+    animation:hero-fade-in 1s ease-out both;
+  }
+  @keyframes hero-fade-in {
+    from { opacity:0; transform:translateY(12px) scale(.985); }
+    to   { opacity:1; transform:translateY(0)    scale(1); }
+  }
+  .hero-art .hero-photo{
+    width:100%;max-width:600px;height:auto;aspect-ratio:720/500;
+    object-fit:cover;display:block;
+    border-radius:16px;
+    box-shadow:0 30px 60px rgba(13,21,33,.22),
+               0 0 0 1px rgba(13,21,33,.06);
+  }
+  /* fallback img sizing for legacy elements */
+  .hero-art img:not(.hero-photo){
+    width:100%;max-width:560px;height:auto;
+    filter:drop-shadow(0 30px 50px rgba(13,21,33,.12));
+  }
+  /* trust band underneath hero logo */
+  .hero-art .trust-strip{
+    position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);
+    display:flex;align-items:center;gap:14px;
+    background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:8px 18px;font-size:12px;color:var(--ink-2);font-weight:500;
+    box-shadow:0 10px 28px rgba(13,21,33,.08);
+    white-space:nowrap;
+  }
+  .hero-art .trust-strip .dot{
+    width:6px;height:6px;border-radius:50%;background:#1e7a4a;flex-shrink:0;
+  }
+  .hero-art .trust-strip svg{width:13px;height:13px;color:var(--gold);}
+
+  /* stats band */
+  .stats-band{
+    margin-top:54px;border:1px solid var(--line);border-radius:14px;
+    background:var(--surface);
+    display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden;
+  }
+  .stat{
+    padding:22px 24px;border-right:1px solid var(--line);
+    display:flex;flex-direction:column;gap:4px;
+  }
+  .stat:last-child{border-right:none;}
+  .stat .stat-val{
+    font-size:26px;font-weight:700;color:var(--ink);letter-spacing:-.02em;
+    line-height:1;
+  }
+  .stat .stat-val .gold{color:var(--gold);}
+  .stat .stat-label{
+    font-size:12px;color:var(--ink-3);letter-spacing:.05em;
+    text-transform:uppercase;font-weight:600;
+  }
+
+  /* ----- route marquee strip ----- */
+  .marquee-band{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:#fdfcf9;overflow:hidden;
+    padding:14px 0;position:relative;
+  }
+  .marquee-band::before,.marquee-band::after{
+    content:"";position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none;
+  }
+  .marquee-band::before{left:0;background:linear-gradient(90deg,#fdfcf9,transparent);}
+  .marquee-band::after{right:0;background:linear-gradient(270deg,#fdfcf9,transparent);}
+  .marquee-track{
+    display:flex;gap:48px;width:max-content;
+    animation:marquee 60s linear infinite;
+  }
+  @keyframes marquee {
+    from { transform:translateX(0); }
+    to   { transform:translateX(-50%); }
+  }
+  .marquee-item{
+    display:inline-flex;align-items:center;gap:14px;flex-shrink:0;
+    font-size:14px;color:var(--ink-2);
+  }
+  .marquee-item .route-name{font-weight:600;color:var(--ink);}
+  .marquee-item .route-price{color:var(--gold);font-weight:700;}
+  .marquee-item .sep{color:var(--ink-soft);font-size:9px;}
+
+  /* fade-in on scroll */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ----- featured fares ----- */
+  .fares{
+    margin-top:64px;padding-top:36px;
+    border-top:1px solid var(--line);
+  }
+  .fares-head{
+    display:flex;align-items:flex-end;justify-content:space-between;
+    margin-bottom:22px;gap:18px;flex-wrap:wrap;
+  }
+  .fares-head .meta{font-size:13px;color:var(--ink-3);}
+  .fares-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+  }
+  .fare-card{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:14px;padding:26px 26px 24px;
+    text-decoration:none;color:var(--ink-2);
+    transition:.2s ease;display:flex;flex-direction:column;
+    position:relative;
+  }
+  .fare-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 14px 30px rgba(13,21,33,.08);}
+  .fare-card .tag{
+    display:inline-block;font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:14px;
+  }
+  .fare-card .route{
+    font-size:18px;color:var(--ink);font-weight:600;
+    line-height:1.3;margin-bottom:18px;letter-spacing:-.01em;
+  }
+  .fare-card .price-row{
+    display:flex;align-items:baseline;gap:6px;margin-top:auto;
+  }
+  .fare-card .from-word{font-size:13px;color:var(--ink-3);font-weight:500;}
+  .fare-card .cur{font-size:15px;color:var(--ink-3);font-weight:500;}
+  .fare-card .price{
+    font-size:42px;font-weight:700;color:var(--ink);
+    line-height:1;letter-spacing:-.03em;
+  }
+  .fare-card .detail{font-size:13px;color:var(--ink-3);margin-top:8px;}
+  .fare-card .arr{
+    position:absolute;top:24px;right:24px;color:var(--ink-soft);
+    opacity:0;transition:.2s;
+  }
+  .fare-card:hover .arr{opacity:1;color:var(--gold);transform:translate(2px,-2px);}
+
+  /* ----- generic sections ----- */
+  .section{padding:88px 0;}
+  .section--soft{background:var(--bg-soft);}
+  .section-head{margin-bottom:48px;max-width:680px;}
+  .section-head--center{margin-left:auto;margin-right:auto;text-align:center;}
+  .section-head .eyebrow{margin-bottom:14px;}
+  .section-head h2{margin-bottom:14px;}
+
+  /* ----- trust pillars ----- */
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .pillar{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:14px;padding:34px 28px 36px;
+    transition:.2s ease;
+  }
+  .pillar:hover{border-color:var(--line-dark);}
+  .pillar .num{
+    font-size:13px;color:var(--gold);font-weight:600;margin-bottom:18px;
+    letter-spacing:.04em;
+  }
+  .pillar svg{width:30px;height:30px;color:var(--ink);margin-bottom:18px;}
+  .pillar h3{
+    font-size:21px;font-weight:700;color:var(--ink);
+    margin-bottom:10px;letter-spacing:-.015em;
+  }
+  .pillar p{font-size:15px;line-height:1.55;color:var(--ink-3);}
+
+  /* ----- how it works ----- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;}
+  .step .num{
+    font-size:13px;color:var(--gold);font-weight:600;letter-spacing:.06em;
+    margin-bottom:14px;
+  }
+  .step h3{
+    font-size:24px;font-weight:700;color:var(--ink);
+    margin-bottom:12px;letter-spacing:-.018em;
+  }
+  .step p{font-size:15px;color:var(--ink-3);line-height:1.6;max-width:32ch;}
+
+  /* ----- service tiles ----- */
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .tile{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:14px;padding:28px 26px;
+    text-decoration:none;color:var(--ink-2);
+    display:flex;flex-direction:column;transition:.2s ease;
+    min-height:200px;
+  }
+  .tile:hover{border-color:var(--gold);background:#fbfaf5;}
+  .tile .tag{
+    font-size:12px;color:var(--gold);font-weight:600;
+    letter-spacing:.04em;margin-bottom:14px;
+  }
+  .tile h3{
+    font-size:20px;font-weight:700;color:var(--ink);
+    margin-bottom:10px;letter-spacing:-.012em;
+  }
+  .tile p{font-size:14px;line-height:1.55;color:var(--ink-3);flex:1;}
+  .tile .more{
+    font-size:13px;color:var(--ink-soft);margin-top:14px;font-weight:600;
+    transition:.2s;
+  }
+  .tile:hover .more{color:var(--gold);}
+
+  /* ----- explainer ----- */
+  .explainer{
+    display:grid;grid-template-columns:1fr 1.2fr;gap:64px;align-items:center;
+  }
+  .explainer .copy h2{margin-bottom:18px;}
+  .explainer .copy p{font-size:16px;line-height:1.7;color:var(--ink-2);margin-bottom:14px;}
+  .feature-photo{
+    width:100%;max-width:520px;height:auto;aspect-ratio:640/420;
+    object-fit:cover;display:block;margin-top:18px;
+    border-radius:14px;
+    box-shadow:0 20px 44px rgba(13,21,33,.18),
+               0 0 0 1px rgba(13,21,33,.05);
+  }
+  .explainer .compare{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:32px 32px 28px;position:relative;
+  }
+  .compare-row{
+    display:grid;grid-template-columns:1fr auto;gap:12px;
+    padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;
+  }
+  .compare-row:last-child{border-bottom:none;}
+  .compare-row .label{color:var(--ink-2);}
+  .compare-row .val{font-weight:600;color:var(--ink);}
+  .compare-row .val.bad{color:#9b3030;}
+  .compare-row .val.good{color:#1e7a4a;}
+  .compare .compare-h{
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--ink-3);font-weight:600;margin-bottom:8px;
+  }
+  .compare .compare-h.gold{color:var(--gold);}
+  .compare-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .compare-cols .col h4{
+    font-size:14px;font-weight:700;color:var(--ink);margin-bottom:14px;
+    padding-bottom:12px;border-bottom:1px solid var(--line);
+  }
+  .compare-cols .col p{font-size:14px;color:var(--ink-3);line-height:1.55;margin-bottom:0;}
+  .compare-cols .col .price-large{
+    font-size:34px;font-weight:700;color:var(--ink);
+    letter-spacing:-.02em;margin-top:14px;
+  }
+  .compare-cols .col .price-large .from{font-size:13px;color:var(--ink-3);font-weight:500;margin-right:4px;}
+  .compare-cols .col.gold-bg{background:var(--gold-soft);margin:-32px -32px 0;padding:32px 24px 24px;border-radius:14px 14px 0 0;}
+  .compare-cols .col.gold-bg h4{border-color:rgba(184,137,61,.3);}
+
+  /* ----- FAQ ----- */
+  .faq{max-width:840px;margin:0 auto;}
+  .faq-item{
+    border-top:1px solid var(--line);padding:28px 0;
+    display:grid;grid-template-columns:auto 1fr;gap:24px;
+  }
+  .faq-item:last-child{border-bottom:1px solid var(--line);}
+  .faq-num{
+    font-size:13px;color:var(--gold);font-weight:600;
+    padding-top:3px;min-width:30px;
+  }
+  .faq-q{
+    font-size:18px;font-weight:600;color:var(--ink);
+    margin-bottom:8px;line-height:1.35;letter-spacing:-.015em;
+  }
+  .faq-a{font-size:15px;line-height:1.65;color:var(--ink-2);}
+
+  /* ----- final CTA ----- */
+  .final-cta{
+    background:var(--ink);color:#cfd4dc;padding:64px 0;
+    border-radius:0;text-align:center;
+  }
+  .final-cta .wrap{max-width:760px;}
+  .final-cta h2{color:#fff;margin-bottom:16px;}
+  .final-cta p{font-size:17px;color:#9aa2af;margin-bottom:28px;max-width:520px;margin-left:auto;margin-right:auto;}
+  .final-cta .btn{background:var(--bg);color:var(--ink);border-color:var(--bg);}
+  .final-cta .btn:hover{background:var(--gold);border-color:var(--gold);color:var(--bg);box-shadow:0 8px 22px rgba(184,137,61,.32);}
+
+  /* ----- footer ----- */
+  footer.site{background:var(--ink);color:#9aa2af;padding:64px 0 36px;}
+  footer.site .foot-grid{
+    display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:48px;
+    max-width:1180px;margin:0 auto;padding:0 32px;
+  }
+  footer.site .col h4{
+    font-size:12px;color:var(--gold);margin-bottom:18px;
+    font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  }
+  footer.site .col a{
+    display:block;color:#9aa2af;text-decoration:none;
+    margin-bottom:8px;font-size:14px;transition:.16s;
+  }
+  footer.site .col a:hover{color:var(--bg);}
+  footer.site .brand-foot{
+    font-size:18px;font-weight:700;color:var(--bg);
+    margin-bottom:12px;letter-spacing:-.018em;
+  }
+  footer.site .small-text{font-size:13.5px;color:#7d8595;line-height:1.65;margin-bottom:4px;}
+  footer.site .bottom{
+    max-width:1180px;margin:48px auto 0;padding:24px 32px 0;
+    border-top:1px solid rgba(255,255,255,.08);
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+    font-size:12.5px;color:#6c7383;
+  }
+  footer.site .bottom a{color:#9aa2af;text-decoration:none;}
+  footer.site .bottom a:hover{color:var(--bg);}
+
+  /* ----- responsive ----- */
+  @media (max-width:980px){
+    nav.primary{display:none;}
+    header.site .nav-cta{display:none;}
+    .hamburger{display:inline-flex;}
+    .hero-grid{grid-template-columns:1fr;gap:36px;text-align:center;}
+    .hero-text .eyebrow{display:inline-block;}
+    .hero-text h1{margin-left:auto;margin-right:auto;}
+    .hero-text .lede{margin-left:auto;margin-right:auto;}
+    .hero-actions{justify-content:center;}
+    .hero-art{order:-1;}
+    .hero-art img{max-width:440px;}
+    .hero-art .hero-photo{max-width:560px;}
+    .stats-band{grid-template-columns:repeat(2,1fr);}
+    .stat:nth-child(2){border-right:none;}
+    .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line);}
+    .fares-grid{grid-template-columns:1fr;}
+    .pillars{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr;gap:28px;}
+    .tiles{grid-template-columns:repeat(2,1fr);}
+    .explainer{grid-template-columns:1fr;gap:36px;}
+    footer.site .foot-grid{grid-template-columns:1fr 1fr;gap:36px;}
+    .section{padding:64px 0;}
+    .hero{padding:48px 0 32px;}
+  }
+  @media (max-width:560px){
+    .wrap,header.site .bar,footer.site .foot-grid,footer.site .bottom{padding-left:22px;padding-right:22px;}
+    .wordmark .brand-svg{height:30px;}
+    .hero-art img{max-width:360px;}
+    .hero-art .hero-photo{max-width:100%;}
+    .stats-band{grid-template-columns:1fr;}
+    .stat{border-right:none;border-bottom:1px solid var(--line);}
+    .stat:last-child{border-bottom:none;}
+    .tiles{grid-template-columns:1fr;}
+    .compare-cols{grid-template-columns:1fr;gap:18px;}
+    .compare-cols .col.gold-bg{margin:-24px -24px 0;padding:24px;border-radius:14px 14px 0 0;}
+    .faq-item{grid-template-columns:1fr;gap:4px;}
+    footer.site .foot-grid{grid-template-columns:1fr;gap:32px;}
+    .section{padding:52px 0;}
+    .pillar,.tile,.fare-card{padding:26px 22px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="bar">
+    <a class="wordmark" href="/" aria-label="Sydney Fixed Fare Taxi — home">
+      <img class="logo" src="/assets/img/logo-large.png" alt="Sydney Fixed Fare Taxi — Fixed Fare Taxi Sydney" width="1200" height="800">
+    </a>
+
+    <nav class="primary" aria-label="Primary">
+      <a href="#how-it-works">How it works</a>
+      <a href="#services">Services</a>
+      <a href="#why-fixed-fare">Why fixed-fare</a>
+      <a href="#faq">FAQ</a>
+      <a href="/booking-status.html">Booking status</a>
+    </nav>
+
+    <div class="header-cta">
+      <a class="phone" href="tel:+61480782608">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        0480 782 608
+      </a>
+      <a class="nav-cta" href="/quote.html">Get quote</a>
+      <button class="hamburger" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false" id="hamburger-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="14" x2="21" y2="14"/><line x1="3" y1="21" x2="21" y2="21"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile menu overlay -->
+<div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
+  <div class="mm-top">
+    <a href="/">Sydney Fixed Fare Taxi</a>
+    <button class="mm-close" type="button" aria-label="Close menu" id="mm-close-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <nav aria-label="Mobile">
+    <a href="/quote.html" class="cta">Get a fixed-fare quote →</a>
+    <a href="#how-it-works">How it works</a>
+    <a href="#services">Services</a>
+    <a href="#why-fixed-fare">Why fixed-fare</a>
+    <a href="#faq">FAQ</a>
+    <a href="/booking-status.html">Booking status</a>
+    <a href="/routes/">All route fares</a>
+  </nav>
+  <div class="mm-foot">
+    Need help? <a href="tel:+61480782608">0480 782 608</a><br>
+    <span style="font-size:12px;color:#7d8595;">© Sydney Fixed Fare Taxi · BSP licensed</span>
+  </div>
+</div>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap">
+
+      <div class="hero-grid">
+        <div class="hero-text">
+          <span class="eyebrow">Sydney · Airport · Cruise · Long-Distance</span>
+          <h1 class="h1">Sydney's fixed-fare taxi for airport, cruise &amp; long-distance trips.</h1>
+          <p class="lede">Pay now. Ride later. Fare locked in writing before the wheels turn — no meter, no surge, no surprises on long trips.</p>
+          <div class="hero-actions">
+            <a class="btn" href="/quote.html">
+              Get your fixed-fare quote
+              <svg class="arr" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="tel:+61480782608">Call 0480 782 608</a>
+          </div>
+        </div>
+
+        <div class="hero-art">
+          <img class="hero-photo"
+               src="https://res.cloudinary.com/dkvohw3k3/image/upload/f_auto,q_auto:good,w_720,h_500,c_fill,g_center/v1779106368/sff-taxi/hero-harbour-sunset.jpg"
+               srcset="https://res.cloudinary.com/dkvohw3k3/image/upload/f_auto,q_auto:good,w_720,h_500,c_fill,g_center/v1779106368/sff-taxi/hero-harbour-sunset.jpg 1x, https://res.cloudinary.com/dkvohw3k3/image/upload/f_auto,q_auto:good,w_1440,h_1000,c_fill,g_center/v1779106368/sff-taxi/hero-harbour-sunset.jpg 2x"
+               alt="Sydney Opera House and Harbour Bridge at sunset"
+               width="720" height="500"
+               loading="eager" decoding="async">
+          <div class="trust-strip">
+            <span class="dot"></span>
+            <span>Fares quoted in writing</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Sydney, NSW</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-band reveal">
+        <div class="stat">
+          <span class="stat-val">204<span class="gold">+</span></span>
+          <span class="stat-label">Routes priced upfront</span>
+        </div>
+        <div class="stat">
+          <span class="stat-val">A$0<span class="gold">.00</span></span>
+          <span class="stat-label">Surge applied — ever</span>
+        </div>
+        <div class="stat">
+          <span class="stat-val">24<span class="gold">/7</span></span>
+          <span class="stat-label">Booking &amp; dispatch</span>
+        </div>
+        <div class="stat">
+          <span class="stat-val">100<span class="gold">%</span></span>
+          <span class="stat-label">Fare in writing before pickup</span>
+        </div>
+      </div>
+
+      <div class="fares reveal">
+        <div class="fares-head">
+          <span class="eyebrow">Live fare calculator</span>
+          <span class="meta">Quoted in writing · no meter · no surge · extras included</span>
+        </div>
+        <div data-fare-calc data-size="full"></div>
+      </div>
+
+      <div class="fares reveal" style="margin-top:36px;">
+        <div class="fares-head">
+          <span class="eyebrow">Today's headline fares</span>
+          <span class="meta">Tap any fare to book the same trip with extras</span>
+        </div>
+        <div class="fares-grid">
+          <a class="fare-card" href="/routes/parramatta-to-sydney-airport-t1/"><svg class="arr" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg><span class="tag">Airport transfer</span><div class="route">Parramatta → Sydney Airport T1</div><div class="price-row"><span class="from-word">from</span><span class="cur">A$</span><span class="price">155</span></div><div class="detail">24.9 km · approx 25 min · fixed fare</div></a>
+          <a class="fare-card" href="/routes/liverpool-to-sydney-airport-t1/"><svg class="arr" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg><span class="tag">Airport transfer</span><div class="route">Liverpool → Sydney Airport T1</div><div class="price-row"><span class="from-word">from</span><span class="cur">A$</span><span class="price">140</span></div><div class="detail">25.4 km · approx 22 min · fixed fare</div></a>
+          <a class="fare-card" href="/routes/sydney-cbd-to-white-bay-cruise-terminal/"><svg class="arr" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg><span class="tag">Cruise transfer</span><div class="route">Sydney CBD → White Bay Cruise Terminal</div><div class="price-row"><span class="from-word">from</span><span class="cur">A$</span><span class="price">40</span></div><div class="detail">6.2 km · approx 11 min · fixed fare</div></a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Scrolling route marquee -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item"><span class="route-name">Parramatta → Sydney Airport T1</span><span class="route-price">A$155 fixed</span><span class="sep">◆</span></span>
+          <span class="marquee-item"><span class="route-name">Liverpool → Sydney Airport T1</span><span class="route-price">A$140 fixed</span><span class="sep">◆</span></span>
+          <span class="marquee-item"><span class="route-name">Bondi → Sydney Airport T1</span><span class="route-price">A$110 fixed</span><span class="sep">◆</span></span>
+          <span class="marquee-item"><span class="route-name">Castle Hill → Sydney Airport T1</span><span class="route-price">A$215 fixed</span><span class="sep">◆</span></span>
+          <span class="marquee-item"><span class="route-name">Sydney CBD → White Bay Cruise Terminal</span><span class="route-price">A$40 fixed</span><span class="sep">◆</span></span>
+          <span class="marquee-item"><span class="route-name">Manly → Sydney Airport T1</span><span class="route-price">A$185 fixed</span><span class="sep">◆</span></span>
+          <span class="marquee-item"><span class="route-name">Chatswood → Overseas Passenger Terminal</span><span class="route-price">A$80 fixed</span><span class="sep">◆</span></span>
+          <span class="marquee-item"><span class="route-name">Hornsby → Sydney Airport T1</span><span class="route-price">A$230 fixed</span><span class="sep">◆</span></span>
+          <span class="marquee-item"><span class="route-name">Parramatta → Sydney Airport T1</span><span class="route-price">A$155 fixed</span><span class="sep">◆</span></span>
+          <span class="marquee-item"><span class="route-name">Liverpool → Sydney Airport T1</span><span class="route-price">A$140 fixed</span><span class="sep">◆</span></span>
+          <span class="marquee-item"><span class="route-name">Bondi → Sydney Airport T1</span><span class="route-price">A$110 fixed</span><span class="sep">◆</span></span>
+          <span class="marquee-item"><span class="route-name">Castle Hill → Sydney Airport T1</span><span class="route-price">A$215 fixed</span><span class="sep">◆</span></span>
+          <span class="marquee-item"><span class="route-name">Sydney CBD → White Bay Cruise Terminal</span><span class="route-price">A$40 fixed</span><span class="sep">◆</span></span>
+          <span class="marquee-item"><span class="route-name">Manly → Sydney Airport T1</span><span class="route-price">A$185 fixed</span><span class="sep">◆</span></span>
+          <span class="marquee-item"><span class="route-name">Chatswood → Overseas Passenger Terminal</span><span class="route-price">A$80 fixed</span><span class="sep">◆</span></span>
+          <span class="marquee-item"><span class="route-name">Hornsby → Sydney Airport T1</span><span class="route-price">A$230 fixed</span><span class="sep">◆</span></span>
+    </div>
+  </div>
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">Three promises</span>
+        <h2 class="h2">The price is the promise.</h2>
+        <p class="lede">No app surge. No meter ticking in traffic. No surprise charges at drop-off.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <span class="num">01</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><line x1="5.5" y1="18.5" x2="18.5" y2="5.5" stroke-width="1.5"/></svg>
+          <h3>No meter</h3>
+          <p>Your price is locked before the wheels turn. Whether the trip takes 20 minutes or 50, the number on your booking is the number on your receipt.</p>
+        </div>
+        <div class="pillar">
+          <span class="num">02</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/><line x1="3.5" y1="20.5" x2="20.5" y2="3.5" stroke-width="1.5"/></svg>
+          <h3>No surge</h3>
+          <p>Same fare on a Friday night as Tuesday morning. Same fare on New Year's Eve as a quiet Sunday. We never multiply pricing because demand spikes.</p>
+        </div>
+        <div class="pillar">
+          <span class="num">03</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="9 14 11 16 15 12"/></svg>
+          <h3>Quoted before you book</h3>
+          <p>Your fare arrives in writing in your booking confirmation email. No buried fine print, no asterisks — see the price first, then choose to book.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how-it-works">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2 class="h2">Three steps. One price. Done.</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">Step 01</div>
+          <h3>Quote</h3>
+          <p>Tell us where, when, and how many. Our fare engine returns a fixed price in seconds — including tolls, surcharges and GST.</p>
+        </div>
+        <div class="step">
+          <div class="num">Step 02</div>
+          <h3>Book</h3>
+          <p>A small Stripe deposit locks in your seat and the price. Your full fare is written into your confirmation email.</p>
+        </div>
+        <div class="step">
+          <div class="num">Step 03</div>
+          <h3>Ride</h3>
+          <p>A clean, late-model taxi arrives at pickup. The driver is uniformed, ID-visible. You settle the balance at drop-off.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Where we go</span>
+        <h2 class="h2">Long-trip specialists across Sydney &amp; NSW.</h2>
+        <p class="lede">We're built for the runs where a metered fare can swing by A$25 or more — airports, cruise terminals, regional pickups, and big-event nights.</p>
+      </div>
+      <div class="tiles">
+        <a class="tile" href="/airport-transfers/">
+          <span class="tag">Airport</span>
+          <h3>Airport transfers</h3>
+          <p>Fixed fares to Sydney Airport T1 International, T2/T3 Domestic, and Bankstown. Flight tracking on inbound rides.</p>
+          <span class="more">View routes →</span>
+        </a>
+        <a class="tile" href="/cruise-transfers/">
+          <span class="tag">Cruise</span>
+          <h3>Cruise transfers</h3>
+          <p>White Bay and Overseas Passenger Terminal — quoted well before embarkation day.</p>
+          <span class="more">View routes →</span>
+        </a>
+        <a class="tile" href="/regional/">
+          <span class="tag">Regional</span>
+          <h3>Regional &amp; intercity</h3>
+          <p>Wollongong, Newcastle, Canberra, the Blue Mountains — locked fares for long-haul NSW runs.</p>
+          <span class="more">View routes →</span>
+        </a>
+        <a class="tile" href="/events/">
+          <span class="tag">Events</span>
+          <h3>Event transfers</h3>
+          <p>SCG, Allianz, ICC, Royal Easter Show — fares locked through big-event nights. No surge at last drinks.</p>
+          <span class="more">View routes →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="why-fixed-fare">
+    <div class="wrap">
+      <div class="explainer">
+        <div class="copy">
+          <span class="eyebrow">The argument for fixed-fare</span>
+          <h2 class="h2">A meter is a question. A fixed fare is an answer.</h2>
+          <p>On a long Sydney run — out to the airport at peak hour, a Friday-night White Bay embarkation, an intercity dash to the Blue Mountains — a metered fare can swing by A$25 or more depending on traffic, route choice, late-night multipliers, and tolls applied at the end.</p>
+          <p>We replace that with <strong style="color:var(--ink);">one number</strong>, quoted before you book and locked in writing. The fare you see at quote is the fare on your receipt.</p>
+          <img class="feature-photo"
+               src="https://res.cloudinary.com/dkvohw3k3/image/upload/f_auto,q_auto:good,w_640,h_420,c_fill,g_auto/v1779106381/sff-taxi/feature-opera-house-sunset.jpg"
+               srcset="https://res.cloudinary.com/dkvohw3k3/image/upload/f_auto,q_auto:good,w_640,h_420,c_fill,g_auto/v1779106381/sff-taxi/feature-opera-house-sunset.jpg 1x, https://res.cloudinary.com/dkvohw3k3/image/upload/f_auto,q_auto:good,w_1280,h_840,c_fill,g_auto/v1779106381/sff-taxi/feature-opera-house-sunset.jpg 2x"
+               alt="Sydney Opera House sails glowing in sunset"
+               width="640" height="420"
+               loading="lazy" decoding="async">
+        </div>
+        <div class="compare">
+          <div class="compare-cols">
+            <div class="col">
+              <h4>Metered taxi</h4>
+              <p>Estimate only. Final price unknown until drop-off. Tolls, late-night multipliers, traffic and route choice can all push it higher.</p>
+              <div class="price-large"><span class="from">est.</span>A$140–190</div>
+            </div>
+            <div class="col gold-bg">
+              <h4 style="color:var(--gold-2);">Sydney Fixed Fare</h4>
+              <p>Locked in writing before pickup. Includes tolls, surcharges, GST. Same price day or night.</p>
+              <div class="price-large">A$155</div>
+            </div>
+          </div>
+          <p style="font-size:12px;color:var(--ink-3);margin-top:18px;text-align:center;">Example: Parramatta → Sydney Airport T1, sedan, off-peak.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="faq" style="padding-bottom:88px;">
+    <div class="wrap">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">Frequently asked</span>
+        <h2 class="h2">Questions, answered.</h2>
+      </div>
+      <div class="faq">
+        <div class="faq-item"><div class="faq-num">01</div><div><div class="faq-q">Is this really a fixed price, or just an estimate?</div><div class="faq-a">It&#x27;s fixed. When you book a ride with Sydney Fixed Fare Taxi, the fare is locked into your confirmation email before we dispatch a driver. Whether traffic is light or heavy, we charge the agreed amount. No meter is running. No surge is applied.</div></div></div>
+        <div class="faq-item"><div class="faq-num">02</div><div><div class="faq-q">What if there&#x27;s traffic and the trip takes longer?</div><div class="faq-a">That&#x27;s our problem, not yours. If your driver hits unexpected traffic — peak-hour congestion, an accident on the M5, a slow merge through the Eastern Distributor — the quoted fare is still the fare you pay. We absorb the time.</div></div></div>
+        <div class="faq-item"><div class="faq-num">03</div><div><div class="faq-q">Are you a silver service taxi?</div><div class="faq-a">We&#x27;re Sydney Fixed Fare Taxi — an independent booking service. We&#x27;re proud that we only dispatch jobs to clean, professional drivers with well-maintained vehicles. Our driver network includes silver service drivers and operators from every major Sydney taxi network — we work only with those who meet our standards on cleanliness, presentation, and hygiene. Fares are locked in writing before pickup, and the driver we send is one we stand behind.</div></div></div>
+        <div class="faq-item"><div class="faq-num">04</div><div><div class="faq-q">What vehicle will I get?</div><div class="faq-a">A clean, late-model taxi — typically a Toyota or Lexus, assigned at dispatch based on availability on your travel day. The driver is uniformed and ID-visible. We don&#x27;t promise a specific make, model, year, or colour. The fixed fare is the promise.</div></div></div>
+        <div class="faq-item"><div class="faq-num">05</div><div><div class="faq-q">Can I cancel a booking?</div><div class="faq-a">Yes. Cancellation more than 60 minutes before pickup is free — your deposit is refunded in full. Inside 60 minutes the deposit is retained to cover the driver we&#x27;ve already dispatched on your behalf. The balance fare is never charged on a cancellation.</div></div></div>
+        <div class="faq-item"><div class="faq-num">06</div><div><div class="faq-q">How do I pay?</div><div class="faq-a">A small Stripe deposit confirms the booking. The balance is settled at the end of the trip — by card on file, EFTPOS in the vehicle, or cash, your choice. The total you pay never exceeds the fixed fare quoted at booking.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="wrap">
+      <h2 class="h2">Ready to lock in your fare?</h2>
+      <p>Quote in seconds. Booked with a A$10 deposit. The price you see is the price you pay.</p>
+      <a class="btn" href="/quote.html">
+        Get your fixed-fare quote
+        <svg class="arr" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="foot-grid">
+    <div class="col">
+      <div class="foot-brand"><svg class="brand-svg" viewBox="0 0 280 44" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fixed Fare Taxi · Sydney">
+  <g transform="translate(2, 4)" aria-hidden="true">
+    <!-- Gold roof-light strip -->
+    <rect x="3" y="2" width="20" height="6" rx="1.5" fill="#c19850"/>
+    <!-- Taxi body -->
+    <rect x="0" y="9" width="26" height="22" rx="3" fill="#f7f5ef" stroke="#c19850" stroke-width="1"/>
+    <!-- FF monogram inside body -->
+    <text x="13" y="25" text-anchor="middle" font-family="'Hanken Grotesk', system-ui, sans-serif" font-weight="800" font-size="11" fill="#0d1521" letter-spacing="0.5">FF</text>
+  </g>
+  <!-- Master wordmark -->
+  <text x="40" y="22" font-family="'Hanken Grotesk', system-ui, sans-serif" font-weight="700" font-size="19" fill="#f7f5ef" letter-spacing="-0.35">Fixed Fare Taxi</text>
+  <line x1="40" y1="32" x2="56" y2="32" stroke="#c19850" stroke-width="1.4"/>
+  <text x="60" y="35" font-family="'Hanken Grotesk', system-ui, sans-serif" font-weight="700" font-size="9" fill="#c19850" letter-spacing="3">SYDNEY</text>
+  <line x1="111.0" y1="32" x2="127.0" y2="32" stroke="#c19850" stroke-width="1.4"/>
+  <circle cx="133.0" cy="32" r="1.6" fill="#c19850"/>
+</svg></div>
+      <p class="small-text" style="margin-top:14px;">Sydney's transparent fixed-fare taxi. Quoted before you book. No meter. No surge.</p>
+      <p class="small-text" style="margin-top:12px;">ABN: <span style="color:#cfd4dc;">[ABN pending]</span><br>NSW Booking Service Provider licensed.</p>
+    </div>
+    <div class="col">
+      <h4>Book</h4>
+      <a href="/quote.html">Get a fixed-fare quote</a>
+      <a href="/routes/">Browse all routes</a>
+      <a href="/booking-status.html">Booking status</a>
+      <a href="tel:+61480782608">Call 0480 782 608</a>
+    </div>
+    <div class="col">
+      <h4>Company</h4>
+      <a href="/terms.html">Terms of service</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/refunds.html">Refunds &amp; cancellations</a>
+      <a href="/cookies.html">Cookies</a>
+    </div>
+    <div class="col">
+      <h4>Connect</h4>
+      <a href="#" rel="noopener">Google Business Profile</a>
+      <a href="#" rel="noopener">Facebook Page</a>
+      <a href="mailto:bookings@sydneyfixedfaretaxi.com">bookings@sydneyfixedfaretaxi.com</a>
+    </div>
+  </div>
+  <div class="bottom">
+    <span>© Sydney Fixed Fare Taxi · Sydney, NSW · BSP licensed</span>
+    <span><a href="tel:+61480782608">0480 782 608</a></span>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TaxiService",
+    "@id": "https://sydneyfixedfaretaxi.com/#org",
+    "name": "Sydney Fixed Fare Taxi",
+    "url": "https://sydneyfixedfaretaxi.com",
+    "telephone": "+61480782608",
+    "email": "bookings@sydneyfixedfaretaxi.com",
+    "areaServed": "Sydney, NSW, Australia",
+    "sameAs": []
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": "https://sydneyfixedfaretaxi.com/#localbusiness",
+    "name": "Sydney Fixed Fare Taxi",
+    "url": "https://sydneyfixedfaretaxi.com",
+    "telephone": "+61480782608",
+    "priceRange": "A$40–A$300",
+    "areaServed": {
+      "@type": "City",
+      "name": "Sydney"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Sydney",
+      "addressRegion": "NSW",
+      "addressCountry": "AU"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is this really a fixed price, or just an estimate?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It's fixed. When you book a ride with Sydney Fixed Fare Taxi, the fare is locked into your confirmation email before we dispatch a driver. Whether traffic is light or heavy, we charge the agreed amount. No meter is running. No surge is applied."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What if there's traffic and the trip takes longer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "That's our problem, not yours. If your driver hits unexpected traffic — peak-hour congestion, an accident on the M5, a slow merge through the Eastern Distributor — the quoted fare is still the fare you pay. We absorb the time."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are you a silver service taxi?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We're Sydney Fixed Fare Taxi — an independent booking service. We're proud that we only dispatch jobs to clean, professional drivers with well-maintained vehicles. Our driver network includes silver service drivers and operators from every major Sydney taxi network — we work only with those who meet our standards on cleanliness, presentation, and hygiene. Fares are locked in writing before pickup, and the driver we send is one we stand behind."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What vehicle will I get?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A clean, late-model taxi — typically a Toyota or Lexus, assigned at dispatch based on availability on your travel day. The driver is uniformed and ID-visible. We don't promise a specific make, model, year, or colour. The fixed fare is the promise."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I cancel a booking?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Cancellation more than 60 minutes before pickup is free — your deposit is refunded in full. Inside 60 minutes the deposit is retained to cover the driver we've already dispatched on your behalf. The balance fare is never charged on a cancellation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I pay?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A small Stripe deposit confirms the booking. The balance is settled at the end of the trip — by card on file, EFTPOS in the vehicle, or cash, your choice. The total you pay never exceeds the fixed fare quoted at booking."
+        }
+      }
+    ]
+  }
+]
+</script>
+
+<script src="/assets/js/fare-calc.js" defer></script>
+
+<script>
+(function() {
+  const mm = document.getElementById('mobile-menu');
+  const openBtn = document.getElementById('hamburger-btn');
+  const closeBtn = document.getElementById('mm-close-btn');
+  const links = mm.querySelectorAll('nav a');
+  function open() {
+    mm.hidden = false;
+    requestAnimationFrame(() => mm.classList.add('open'));
+    openBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    mm.classList.remove('open');
+    openBtn.setAttribute('aria-expanded', 'false');
+    setTimeout(() => { mm.hidden = true; }, 250);
+    document.body.style.overflow = '';
+  }
+  openBtn.addEventListener('click', open);
+  closeBtn.addEventListener('click', close);
+  links.forEach(a => a.addEventListener('click', close));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !mm.hidden) close(); });
+
+  // Fade-in reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && reveals.length) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+    reveals.forEach(el => io.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add('in'));
+  }
+})();
+</script>
+
+</body>
+</html>

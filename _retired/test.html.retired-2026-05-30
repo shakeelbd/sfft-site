@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>End-to-end booking test · Sydney Fixed Fare Taxi</title>
+  <meta name="robots" content="noindex,nofollow">
+  <style>
+    :root { --ink:#0E1116; --grey:#5b6b80; --line:#e5ecf3; --ok:#10913f; --bad:#b3261e; --warn:#a87100; --bg:#FAF7F2; --card:#fff; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:var(--bg); }
+    .wrap { max-width:760px; margin:0 auto; padding:40px 20px 80px; }
+    h1 { font-size:24px; margin:0 0 8px; }
+    .lede { color:var(--grey); margin:0 0 24px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px; margin-bottom:16px; }
+    .step { display:flex; align-items:flex-start; gap:12px; padding:10px 0; border-bottom:1px solid var(--line); }
+    .step:last-child { border-bottom:none; }
+    .step .icon { font-size:18px; min-width:24px; line-height:1; padding-top:1px; }
+    .step .body { flex:1; }
+    .step .name { font-weight:600; }
+    .step .detail { color:var(--grey); font-size:13px; margin-top:2px; word-break:break-all; }
+    .step.ok .icon::before { content:"✅"; }
+    .step.bad .icon::before { content:"❌"; color:var(--bad); }
+    .step.warn .icon::before { content:"⚠️"; }
+    .step.pending .icon::before { content:"⏳"; }
+    .step.idle .icon::before { content:"⚪"; }
+    .step.bad .name { color:var(--bad); }
+    button { display:inline-block; padding:12px 22px; background:#0E1116; color:#fff; border:0; border-radius:8px; font-size:15px; font-weight:600; cursor:pointer; margin-right:8px; }
+    button:hover { background:#26313f; }
+    button:disabled { background:#aaa; cursor:not-allowed; }
+    button.go-live { background:#C7A15B; color:#0E1116; }
+    button.go-live:hover { background:#a8853f; color:#fff; }
+    pre { background:#f5f0e6; border:1px solid #e8dfc7; padding:10px; border-radius:6px; font-size:12px; overflow-x:auto; }
+    .pill { display:inline-block; padding:2px 8px; border-radius:99px; font-size:11px; font-weight:600; background:#eaf3ff; color:#1f5fbf; margin-left:6px; }
+    a { color:#1f5fbf; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>End-to-end booking diagnostic</h1>
+  <p class="lede">Hits every endpoint in sequence. Stops before charging your card. Once all checks are green, click the gold button to complete a real A$10 booking — refundable via Stripe dashboard.</p>
+
+  <div class="card">
+    <button id="run-btn" onclick="runDiagnostic()">Run diagnostic</button>
+    <button id="reset-btn" onclick="reset()">Reset</button>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Steps</h3>
+    <div class="step idle" id="s1"><span class="icon"></span><div class="body"><div class="name">1. Static assets reachable</div><div class="detail" id="d1">Idle</div></div></div>
+    <div class="step idle" id="s2"><span class="icon"></span><div class="body"><div class="name">2. locations.json fetch + hero overrides intact</div><div class="detail" id="d2">Idle</div></div></div>
+    <div class="step idle" id="s3"><span class="icon"></span><div class="body"><div class="name">3. /api/quote.php — create a test quote (Parramatta → SYD T1)</div><div class="detail" id="d3">Idle</div></div></div>
+    <div class="step idle" id="s4"><span class="icon"></span><div class="body"><div class="name">4. /api/quote-lookup.php — fetch the same quote by ref</div><div class="detail" id="d4">Idle</div></div></div>
+    <div class="step idle" id="s5"><span class="icon"></span><div class="body"><div class="name">5. /api/book.php — create Stripe Checkout session (no charge yet)</div><div class="detail" id="d5">Idle</div></div></div>
+    <div class="step idle" id="s6"><span class="icon"></span><div class="body"><div class="name">6. /api/sms-verify.php — should respond 503 (Twilio not configured) <span class="pill">expected</span></div><div class="detail" id="d6">Idle</div></div></div>
+    <div class="step idle" id="s7"><span class="icon"></span><div class="body"><div class="name">7. /api/booking-status.php — should respond 400 missing-ref <span class="pill">expected</span></div><div class="detail" id="d7">Idle</div></div></div>
+  </div>
+
+  <div class="card" id="result-card" style="display:none;">
+    <h3 style="margin-top:0;">Result</h3>
+    <div id="result-summary"></div>
+    <div id="checkout-launcher" style="margin-top:16px; display:none;">
+      <p style="color:var(--grey); font-size:13px; margin-top:0;">Click below to complete a <strong>real A$10 booking</strong> with your card. After payment, Stripe redirects you to <code>/confirm.html</code> and fires <code>checkout.session.completed</code> → which creates the booking row + sends the confirmation email to <strong>shakeel_bd@hotmail.com</strong>. Refund the A$10 from the Stripe dashboard afterwards.</p>
+      <a id="checkout-link" class="go-live" role="button" style="display:inline-block;padding:14px 24px;background:#C7A15B;color:#0E1116;text-decoration:none;border-radius:8px;font-weight:700;">→ Complete real test booking (A$10 charge)</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Raw JSON</h3>
+    <pre id="raw">(run the diagnostic to populate)</pre>
+  </div>
+
+</div>
+
+<script>
+const RAW = {};
+
+function setStep(id, state, detail) {
+  const el = document.getElementById(id);
+  el.classList.remove('idle','pending','ok','bad','warn');
+  el.classList.add(state);
+  if (detail) document.getElementById('d' + id.slice(1)).textContent = detail;
+}
+
+function reset() {
+  for (let i = 1; i <= 7; i++) setStep('s' + i, 'idle', 'Idle');
+  document.getElementById('result-card').style.display = 'none';
+  document.getElementById('raw').textContent = '(run the diagnostic to populate)';
+  Object.keys(RAW).forEach(k => delete RAW[k]);
+}
+
+async function postJson(url, payload) {
+  const r = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  let body;
+  try { body = await r.json(); } catch (_) { body = { _parse_error: 'non-JSON response' }; }
+  return { status: r.status, body };
+}
+
+async function runDiagnostic() {
+  const btn = document.getElementById('run-btn');
+  btn.disabled = true;
+  reset();
+  let allGreen = true;
+  let stripeUrl = null;
+
+  // 1. Static assets
+  setStep('s1', 'pending', 'Checking /assets/js/fare-calc.js + sitemap.xml…');
+  try {
+    const [fc, sm] = await Promise.all([
+      fetch('/assets/js/fare-calc.js', { method: 'HEAD' }),
+      fetch('/sitemap.xml', { method: 'HEAD' }),
+    ]);
+    if (fc.ok && sm.ok) {
+      setStep('s1', 'ok', `fare-calc.js 200 · sitemap.xml 200`);
+    } else {
+      setStep('s1', 'bad', `fare-calc.js ${fc.status} · sitemap.xml ${sm.status}`);
+      allGreen = false;
+    }
+  } catch (e) { setStep('s1', 'bad', e.message); allGreen = false; }
+
+  // 2. locations.json
+  setStep('s2', 'pending', 'Fetching /api/locations.json…');
+  try {
+    const r = await fetch('/api/locations.json', { cache: 'no-cache' });
+    const j = await r.json();
+    RAW.locations_sample = { suburbs: j.suburbs?.length, fare_constants: j.fare_constants, parramatta_t1: j.fares?.parramatta?.['sydney-airport-t1'] };
+    const heroT1 = j.fares?.parramatta?.['sydney-airport-t1']?.fare_override;
+    const cbdT1 = j.fares?.['sydney-cbd']?.['sydney-airport-t1']?.fare_override;
+    const suburbCount = j.suburbs?.length || 0;
+    // Suburb count grew from 51 → 189+ across waves — just verify it's a non-empty list
+    // and that the hero overrides ($128 / $79) survived the regeneration.
+    if (suburbCount >= 51 && heroT1 === 128 && cbdT1 === 79) {
+      setStep('s2', 'ok', `${suburbCount} suburbs · Parramatta→T1=$128 · CBD→T1=$79 · hero overrides intact`);
+    } else {
+      const issues = [];
+      if (suburbCount < 51) issues.push(`only ${suburbCount} suburbs (expected ≥51)`);
+      if (heroT1 !== 128)   issues.push(`Parramatta→T1=${heroT1} (expected 128)`);
+      if (cbdT1  !== 79)    issues.push(`CBD→T1=${cbdT1} (expected 79)`);
+      setStep('s2', 'warn', 'Loaded but: ' + issues.join(' · '));
+      allGreen = false;
+    }
+  } catch (e) { setStep('s2', 'bad', e.message); allGreen = false; }
+
+  // 3. quote.php
+  setStep('s3', 'pending', 'POST /api/quote.php …');
+  let quoteRef = null;
+  try {
+    const pickup_at = new Date(Date.now() + 24*3600*1000).toISOString().slice(0,16);
+    const { status, body } = await postJson('/api/quote.php', {
+      pickup_slug: 'parramatta',
+      dropoff_slug: 'sydney-airport-t1',
+      pickup_at,
+      pax: 1,
+      bags: 1,
+      vehicle_class: 'sedan',
+    });
+    RAW.quote = body;
+    if (status === 200 && body.fare_aud === 128) {
+      quoteRef = body.ref;
+      setStep('s3', 'ok', `ref=${body.ref} · A$${body.fare_aud} fixed · expires ${body.expires_at}`);
+    } else {
+      setStep('s3', 'bad', `HTTP ${status} · ${JSON.stringify(body)}`);
+      allGreen = false;
+    }
+  } catch (e) { setStep('s3', 'bad', e.message); allGreen = false; }
+
+  // 4. quote-lookup.php
+  if (quoteRef) {
+    setStep('s4', 'pending', 'GET /api/quote-lookup.php?ref=' + quoteRef);
+    try {
+      const r = await fetch('/api/quote-lookup.php?ref=' + encodeURIComponent(quoteRef));
+      const j = await r.json();
+      RAW.quote_lookup = j;
+      if (r.status === 200 && j.ref === quoteRef) {
+        setStep('s4', 'ok', `Matched · fare A$${j.fare_aud}`);
+      } else {
+        setStep('s4', 'bad', `HTTP ${r.status} · ${JSON.stringify(j)}`);
+        allGreen = false;
+      }
+    } catch (e) { setStep('s4', 'bad', e.message); allGreen = false; }
+  } else {
+    setStep('s4', 'bad', 'Skipped — no quote ref to look up');
+    allGreen = false;
+  }
+
+  // 5. book.php — two valid outcomes depending on whether SMS gate is active:
+  //    a) HTTP 200 + checkout_url       → Twilio NOT configured (gate bypassed),
+  //                                       you can launch Stripe Checkout directly
+  //    b) HTTP 403 phone_not_verified   → SMS gate is ACTIVE (correct behaviour),
+  //                                       real bookings must go through /book.html
+  //                                       to complete OTP verification first.
+  if (quoteRef) {
+    setStep('s5', 'pending', 'POST /api/book.php (no verified_token — testing gate behaviour)…');
+    try {
+      const { status, body } = await postJson('/api/book.php', {
+        ref: quoteRef,
+        name: 'Test Booking — REFUND',
+        phone: '0480782608',
+        email: 'shakeel_bd@hotmail.com',
+        notes: 'TEST BOOKING from /test.html diagnostic — refund the A$10 via Stripe dashboard',
+      });
+      RAW.book = { status, body };
+      if (status === 200 && body.checkout_url) {
+        stripeUrl = body.checkout_url;
+        setStep('s5', 'ok', `Stripe session ${body.session_id} created · deposit A$${body.deposit_aud} (SMS gate is bypassed)`);
+      } else if (status === 403 && body.error === 'phone_not_verified') {
+        setStep('s5', 'ok', '403 phone_not_verified — SMS gate is ACTIVE ✓ (real booking flows through /book.html for OTP)');
+      } else {
+        setStep('s5', 'bad', `HTTP ${status} · ${JSON.stringify(body)}`);
+        allGreen = false;
+      }
+    } catch (e) { setStep('s5', 'bad', e.message); allGreen = false; }
+  } else {
+    setStep('s5', 'bad', 'Skipped — no quote ref');
+    allGreen = false;
+  }
+
+  // 6. sms-status.php — confirms Twilio is wired WITHOUT sending an SMS (paid).
+  // Returns booleans for each env var. ready=true means OTP gate in book.php will work.
+  setStep('s6', 'pending', 'GET /api/sms-status.php — checking Twilio config (no SMS sent)…');
+  try {
+    const r = await fetch('/api/sms-status.php');
+    const body = await r.json();
+    RAW.sms_status = body;
+    if (body.ready === true) {
+      setStep('s6', 'ok', 'Twilio Verify configured ✓ (SMS gate is ACTIVE — book.php will require OTP)');
+    } else {
+      const missing = [];
+      if (!body.account_sid_set) missing.push('TWILIO_ACCOUNT_SID');
+      if (!body.auth_token_set)  missing.push('TWILIO_AUTH_TOKEN');
+      if (!body.verify_sid_set)  missing.push('TWILIO_VERIFY_SERVICE_SID');
+      setStep('s6', 'ok', `Twilio not configured (missing: ${missing.join(', ')}) — graceful fallback active in book.php`);
+    }
+  } catch (e) { setStep('s6', 'bad', e.message); allGreen = false; }
+
+  // 7. booking-status.php (should 400 missing ref)
+  setStep('s7', 'pending', 'POST /api/booking-status.php — expecting 400…');
+  try {
+    const { status, body } = await postJson('/api/booking-status.php', {});
+    RAW.booking_status = { status, body };
+    if (status === 400 || status === 405) {
+      setStep('s7', 'ok', `HTTP ${status} · ${body.error || 'rejected as expected'}`);
+    } else {
+      setStep('s7', 'warn', `Unexpected: HTTP ${status} · ${JSON.stringify(body)}`);
+    }
+  } catch (e) { setStep('s7', 'bad', e.message); allGreen = false; }
+
+  // Summary
+  document.getElementById('raw').textContent = JSON.stringify(RAW, null, 2);
+  document.getElementById('result-card').style.display = 'block';
+  const summary = document.getElementById('result-summary');
+  const launcher = document.getElementById('checkout-launcher');
+  const link = document.getElementById('checkout-link');
+  // Three launch paths:
+  //   1. SMS gate ACTIVE + everything green → go to /book.html?ref=… for real OTP flow
+  //   2. SMS gate inactive but Stripe URL was created → launch Stripe Checkout directly
+  //   3. Failures above → no launch
+  const smsGateActive = RAW.sms_status && RAW.sms_status.ready === true;
+  const bookGate403 = RAW.book && RAW.book.status === 403 && RAW.book.body && RAW.book.body.error === 'phone_not_verified';
+  if (allGreen && smsGateActive && bookGate403 && quoteRef) {
+    summary.innerHTML = `<p style="margin:0;color:var(--ok);font-weight:700;">All checks green. SMS gate is ACTIVE — gold button below launches the real customer flow (OTP → Stripe).</p>`;
+    launcher.style.display = 'block';
+    link.href = '/book.html?ref=' + encodeURIComponent(quoteRef);
+    link.textContent = '→ Complete real test booking (SMS code + A$10 charge)';
+  } else if (allGreen && stripeUrl) {
+    summary.innerHTML = `<p style="margin:0;color:var(--ok);font-weight:700;">All checks green. SMS gate is bypassed (Twilio absent) — gold button launches Stripe Checkout directly.</p>`;
+    launcher.style.display = 'block';
+    link.href = stripeUrl;
+  } else if (stripeUrl) {
+    summary.innerHTML = `<p style="margin:0;color:var(--warn);"><strong>Partial pass.</strong> Stripe session was still created — you can proceed to live booking, but review the failures above.</p>`;
+    launcher.style.display = 'block';
+    link.href = stripeUrl;
+  } else if (smsGateActive && bookGate403 && quoteRef) {
+    summary.innerHTML = `<p style="margin:0;color:var(--warn);"><strong>Partial pass.</strong> SMS gate is wired and behaving correctly — you can still proceed via /book.html, but review the failures above.</p>`;
+    launcher.style.display = 'block';
+    link.href = '/book.html?ref=' + encodeURIComponent(quoteRef);
+    link.textContent = '→ Complete real test booking (SMS code + A$10 charge)';
+  } else {
+    summary.innerHTML = `<p style="margin:0;color:var(--bad);"><strong>Failed before Stripe.</strong> Fix the red steps above, then re-run.</p>`;
+  }
+
+  btn.disabled = false;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+enabled: true
+threshold_aud: 80
+typical_vehicles_copy:
+  - "Lexus RX SUV"
+  - "Audi Q7 SUV"
+  - "or similar luxury vehicle"
+excluded_routes: []
+luxmove_endpoint: "https://luxmovechauffeurs.com/api/handoff"
+luxmove_api_key_env: "LUXMOVE_HANDOFF_KEY"
+unfulfilled_sms_template: "Quick update — your Sydney Fixed Fare Taxi booking #{ref} is confirmed as a fixed-fare taxi (luxury upgrade unavailable for your time slot). Pickup as scheduled. — SFF"

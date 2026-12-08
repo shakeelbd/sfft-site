@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PTK5H82C');</script>
+<!-- End Google Tag Manager -->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get a Fixed-Fare Taxi Quote | Sydney Fixed Fare Taxi</title>
+<meta name="description" content="Enter your pickup and drop-off to get a fixed-fare Sydney taxi quote in seconds. Locked in writing, no meter, no surge.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://sydneyfixedfaretaxi.com/quote.html">
+<meta property="og:site_name" content="Sydney Fixed Fare Taxi">
+<meta property="og:title" content="Get a Fixed-Fare Taxi Quote | Sydney Fixed Fare Taxi">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg:#f4f6f8; --panel:#ffffff; --ink:#0e1726; --ink-2:#2a3547; --ink-3:#5a6678;
+    --line:#d6d3cc; --silver-2:#eef1f4; --blue:#1e6fd9; --blue-h:#155bb4; --blue-soft:#e8f1fc;
+    --green:#1e9e60; --red:#c53030;
+  }
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--ink-2);line-height:1.6;}
+  .wrap{max-width:680px;margin:0 auto;padding:24px 20px;}
+  header.site{background:#fff;border-bottom:1px solid var(--line);}
+  header.site .row{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;max-width:680px;margin:0 auto;}
+  header.site .wordmark{display:inline-flex;align-items:center;text-decoration:none;flex-shrink:0;}
+  header.site .wordmark .brand-svg{height:36px;width:auto;display:block;}
+  @media (max-width:520px){header.site .wordmark .brand-svg{height:30px;}}
+  header.site .phone{font-weight:600;color:var(--ink);text-decoration:none;font-size:14px;}
+
+  h1{font-size:28px;line-height:1.2;color:var(--ink);font-weight:700;margin-bottom:8px;letter-spacing:-.01em;}
+  p.lede{font-size:15px;color:var(--ink-3);margin-bottom:20px;}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;box-shadow:0 6px 24px rgba(14,23,38,.04);margin-bottom:18px;}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .grid--full{grid-column:1/-1;}
+  label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:6px;}
+  select,input[type=datetime-local],input[type=number]{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink);}
+  select:focus,input:focus{outline:2px solid var(--blue);outline-offset:-1px;border-color:var(--blue);}
+  .field{margin-bottom:14px;}
+  .vclass{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;}
+  .vclass label{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;background:var(--silver-2);border:1px solid transparent;border-radius:999px;cursor:pointer;margin:0;font-weight:500;font-size:14px;}
+  .vclass input[type=radio]{margin:0;}
+  .vclass label:hover{border-color:var(--blue);}
+  .vclass input:checked + span{color:var(--blue-h);font-weight:600;}
+
+  .btn{padding:14px 24px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;text-align:center;border:1px solid transparent;display:inline-block;cursor:pointer;width:100%;font-family:inherit;}
+  .btn--primary{background:var(--blue);color:#fff;}.btn--primary:hover{background:var(--blue-h);}
+  .btn--ghost{background:#fff;color:var(--ink);border-color:var(--line);}.btn--ghost:hover{border-color:var(--ink-3);}
+  .btn[disabled]{opacity:.6;cursor:not-allowed;}
+
+  /* Result panel */
+  #result{display:none;}
+  .lock-stamp{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    font-weight:700;color:var(--blue-h);
+    padding:6px 12px;background:var(--blue-soft);
+    border:1px solid var(--blue);border-radius:999px;margin-bottom:14px;
+  }
+  .lock-stamp__dot{
+    width:7px;height:7px;border-radius:50%;background:#fbbf24;
+    box-shadow:0 0 0 3px rgba(251,191,36,.22);flex-shrink:0;
+  }
+  .price-bar{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:10px;padding:18px 22px;background:var(--blue-soft);border:1px solid var(--blue);border-radius:10px;}
+  .price-bar .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:var(--blue-h);font-weight:700;}
+  .price-bar .val{font-size:36px;font-weight:700;color:var(--ink);}
+  .price-bar .val .cur{font-size:15px;color:var(--ink-3);margin-right:4px;font-weight:500;}
+  .price-bar .meta{font-size:12px;color:var(--ink-3);margin-left:auto;}
+  .lock-line{
+    font-size:14px;color:var(--ink-2);margin:8px 2px 4px;line-height:1.5;
+  }
+  .lock-line strong{color:var(--ink);}
+  .included{margin:10px 0;padding-left:20px;font-size:14px;color:var(--ink-2);}
+  .included li{margin-bottom:7px;list-style:disc;line-height:1.5;}
+  .included strong{color:var(--ink);font-weight:600;}
+  .cancel-line{
+    margin-top:16px;padding:12px 14px;background:#f6faff;border-left:3px solid var(--blue);
+    font-size:13px;color:var(--ink-2);border-radius:0 6px 6px 0;
+  }
+  .err{color:var(--red);font-size:14px;padding:10px 14px;background:#fdecec;border:1px solid #fab1b1;border-radius:8px;margin-bottom:14px;}
+  .small{font-size:12px;color:var(--ink-3);margin-top:8px;}
+
+  footer.site{padding:24px 20px;text-align:center;color:var(--ink-3);font-size:12px;border-top:1px solid var(--line);background:#fff;margin-top:24px;}
+  @media (max-width:520px){
+    .grid{grid-template-columns:1fr;}
+    .card{padding:22px 18px;}
+    h1{font-size:24px;}
+  }
+/* === BOOK-NOW: tool-only landing page. No hero copy, no menu, no footer. === */
+body.booknow { background:#f6f5f2; margin:0; }
+.bn-bar { background:#fff; border-bottom:1px solid #e6e4df; }
+.bn-bar-in { max-width:560px; margin:0 auto; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.bn-bar svg { height:34px; width:auto; display:block; }
+.bn-call { font:600 15px/1 'Montserrat',system-ui,sans-serif; color:#0f1e3d; text-decoration:none; padding:10px 14px; border:1px solid #d9d6cf; border-radius:10px; white-space:nowrap; }
+.bn-wrap { max-width:560px; margin:0 auto; padding:16px 16px 40px; }
+.bn-wrap .form-card { margin:0; box-shadow:none; border:0; border-radius:14px; }
+.bn-foot { text-align:center; font:400 12px/1.5 'Montserrat',system-ui,sans-serif; color:#8a8780; padding:0 16px 28px; }
+.bn-foot a { color:#8a8780; }
+body{background:#f6f5f2;}
+</style>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NR7B9FXPZ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-NR7B9FXPZ4");
+</script>
+<meta name="theme-color" content="#FAF7F2">
+<link rel="stylesheet" href="/assets/css/luxe.css?v=20261009b">
+<style>
+  /* Luxe legacy-bridge: override the page's hand-rolled colour palette and
+     typography to align with /assets/css/luxe.css. Header/footer are swapped
+     in HTML below; this brings the body content into the same visual system. */
+  :root {
+    --bg: #FAF7F2;
+    --panel: #FFFFFF;
+    --ink: #0E1116;
+    --ink-2: #2A2F36;
+    --ink-3: #66707A;
+    --line: #E5DFD3;
+    --line-dark: #C7BFAD;
+    --blue: #C7A15B;       /* legacy blue → gold */
+    --blue-h: #A8853F;     /* legacy blue hover → gold-2 */
+    --blue-soft: #F5EAD0;
+    --gold: #C7A15B;
+    --gold-2: #A8853F;
+  }
+  body {
+    background: #FAF7F2 !important;
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: #2A2F36;
+  }
+  h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; letter-spacing: -0.01em; color: #0E1116; }
+  h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.08; }
+  h2 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.15; }
+  a { color: #A8853F; }
+  a:hover { color: #0E1116; }
+  /* Map legacy header/footer classes to luxe equivalents so existing rules
+     still target something sensible. The new luxe header/footer below have
+     class names site-header / site-footer; legacy .site rules become inert. */
+  header.site { display: none; }
+  footer.site { display: none; }
+</style>
+
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PTK5H82C"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+<header class="bn-bar"><div class="bn-bar-in">
+  <a href="/" aria-label="Sydney Fixed Fare Taxi"><svg class="brand-svg" viewBox="0 0 280 44" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fixed Fare Taxi · Sydney">
+  <g transform="translate(2, 4)" aria-hidden="true">
+    <rect x="3" y="2" width="20" height="6" rx="1.5" fill="#C4A35E"/>
+    <rect x="0" y="9" width="26" height="22" rx="3" fill="#0F1E3D" stroke="#C4A35E" stroke-width="1"/>
+    <text x="13" y="25" text-anchor="middle" font-family="'Montserrat', system-ui, sans-serif" font-weight="800" font-size="11" fill="#FFFFFF" letter-spacing="0.5">FF</text>
+  </g>
+  <text x="40" y="22" font-family="'Cormorant Garamond', 'Cormorant', Georgia, serif" font-weight="600" font-size="22" fill="#0F1E3D" letter-spacing="-0.01em">Fixed Fare Taxi</text>
+  <line x1="40" y1="32" x2="56" y2="32" stroke="#C4A35E" stroke-width="1.4"/>
+  <text x="60" y="35" font-family="'Montserrat', system-ui, sans-serif" font-weight="700" font-size="9" fill="#C4A35E" letter-spacing="3">SYDNEY</text>
+  <line x1="111.0" y1="32" x2="127.0" y2="32" stroke="#C4A35E" stroke-width="1.4"/>
+  <circle cx="133.0" cy="32" r="1.6" fill="#C4A35E"/>
+</svg></a>
+  <a class="bn-call" href="tel:+61253010062">Call 02 5301 0062</a>
+</div></header>
+<main class="wrap">
+  <h1>Your fixed fare</h1>
+
+  <!-- Point-to-point booking form (Silver Service model). Built + driven by
+       fare-calc.js::initBookingForm — the SAME code path as the homepage form.
+       Two Google Places address inputs (pickup + drop-off), contact-gated,
+       POSTs to /api/route-fare.php for the live fixed fare. data-next="book"
+       routes straight to /book.html?ref=… after pricing (the durable quotes
+       row already exists). data-prefill-from-url seeds it from the homepage /
+       route-widget handoff query params. -->
+  <div data-fare-calc data-quote-page data-size="full"></div>
+
+  <div id="form-error" class="err" style="display:none"></div>
+
+  <div id="result" class="card">
+    <div class="lock-stamp" aria-hidden="true">
+      <span class="lock-stamp__dot"></span>
+      Final fare · locked in writing
+    </div>
+    <div class="price-bar">
+      <div>
+        <div class="lbl">Your fixed fare</div>
+        <div class="val"><span class="cur">A$</span><span id="r-fare">—</span></div>
+      </div>
+      <div class="meta"><span id="r-route">—</span><br><span id="r-meta">—</span></div>
+    </div>
+    <p class="lock-line"><strong>This price will not change.</strong> Tolls, traffic, peak-hour loading, late-night surcharges — already included.</p>
+    <p style="font-size:14px;font-weight:600;color:var(--ink);margin-top:18px;">What this fare covers</p>
+    <ul class="included">
+      <li><strong>The trip, end to end.</strong> Tolls and surcharges are already in the number.</li>
+      <li><strong>Same price day or night.</strong> No surge. No peak loading. No 3am premium.</li>
+      <li><strong>Flight tracking on airport runs.</strong> If your flight is late, we wait — no extra charge.</li>
+      <li><strong>Clean, late-model premium vehicle</strong> — Lexus or similar premium sedan where available; SUV or people mover for groups and extra luggage. Uniformed driver. ID visible at pickup.</li>
+      <li><strong>Digital receipt by SMS and email</strong> the moment you arrive.</li>
+    </ul>
+    <p class="cancel-line">Cancel free up to 2 hours before pickup. No questions, no fee.</p>
+    <a id="book-link" class="btn btn--primary" style="margin-top:14px;">Lock this fare &amp; book</a>
+    <button id="another-btn" class="btn btn--ghost" style="margin-top:8px;" type="button">Get another quote</button>
+  </div>
+</main>
+
+<p class="bn-foot">Fixed price in writing &middot; No meter, no surge &middot; <a href="/terms.html">Terms</a> &middot; <a href="/privacy.html">Privacy</a></p>
+
+<script>
+  (function(){
+    const h = document.getElementById('site-header');
+    if (!h) return;
+    const onScroll = () => {
+      if (window.scrollY > 24) h.classList.add('scrolled');
+      else h.classList.remove('scrolled');
+    };
+    window.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+  })();
+</script>
+<!-- Point-to-point fare calculator (shared with the homepage + route pages).
+     Builds the [data-fare-calc] widget into the booking form above and drives
+     it through fare-calc.js::initBookingForm → POST /api/route-fare.php. -->
+<script src="/assets/js/fare-calc.js?v=20260927f" defer></script>
+<script>
+(function() {
+  const $ = (s) => document.querySelector(s);
+
+  // Already-priced handoff: the homepage form sends ?ref=&fare_aud=&… here
+  // after a successful live quote. Show the locked fare immediately and let
+  // the customer proceed straight to booking — no need to re-price.
+  const params = new URLSearchParams(location.search);
+  const ref     = params.get('ref');
+  const fareAud = params.get('fare_aud');
+  if (ref && fareAud) {
+    const fmtAddr = (s) => (s || '').trim();
+    if ($('#r-fare')) $('#r-fare').textContent = fareAud;
+    const pickup  = fmtAddr(params.get('pickup_address'));
+    const dropoff = fmtAddr(params.get('dropoff_address'));
+    if ($('#r-route')) $('#r-route').textContent = (pickup && dropoff) ? `${pickup} → ${dropoff}` : 'Fixed fare';
+    const vc = params.get('vehicle_class') || '';
+    if ($('#r-meta')) $('#r-meta').textContent = vc ? `${vc} · fixed in writing` : 'Fixed in writing';
+    if ($('#book-link')) $('#book-link').href = `/book.html?ref=${encodeURIComponent(ref)}`;
+    if ($('#result')) $('#result').style.display = 'block';
+    // "Get another quote" resets to the live form.
+    if ($('#another-btn')) $('#another-btn').addEventListener('click', () => {
+      $('#result').style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

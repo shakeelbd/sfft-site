@@ -1,0 +1,73 @@
+# Sydney Fixed Fare Taxi — production .htaccess
+# Belt-and-braces defenses for shared hosting.
+
+Options -Indexes
+
+# Block direct access to .env and other dotfiles.
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
+# Block sensitive file types regardless of name.
+<FilesMatch "\.(env|env\..*|sqlite|sqlite-journal|sqlite-wal|log|sql|bak|tmp|swp)$">
+  Require all denied
+</FilesMatch>
+
+# Block direct access to the bookings DB and the booking-attempts log.
+<Files "booking.sqlite">
+  Require all denied
+</Files>
+<Files "booking_attempts.log">
+  Require all denied
+</Files>
+
+# Canonicalise host + scheme. Canonical is the apex (non-www) on HTTPS —
+# matches every page's <link rel="canonical"> and og:url.
+RewriteEngine On
+
+# 1. Strip www → apex, forcing HTTPS in the same hop (covers http+https www).
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+# 2. Force HTTPS for the remaining (apex, http) case.
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+# 2b. T1/T2 CONSOLIDATION (2026-05-31).
+#     The 51 per-suburb …-to-sydney-airport-t1 and …-to-sydney-airport-t2
+#     route pages were merged into one …-to-sydney-airport page per suburb
+#     (they shared the same suburb, km/min and fare — duplicate-risk D1).
+#     301 every old terminal URL → the merged URL. One rule covers all 102
+#     old URLs: capture the {suburb} prefix, drop the -t1 / -t2/-t3 suffix.
+#     Trailing slash optional; .html (if ever hit directly) also covered.
+RewriteRule ^routes/(.+)-to-sydney-airport-t[123]/?$ /routes/$1-to-sydney-airport/ [R=301,L]
+RewriteRule ^routes/(.+)-to-sydney-airport-t[123]/index\.html$ /routes/$1-to-sydney-airport/ [R=301,L]
+
+# 3. Clean extensionless URLs for top-level "money" pages, e.g.
+#    /sydney-airport-taxi internally serves sydney-airport-taxi.html.
+#    The !-d guard means existing /routes/<dir>/ directories are NEVER
+#    touched; legacy *.html pages keep working at their .html URL (their
+#    <link rel=canonical> still points at .html, so nothing changes for them).
+#    New core-airport pages set a slash-free canonical, so Google indexes the
+#    extensionless form; the .html duplicate is deduped by that canonical tag.
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}\.html -f
+RewriteRule ^(.+?)/?$ /$1.html [L]
+
+# ===== Cache control (2026-09-23) =====
+# HTML always revalidates so new asset versions (?v=) reach visitors immediately.
+# JS/CSS also revalidate (belt-and-braces — they're versioned, but this means any
+# change propagates even without a version bump). Fonts/images cache long.
+# IfModule guard = safe no-op if mod_headers is unavailable (never 500s the site).
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(js|css)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(woff2|woff|ttf|otf|png|jpe?g|gif|svg|webp|ico)$">
+    Header set Cache-Control "public, max-age=31536000"
+  </FilesMatch>
+</IfModule>
